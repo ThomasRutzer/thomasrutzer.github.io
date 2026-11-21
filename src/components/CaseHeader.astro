@@ -1,0 +1,41 @@
+---
+import CaseDuration from "@components/CaseDuration.astro";
+import Panel from "@components/Panel.astro";
+
+interface Props {
+  title: string;
+  startDate: Date;
+  endDate?: Date;
+  /** Heading level: the detail page uses 1, overview cards use 2. */
+  level?: 1 | 2;
+}
+
+const { title, startDate, endDate, level = 1 } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+<!--
+  Shared structure between the case detail hero and the overview cards:
+  panel > title + duration. Anything passed in the default slot is detail-only
+  content. The React overview card mirrors this markup, so keep them in sync.
+-->
+<Panel>
+  <Heading>{title}</Heading>
+  <CaseDuration startDate={startDate} endDate={endDate} />
+  <slot />
+</Panel>
+
+<style>
+  h1,
+  h2 {
+    font-family: var(--font-title);
+    font-size: var(--font-step-3);
+    line-height: var(--font-step-3-line-height);
+    color: var(--color-p100);
+    max-width: 16ch;
+
+    &::first-line {
+      color: var(--color-ui);
+    }
+  }
+</style>
