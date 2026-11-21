@@ -49,13 +49,16 @@ const byUrl = typeof by === "string" ? undefined : by.url;
 </style>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
 
-  const sfx = getSFX();
-  const links = document.querySelectorAll<HTMLAnchorElement>(".case-by a");
+  onPageLoad(() => {
+    const sfx = getSFX();
+    const links = document.querySelectorAll<HTMLAnchorElement>(".case-by a");
 
-  bindHoverFocusSFX(links);
-  links.forEach((link) =>
-    link.addEventListener("click", () => sfx.play("open")),
-  );
+    bindHoverFocusSFX(links);
+    links.forEach((link) =>
+      link.addEventListener("click", () => sfx.play("open")),
+    );
+  });
 </script>

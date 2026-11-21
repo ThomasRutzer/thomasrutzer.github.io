@@ -104,18 +104,20 @@ import SoundToggle from "./SoundToggle.astro";
 </style>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { gsap } from "gsap";
   import { SplitText } from "gsap/SplitText";
 
   gsap.registerPlugin(SplitText);
 
-  const heading = document.querySelector<HTMLElement>("[data-hero-title]");
-  const nameEl = heading?.querySelector<HTMLElement>(".name");
-  const highlightEl = heading?.querySelector<HTMLElement>(".highlight");
+  onPageLoad(() => {
+    const heading = document.querySelector<HTMLElement>("[data-hero-title]");
+    const nameEl = heading?.querySelector<HTMLElement>(".name");
+    const highlightEl = heading?.querySelector<HTMLElement>(".highlight");
 
-  const mm = gsap.matchMedia();
+    if (!nameEl || !highlightEl) return;
 
-  if (nameEl && highlightEl) {
+    const mm = gsap.matchMedia();
     const rootStyles = getComputedStyle(document.documentElement);
     const colors = {
       name: rootStyles.getPropertyValue("--color-p300").trim(),
@@ -174,5 +176,11 @@ import SoundToggle from "./SoundToggle.astro";
         filter: "blur(0px)",
       });
     });
-  }
+
+    return () => {
+      mm.revert();
+      nameSplit.revert();
+      highlightSplit.revert();
+    };
+  });
 </script>

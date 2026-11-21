@@ -110,6 +110,7 @@ const { icon, animate = false } = Astro.props;
 </style>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { gsap } from "gsap";
 
   const prefersReducedMotion = () =>
@@ -195,7 +196,18 @@ const { icon, animate = false } = Astro.props;
     });
   }
 
-  document
-    .querySelectorAll<HTMLElement>(".case-icon")
-    .forEach((el) => setup(el));
+  onPageLoad(() => {
+    const icons = Array.from(
+      document.querySelectorAll<HTMLElement>(".case-icon"),
+    );
+    icons.forEach((el) => setup(el));
+
+    return () => {
+      icons.forEach((el) => {
+        (
+          el as HTMLElement & { __caseIconTl?: gsap.core.Timeline }
+        ).__caseIconTl?.kill();
+      });
+    };
+  });
 </script>

@@ -32,11 +32,14 @@ interface Props {
 </footer>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { bindHoverFocusSFX } from "@lib/sfx";
 
-  bindHoverFocusSFX(
-    document.querySelectorAll<HTMLElement>("footer nav a, footer nav button"),
-  );
+  onPageLoad(() => {
+    bindHoverFocusSFX(
+      document.querySelectorAll<HTMLElement>("footer nav a, footer nav button"),
+    );
+  });
 </script>
 
 <style>

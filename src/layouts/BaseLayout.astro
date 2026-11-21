@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import "../site.css";
 
 interface Props {
@@ -106,6 +107,7 @@ const jsonLd = {
 
     <Font cssVariable="--font-main" />
     <Font cssVariable="--font-title" preload />
+    <ClientRouter />
   </head>
   <body>
     <slot />
@@ -113,6 +115,7 @@ const jsonLd = {
 </html>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { gsap } from "gsap";
 
   const frames = new Map<number, string>();
@@ -129,13 +132,18 @@ const jsonLd = {
     return href;
   };
 
-  const link = document.querySelector<HTMLLinkElement>(
-    'link[rel="icon"][type="image/svg+xml"]',
-  );
-  if (link) {
-    const staticHref = link.href;
+  // The favicon <link> is replaced on navigation, so the pulse is rebuilt for
+  // each page and torn down (restoring the static icon) before the swap.
+  onPageLoad(() => {
+    const link = document.querySelector<HTMLLinkElement>(
+      'link[rel="icon"][type="image/svg+xml"]',
+    );
+    if (!link) return;
 
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const staticHref = link.href;
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const pulse = { opacity: 0.2 };
 
       gsap.to(pulse, {
@@ -164,5 +172,7 @@ const jsonLd = {
         link.href = staticHref;
       };
     });
-  }
+
+    return () => mm.revert();
+  });
 </script>

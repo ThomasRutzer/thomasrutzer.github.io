@@ -1,9 +1,11 @@
 // @ts-check
+import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://thomasrutzer.dev",
+  integrations: [react()],
   fonts: [
     {
       provider: fontProviders.local(),

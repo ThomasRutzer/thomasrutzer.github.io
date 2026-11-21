@@ -59,16 +59,22 @@ const { variant = "purple" } = Astro.props;
 </style>
 
 <script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        entry.target.classList.toggle("in-view", entry.isIntersecting);
-      }
-    },
-    { rootMargin: "25% 0px 25% 0px" },
-  );
+  import { onPageLoad } from "@lib/page";
 
-  document.querySelectorAll<HTMLElement>(".signal").forEach((signal) => {
-    observer.observe(signal);
+  onPageLoad(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle("in-view", entry.isIntersecting);
+        }
+      },
+      { rootMargin: "25% 0px 25% 0px" },
+    );
+
+    document.querySelectorAll<HTMLElement>(".signal").forEach((signal) => {
+      observer.observe(signal);
+    });
+
+    return () => observer.disconnect();
   });
 </script>

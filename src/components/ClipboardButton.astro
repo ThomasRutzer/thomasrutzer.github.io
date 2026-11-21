@@ -47,57 +47,68 @@ const { label, copy } = Astro.props;
 </style>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { getSFX } from "@lib/sfx";
   import { gsap } from "gsap";
 
-  const sfx = getSFX();
+  onPageLoad(() => {
+    const sfx = getSFX();
+    const cleanups: Array<() => void> = [];
 
-  document
-    .querySelectorAll<HTMLButtonElement>(".clipboard-field")
-    .forEach((button) => {
-      const text = button.dataset.copy;
-      const label = button.querySelector<HTMLElement>(".label");
-      const confirm = button.querySelector<HTMLElement>(".confirm");
-      if (!text || !label || !confirm) return;
+    document
+      .querySelectorAll<HTMLButtonElement>(".clipboard-field")
+      .forEach((button) => {
+        const text = button.dataset.copy;
+        const label = button.querySelector<HTMLElement>(".label");
+        const confirm = button.querySelector<HTMLElement>(".confirm");
+        if (!text || !label || !confirm) return;
 
-      let timeline: gsap.core.Timeline | null = null;
-      let timeout: ReturnType<typeof setTimeout>;
+        let timeline: gsap.core.Timeline | null = null;
+        let timeout: ReturnType<typeof setTimeout>;
 
-      function play(reverse: boolean) {
-        timeline?.kill();
-        timeline = gsap.timeline();
+        function play(reverse: boolean) {
+          timeline?.kill();
+          timeline = gsap.timeline();
 
-        timeline.to(
-          label,
-          {
-            opacity: reverse ? 1 : 0,
-            filter: reverse ? "blur(0px)" : "blur(4px)",
-            scale: reverse ? 1 : 0.94,
-            duration: 0.25,
-            ease: "power2.inOut",
-          },
-          0,
-        );
+          timeline.to(
+            label,
+            {
+              opacity: reverse ? 1 : 0,
+              filter: reverse ? "blur(0px)" : "blur(4px)",
+              scale: reverse ? 1 : 0.94,
+              duration: 0.25,
+              ease: "power2.inOut",
+            },
+            0,
+          );
 
-        timeline.to(
-          confirm,
-          {
-            opacity: reverse ? 0 : 1,
-            filter: reverse ? "blur(4px)" : "blur(0px)",
-            scale: reverse ? 0.94 : 1,
-            duration: 0.25,
-            ease: "power2.inOut",
-          },
-          reverse ? 0 : 0.15,
-        );
-      }
+          timeline.to(
+            confirm,
+            {
+              opacity: reverse ? 0 : 1,
+              filter: reverse ? "blur(4px)" : "blur(0px)",
+              scale: reverse ? 0.94 : 1,
+              duration: 0.25,
+              ease: "power2.inOut",
+            },
+            reverse ? 0 : 0.15,
+          );
+        }
 
-      button.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(text);
-        sfx.play("copy");
-        clearTimeout(timeout);
-        play(false);
-        timeout = setTimeout(() => play(true), 2000);
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(text);
+          sfx.play("copy");
+          clearTimeout(timeout);
+          play(false);
+          timeout = setTimeout(() => play(true), 2000);
+        });
+
+        cleanups.push(() => {
+          clearTimeout(timeout);
+          timeline?.kill();
+        });
       });
-    });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  });
 </script>

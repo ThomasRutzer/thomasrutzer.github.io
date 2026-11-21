@@ -306,6 +306,7 @@ const { cases } = Astro.props;
 <script>
   import "@components/patch-cable/patch-cable";
   import type { PatchCableElement } from "@components/patch-cable/patch-cable";
+  import { onPageLoad } from "@lib/page";
   import { bindHoverFocusSFX } from "@lib/sfx";
 
   function setIconAnimating(tab: HTMLElement, animate: boolean) {
@@ -379,5 +380,7 @@ const { cases } = Astro.props;
     });
   }
 
-  document.querySelectorAll<HTMLElement>("[role=tablist]").forEach(initTabs);
+  onPageLoad(() => {
+    document.querySelectorAll<HTMLElement>("[role=tablist]").forEach(initTabs);
+  });
 </script>

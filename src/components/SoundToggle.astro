@@ -78,36 +78,40 @@
 </style>
 
 <script>
+  import { onPageLoad } from "@lib/page";
   import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
 
-  const sfx = getSFX();
+  onPageLoad(() => {
+    const sfx = getSFX();
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    "[data-sound-toggle]",
-  );
-
-  bindHoverFocusSFX(buttons);
-
-  buttons.forEach((button) => {
-    const label = button.querySelector<HTMLElement>(
-      "[data-sound-toggle-label]",
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-sound-toggle]",
     );
 
-    function render(enabled: boolean) {
-      button.setAttribute("aria-pressed", String(enabled));
-      if (label) label.textContent = enabled ? "SFx on" : "SFx off";
-    }
+    bindHoverFocusSFX(buttons);
 
-    render(sfx.isEnabled());
+    buttons.forEach((button) => {
+      const label = button.querySelector<HTMLElement>(
+        "[data-sound-toggle-label]",
+      );
 
-    button.addEventListener("click", () => {
-      const enabled = !sfx.isEnabled();
+      function render(enabled: boolean) {
+        button.setAttribute("aria-pressed", String(enabled));
+        if (label) label.textContent = enabled ? "SFx on" : "SFx off";
+      }
 
-      if (!enabled) sfx.play("toggle-off");
-      sfx.setEnabled(enabled);
-      if (enabled) sfx.play("toggle-on");
+      // The toggle is re-rendered on every page, so re-sync from stored state.
+      render(sfx.isEnabled());
 
-      render(enabled);
+      button.addEventListener("click", () => {
+        const enabled = !sfx.isEnabled();
+
+        if (!enabled) sfx.play("toggle-off");
+        sfx.setEnabled(enabled);
+        if (enabled) sfx.play("toggle-on");
+
+        render(enabled);
+      });
     });
   });
 </script>
