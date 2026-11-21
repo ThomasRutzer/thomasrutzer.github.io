@@ -1,6 +1,8 @@
 ---
+import { CASES_BASE } from "@lib/cases";
 import { getCollection } from "astro:content";
 import CaseTabs from "./CaseTabs.astro";
+import NavLink from "./NavLink.astro";
 import SectionTitle from "./SectionTitle.astro";
 
 const cases = await getCollection("cases");
@@ -10,11 +12,20 @@ const cases = await getCollection("cases");
   <div class="container">
     <SectionTitle withSpacing={true}>Latest Work</SectionTitle>
     <CaseTabs cases={cases} />
+    <nav aria-label="Cases">
+      <NavLink href={CASES_BASE}>All cases</NavLink>
+    </nav>
   </div>
 </section>
 
 <style>
   section {
     margin-top: var(--space-2xl);
+  }
+
+  nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-m);
   }
 </style>

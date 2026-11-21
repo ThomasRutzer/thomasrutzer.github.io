@@ -1,0 +1,48 @@
+---
+interface Props {
+  href: string;
+  /** "back" leads with ⟵ and plays "close"; "forward" trails ⟶ and plays "open". */
+  direction?: "back" | "forward";
+}
+
+const { href, direction = "forward" } = Astro.props;
+---
+
+<a href={href} data-nav-link={direction}>
+  {direction === "back" && "⟵ "}<slot />{direction === "forward" && " ⟶"}
+</a>
+
+<style>
+  a {
+    align-self: flex-start;
+    font-size: var(--font-step-0);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ui);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-p100);
+    }
+  }
+</style>
+
+<script>
+  import { onPageLoad } from "@lib/page";
+  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
+
+  onPageLoad(() => {
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      "a[data-nav-link]",
+    );
+    const sfx = getSFX();
+
+    bindHoverFocusSFX(links);
+    links.forEach((link) =>
+      link.addEventListener("click", () =>
+        sfx.play(link.dataset.navLink === "back" ? "close" : "open"),
+      ),
+    );
+  });
+</script>

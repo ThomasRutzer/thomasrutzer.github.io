@@ -1,0 +1,35 @@
+/*
+ * React islands can't use Astro scoped styles, so this file is global and
+ * everything is nested under the island's root attribute.
+ */
+[data-cases-overview] {
+  /* Panels bleed out by --space-m on each side, so the column gap has to
+     clear both bleeds. */
+  --card-bleed: var(--space-m);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  column-gap: calc(var(--card-bleed) * 2 + var(--space-s));
+  row-gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+    /* Match the panel's bleed, so outline and panel share the same box. */
+    margin-inline: calc(var(--card-bleed) * -1);
+    padding-inline: var(--card-bleed);
+    border-radius: calc(var(--border-radius-s) + var(--space-xs));
+    color: inherit;
+    text-decoration: none;
+    outline: var(--border-stroke-width) solid transparent;
+    outline-offset: var(--space-3xs);
+    transition: outline-color 140ms ease;
+
+    &:hover,
+    &:focus-visible {
+      outline-color: var(--color-p100);
+    }
+  }
+}

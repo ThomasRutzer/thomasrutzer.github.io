@@ -5,6 +5,7 @@ import CaseStats from "@components/CaseStats.astro";
 import CaseStatus from "@components/CaseStatus.astro";
 import CaseTags from "@components/CaseTags.astro";
 import Footer from "@components/Footer.astro";
+import NavLink from "@components/NavLink.astro";
 import Panel from "@components/Panel.astro";
 import RadialProgress from "@components/RadialProgress.astro";
 import TechHighlights from "@components/TechHighlights.astro";
@@ -34,7 +35,7 @@ const hasStats = (data.stats?.length ?? 0) > 0;
 
 <Layout title={`${data.title} — thomas rutzer`} description={data.description}>
   <main class="container">
-    <a href={CASES_BASE} data-back>⟵ All cases</a>
+    <NavLink href={CASES_BASE} direction="back">All cases</NavLink>
 
     <CaseHeader
       title={data.title}
@@ -117,20 +118,6 @@ const hasStats = (data.stats?.length ?? 0) > 0;
     color: var(--color-foreground);
   }
 
-  a[data-back] {
-    align-self: flex-start;
-    font-size: var(--font-step-0);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-ui);
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--color-p100);
-    }
-  }
-
   div[data-case-meta] {
     display: flex;
     flex-wrap: wrap;
@@ -151,18 +138,3 @@ const hasStats = (data.stats?.length ?? 0) > 0;
     text-align: center;
   }
 </style>
-
-<script>
-  import { onPageLoad } from "@lib/page";
-  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
-
-  onPageLoad(() => {
-    const back = document.querySelectorAll<HTMLAnchorElement>("a[data-back]");
-    const sfx = getSFX();
-
-    bindHoverFocusSFX(back);
-    back.forEach((link) =>
-      link.addEventListener("click", () => sfx.play("close")),
-    );
-  });
-</script>
