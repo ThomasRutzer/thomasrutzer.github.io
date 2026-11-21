@@ -1,25 +1,3 @@
----
-import Grid from "./Grid.astro";
-import GridItem from "./GridItem.astro";
-import SectionTitle from "./SectionTitle.astro";
-import SoundToggle from "./SoundToggle.astro";
----
-
-<header class="container">
-  <Grid class="top-line" data-hero-top-line>
-    <GridItem span={{ base: 2, sm: 2, md: 2 }} align="start">
-      <SectionTitle withSpacing={false}>Intro</SectionTitle>
-    </GridItem>
-    <GridItem span={{ base: 2, sm: 2, md: 2 }} justify="center" align="start">
-      <SoundToggle />
-    </GridItem>
-    <GridItem span={{ base: 2, sm: 2, md: 2 }} justify="end" align="start">
-      <div class="status-line">
-        <p class="location" data-hero-location>50.93825° N 6.89799° E</p>
-      </div>
-    </GridItem>
-  </Grid>
-</header>
 <section class="container">
   <h1 data-hero-title>
     Hej, I'm <span class="name">Thomas</span>. <br />I architect & engineer <span
@@ -52,26 +30,6 @@ import SoundToggle from "./SoundToggle.astro";
 </noscript>
 
 <style>
-  .top-line {
-    color: var(--color-foreground);
-    font-family: var(--font-main);
-    font-size: var(--font-step-0);
-    margin-bottom: var(--space-m);
-    padding-bottom: var(--space-m);
-    padding-top: var(--space-m);
-  }
-
-  .status-line {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-
-  .location {
-    text-align: right;
-    font-feature-settings: "tnum";
-  }
-
   h1 {
     --stroke-width: 0.01em;
     --stroke-opacity: 10%;

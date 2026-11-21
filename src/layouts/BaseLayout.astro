@@ -1,6 +1,9 @@
 ---
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
+import Grid from "@components/Grid.astro";
+import GridItem from "@components/GridItem.astro";
+import SoundToggle from "@components/SoundToggle.astro";
 import "../site.css";
 
 interface Props {
@@ -110,9 +113,37 @@ const jsonLd = {
     <ClientRouter />
   </head>
   <body>
+    <header class="container">
+      <Grid class="top-line">
+        <GridItem span={{ base: 2, sm: 2, md: 2 }} align="start">
+          <slot name="header-start" />
+        </GridItem>
+        <GridItem
+          span={{ base: 2, sm: 2, md: 2 }}
+          justify="center"
+          align="start"
+        >
+          <SoundToggle />
+        </GridItem>
+        <GridItem span={{ base: 2, sm: 2, md: 2 }} justify="end" align="start">
+          <slot name="header-end" />
+        </GridItem>
+      </Grid>
+    </header>
     <slot />
   </body>
 </html>
+
+<style>
+  .top-line {
+    color: var(--color-foreground);
+    font-family: var(--font-main);
+    font-size: var(--font-step-0);
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-m);
+    padding-top: var(--space-m);
+  }
+</style>
 
 <script>
   import { onPageLoad } from "@lib/page";

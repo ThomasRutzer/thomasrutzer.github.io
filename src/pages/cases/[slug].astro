@@ -34,9 +34,11 @@ const hasStats = (data.stats?.length ?? 0) > 0;
 ---
 
 <Layout title={`${data.title} — thomas rutzer`} description={data.description}>
-  <main class="container">
-    <NavLink href={CASES_BASE} direction="back">All cases</NavLink>
+  <NavLink slot="header-start" href={CASES_BASE} direction="back">
+    All cases
+  </NavLink>
 
+  <main class="container">
     <CaseHeader
       title={data.title}
       startDate={data.startDate}
@@ -114,7 +116,7 @@ const hasStats = (data.stats?.length ?? 0) > 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-l);
-    padding-block: var(--space-2xl) var(--space-l);
+    padding-block: 0 var(--space-l);
     color: var(--color-foreground);
   }
 

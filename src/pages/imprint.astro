@@ -1,12 +1,12 @@
 ---
-import Footer from "@components/Footer.astro";
+import NavLink from "@components/NavLink.astro";
 import Layout from "@layouts/BaseLayout.astro";
 ---
 
 <Layout title="Imprint — thomas rutzer">
-  <main class="container">
-    <a href="/" data-back>⟵ Back to home</a>
+  <NavLink slot="header-start" href="/" direction="back">Back to home</NavLink>
 
+  <main class="container">
     <h1>Imprint</h1>
 
     <section>
@@ -95,7 +95,7 @@ import Layout from "@layouts/BaseLayout.astro";
     display: flex;
     flex-direction: column;
     gap: var(--space-l);
-    padding-block: var(--space-2xl) var(--space-l);
+    padding-block: 0 var(--space-l);
     color: var(--color-foreground);
   }
 
@@ -125,12 +125,6 @@ import Layout from "@layouts/BaseLayout.astro";
     &:focus-visible {
       color: var(--color-p100);
     }
-  }
-
-  a[data-back] {
-    font-size: var(--font-step-0);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 </style>
 

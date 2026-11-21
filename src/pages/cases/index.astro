@@ -28,9 +28,9 @@ const summaries: CaseSummary[] = cases.map((c, i) => ({
   title="All cases — thomas rutzer"
   description="Selected work by Thomas Rutzer: architecture & engineering of unique interfaces & interactions for the browser platform."
 >
-  <main class="container">
-    <NavLink href="/" direction="back">Back to home</NavLink>
+  <NavLink slot="header-start" href="/" direction="back">Back to home</NavLink>
 
+  <main class="container">
     <SectionTitle tag="h1" withSpacing={false}>All cases</SectionTitle>
 
     <CasesOverview client:load cases={summaries}>
@@ -56,7 +56,7 @@ const summaries: CaseSummary[] = cases.map((c, i) => ({
     display: flex;
     flex-direction: column;
     gap: var(--space-l);
-    padding-block: var(--space-2xl) var(--space-l);
+    padding-block: 0 var(--space-l);
     color: var(--color-foreground);
   }
 </style>

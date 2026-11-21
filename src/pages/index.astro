@@ -5,10 +5,14 @@ import FocusAreas from "@components/FocusAreas.astro";
 import Footer from "@components/Footer.astro";
 import Hero from "@components/Hero.astro";
 import SectionConnector from "@components/SectionConnector.astro";
+import SectionTitle from "@components/SectionTitle.astro";
 import Layout from "@layouts/BaseLayout.astro";
 ---
 
 <Layout>
+  <SectionTitle slot="header-start" withSpacing={false}>Intro</SectionTitle>
+  <p slot="header-end">50.93825° N 6.89799° E</p>
+
   <Hero />
   <Cases />
 
@@ -20,3 +24,10 @@ import Layout from "@layouts/BaseLayout.astro";
   <About />
   <Footer />
 </Layout>
+
+<style>
+  p {
+    text-align: right;
+    font-feature-settings: "tnum";
+  }
+</style>
