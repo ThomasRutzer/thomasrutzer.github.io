@@ -1,0 +1,168 @@
+---
+import CaseBy from "@components/CaseBy.astro";
+import CaseHeader from "@components/CaseHeader.astro";
+import CaseStats from "@components/CaseStats.astro";
+import CaseStatus from "@components/CaseStatus.astro";
+import CaseTags from "@components/CaseTags.astro";
+import Footer from "@components/Footer.astro";
+import Panel from "@components/Panel.astro";
+import RadialProgress from "@components/RadialProgress.astro";
+import TechHighlights from "@components/TechHighlights.astro";
+import Layout from "@layouts/BaseLayout.astro";
+import { CASES_BASE } from "@lib/cases";
+import { getCollection, type CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const cases = await getCollection("cases");
+  return cases.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"cases">;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+
+const hasBusinessCase = (data.businessCase?.length ?? 0) > 0;
+const hasTeam = (data.team?.length ?? 0) > 0;
+const hasStats = (data.stats?.length ?? 0) > 0;
+---
+
+<Layout title={`${data.title} — thomas rutzer`} description={data.description}>
+  <main class="container">
+    <a href={CASES_BASE} data-back>⟵ All cases</a>
+
+    <CaseHeader
+      title={data.title}
+      startDate={data.startDate}
+      endDate={data.endDate}
+    />
+
+    <div data-case-meta>
+      <CaseBy by={data.by} />
+      <CaseStatus status={data.status} />
+      <CaseTags tags={data.tags} />
+    </div>
+
+    {
+      data.description && (
+        <Panel name="Brief">
+          <p>{data.description}</p>
+        </Panel>
+      )
+    }
+
+    {
+      hasBusinessCase && (
+        <Panel name="Business case">
+          <aside>
+            {data.businessCase!.map((m) => (
+              <RadialProgress
+                label={m.label}
+                value={m.value}
+                progress={m.progress}
+              />
+            ))}
+          </aside>
+        </Panel>
+      )
+    }
+
+    {
+      hasTeam && (
+        <Panel name="Team">
+          <aside>
+            {data.team!.map((m) => (
+              <RadialProgress
+                label={m.label}
+                value={m.value}
+                progress={m.progress}
+              />
+            ))}
+          </aside>
+        </Panel>
+      )
+    }
+
+    {
+      hasStats && (
+        <Panel name="Key figures">
+          <CaseStats stats={data.stats!} />
+        </Panel>
+      )
+    }
+
+    {
+      data.tech.length > 0 && (
+        <Panel name="Tech">
+          <TechHighlights tech={data.tech} />
+        </Panel>
+      )
+    }
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding-block: var(--space-2xl) var(--space-l);
+    color: var(--color-foreground);
+  }
+
+  a[data-back] {
+    align-self: flex-start;
+    font-size: var(--font-step-0);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ui);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-p100);
+    }
+  }
+
+  div[data-case-meta] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+  p {
+    max-width: 60ch;
+    text-indent: var(--copy-text-indent);
+  }
+
+  aside {
+    display: flex;
+    gap: var(--space-m);
+    justify-content: center;
+    text-align: center;
+  }
+</style>
+
+<script>
+  import { onPageLoad } from "@lib/page";
+  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
+
+  onPageLoad(() => {
+    const back = document.querySelectorAll<HTMLAnchorElement>("a[data-back]");
+    const sfx = getSFX();
+
+    bindHoverFocusSFX(back);
+    back.forEach((link) =>
+      link.addEventListener("click", () => sfx.play("close")),
+    );
+  });
+</script>

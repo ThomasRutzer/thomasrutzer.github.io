@@ -16,14 +16,21 @@ const Heading = `h${level}` as const;
 
 <!--
   Shared structure between the case detail hero and the overview cards:
-  panel > title + duration. Anything passed in the default slot is detail-only
-  content. The React overview card mirrors this markup, so keep them in sync.
+  panel > title + duration. The React overview card mirrors this markup, so
+  keep them in sync. Keep detail-only content out of here: everything inside
+  is part of the morph snapshot and would be scaled with the panel.
+
+  The detail hero (level 1) carries the view-transition names statically;
+  overview cards only get them while transitioning.
 -->
-<Panel>
-  <Heading>{title}</Heading>
-  <CaseDuration startDate={startDate} endDate={endDate} />
-  <slot />
-</Panel>
+<header class:list={{ hero: level === 1 }}>
+  <Panel>
+    <Heading>{title}</Heading>
+    <div data-case-duration>
+      <CaseDuration startDate={startDate} endDate={endDate} />
+    </div>
+  </Panel>
+</header>
 
 <style>
   h1,
@@ -36,6 +43,19 @@ const Heading = `h${level}` as const;
 
     &::first-line {
       color: var(--color-ui);
+    }
+  }
+
+  .hero {
+    view-transition-name: case-panel;
+
+    h1 {
+      view-transition-name: case-title;
+      width: fit-content;
+    }
+
+    [data-case-duration] {
+      view-transition-name: case-duration;
     }
   }
 </style>
