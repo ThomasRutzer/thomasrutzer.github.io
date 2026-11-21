@@ -1,0 +1,71 @@
+import { CASES_BASE } from "@lib/cases";
+import type {
+  TransitionBeforePreparationEvent,
+  TransitionBeforeSwapEvent,
+} from "astro:transitions/client";
+
+/**
+ * Shared-element morph between an overview card and the case detail hero.
+ *
+ * The detail hero carries `case-panel`, `case-title` and `case-duration`
+ * statically (CaseHeader `.hero`). View-transition names must be unique, so
+ * overview cards only get them while transitioning, via `data-transitioning`
+ * on the card's `header` (see CaseHeader styles). The header sits inside an
+ * Astro slot, which React treats as static HTML, so this never causes a
+ * hydration mismatch.
+ *
+ * Registered once at module level: listeners live on `document`, which
+ * survives ClientRouter swaps.
+ */
+
+const ATTR = "data-transitioning";
+
+const cardHeader = (root: ParentNode, slug: string) =>
+  root.querySelector<HTMLElement>(
+    `a[data-case-id="${CSS.escape(slug)}"] header`,
+  );
+
+/** `/cases/lost-and-found/` → `lost-and-found`; anything else → null. */
+const slugFrom = (url: URL) => {
+  const match = url.pathname.match(
+    new RegExp(`^${CASES_BASE}/([^/]+)/?$`),
+  );
+  return match ? decodeURIComponent(match[1]) : null;
+};
+
+const isArchive = (url: URL) =>
+  url.pathname.replace(/\/$/, "") === CASES_BASE;
+
+// Forward (archive → detail, by click or browser history): flag the target's
+// card before the old page is snapshotted. Clear any leftover flag from an
+// interrupted navigation first, or two elements would share a name and the
+// browser would skip the transition.
+document.addEventListener("astro:before-preparation", (event) => {
+  const { from, to } = event as TransitionBeforePreparationEvent;
+
+  document
+    .querySelectorAll(`[${ATTR}]`)
+    .forEach((el) => el.removeAttribute(ATTR));
+
+  const slug = slugFrom(to);
+  if (!slug || !isArchive(from)) return;
+
+  cardHeader(document, slug)?.setAttribute(ATTR, "");
+});
+
+// Back (detail → archive, by link or browser history): flag the matching card
+// in the incoming document before it is swapped in and snapshotted, then
+// clear it once the transition is done so the next click starts clean.
+document.addEventListener("astro:before-swap", (event) => {
+  const { from, to, newDocument, viewTransition } =
+    event as TransitionBeforeSwapEvent;
+
+  const slug = slugFrom(from);
+  if (!slug || !isArchive(to)) return;
+
+  const header = cardHeader(newDocument, slug);
+  if (!header) return;
+
+  header.setAttribute(ATTR, "");
+  viewTransition.finished.finally(() => header.removeAttribute(ATTR));
+});

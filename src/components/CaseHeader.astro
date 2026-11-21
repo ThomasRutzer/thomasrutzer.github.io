@@ -21,7 +21,8 @@ const Heading = `h${level}` as const;
   is part of the morph snapshot and would be scaled with the panel.
 
   The detail hero (level 1) carries the view-transition names statically;
-  overview cards only get them while transitioning.
+  overview cards only get them while transitioning (data-transitioning, set
+  by @lib/case-transitions).
 -->
 <header class:list={{ hero: level === 1 }}>
   <Panel>
@@ -40,18 +41,21 @@ const Heading = `h${level}` as const;
     line-height: var(--font-step-3-line-height);
     color: var(--color-p100);
     max-width: 16ch;
+    /* Snapshot only the text box, not the full row, so the morph is tight. */
+    width: fit-content;
 
     &::first-line {
       color: var(--color-ui);
     }
   }
 
-  .hero {
+  .hero,
+  header[data-transitioning] {
     view-transition-name: case-panel;
 
-    h1 {
+    h1,
+    h2 {
       view-transition-name: case-title;
-      width: fit-content;
     }
 
     [data-case-duration] {
@@ -59,3 +63,29 @@ const Heading = `h${level}` as const;
     }
   }
 </style>
+
+<style is:global>
+  /* Card ↔ hero morph. Pseudo-elements live on <html>, hence global. */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(case-panel),
+    ::view-transition-group(case-title),
+    ::view-transition-group(case-duration) {
+      animation-duration: 520ms;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* Keep the title at its natural size and anchor it top-left, so a
+       different line wrap cross-fades instead of stretching the glyphs. */
+    ::view-transition-old(case-title),
+    ::view-transition-new(case-title) {
+      width: auto;
+      height: 100%;
+      object-fit: none;
+      object-position: left top;
+    }
+  }
+</style>
+
+<script>
+  import "@lib/case-transitions";
+</script>
