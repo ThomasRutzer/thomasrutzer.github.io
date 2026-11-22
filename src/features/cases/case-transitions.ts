@@ -1,5 +1,5 @@
-import { CASES_BASE } from "@lib/cases";
-import { CATALOG_BASE } from "@lib/catalog/routes";
+import { CASES_BASE } from "@features/cases/cases";
+import { CATALOG_BASE } from "@lib/routes";
 import type {
   TransitionBeforePreparationEvent,
   TransitionBeforeSwapEvent,

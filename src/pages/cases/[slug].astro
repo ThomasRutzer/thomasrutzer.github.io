@@ -1,16 +1,16 @@
 ---
-import CaseBy from "@components/CaseBy.astro";
-import CaseHeader from "@components/CaseHeader.astro";
-import CaseStats from "@components/CaseStats.astro";
-import CaseStatus from "@components/CaseStatus.astro";
-import CaseTags from "@components/CaseTags.astro";
+import CaseBy from "@features/cases/CaseBy.astro";
+import CaseHeader from "@features/cases/CaseHeader.astro";
+import CaseStats from "@features/cases/CaseStats.astro";
+import CaseStatus from "@features/cases/CaseStatus.astro";
+import CaseTags from "@features/cases/CaseTags.astro";
 import Footer from "@components/Footer.astro";
 import NavLink from "@components/NavLink.astro";
 import Panel from "@components/Panel.astro";
 import RadialProgress from "@components/RadialProgress.astro";
-import TechHighlights from "@components/TechHighlights.astro";
+import TechHighlights from "@features/cases/TechHighlights.astro";
 import Layout from "@layouts/BaseLayout.astro";
-import { CATALOG_BASE } from "@lib/catalog/routes";
+import { CATALOG_BASE } from "@lib/routes";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {

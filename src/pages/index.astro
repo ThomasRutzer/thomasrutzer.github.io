@@ -1,6 +1,6 @@
 ---
 import About from "@components/About.astro";
-import Cases from "@components/Cases.astro";
+import Cases from "@features/cases/Cases.astro";
 import FocusAreas from "@components/FocusAreas.astro";
 import Footer from "@components/Footer.astro";
 import Hero from "@components/Hero.astro";
@@ -19,7 +19,7 @@ import Layout from "@layouts/BaseLayout.astro";
   <div class="container">
     <SectionConnector withSpacing={false} />
   </div>
-    <FocusAreas />
+  <FocusAreas />
 
   <About />
   <Footer />

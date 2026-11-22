@@ -1,11 +1,11 @@
 ---
-import Catalog, { type CatalogEntry } from "@components/catalog/Catalog";
-import CaseHeader from "@components/CaseHeader.astro";
+import Catalog, { type CatalogEntry } from "@features/catalog/Catalog";
+import CaseHeader from "@features/cases/CaseHeader.astro";
 import Footer from "@components/Footer.astro";
 import NavLink from "@components/NavLink.astro";
 import SectionTitle from "@components/SectionTitle.astro";
 import Layout from "@layouts/BaseLayout.astro";
-import { caseUrl } from "@lib/cases";
+import { caseUrl } from "@features/cases/cases";
 import { getCollection } from "astro:content";
 
 // Newest first.

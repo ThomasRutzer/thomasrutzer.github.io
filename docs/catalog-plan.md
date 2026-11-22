@@ -43,9 +43,9 @@ Detail-only (fade in): by, status, tags, brief, business case, team, key figures
 
 ## Phase 2: Shared building blocks (done)
 
-- `src/components/CaseHeader.astro`: `header > Panel > h1|h2 + [data-case-duration] > CaseDuration`. Props: `title`, `startDate`, `endDate`, `level`.
+- `src/features/cases/CaseHeader.astro`: `header > Panel > h1|h2 + [data-case-duration] > CaseDuration`. Props: `title`, `startDate`, `endDate`, `level`.
 - `level={1}` adds the `hero` modifier, which sets the three view-transition names statically.
-- `src/lib/cases.ts`: `CASES_BASE` and `caseUrl(id)`. The collection `id` (file name) is the slug.
+- `src/features/cases/cases.ts`: `CASES_BASE` and `caseUrl(id)`. The collection `id` (file name) is the slug.
 
 ## Phase 3: Detail page (done)
 
@@ -55,7 +55,7 @@ Detail-only (fade in): by, status, tags, brief, business case, team, key figures
 ## Phase 4: Catalog page (done)
 
 - `src/pages/catalog/index.astro`: cases sorted newest first, `<Catalog client:load>` with one `CaseHeader` per case as a named slot.
-- `src/components/catalog/Catalog.tsx` + `Catalog.css`: `ul[data-catalog] > li > a[data-case-id]`. Hover/focus/click SFX via React handlers.
+- `src/features/catalog/Catalog.tsx` + `Catalog.css`: `ul[data-catalog] > li > a[data-case-id]`. Hover/focus/click SFX via React handlers.
 - The column gap clears the panel's negative inline margin (`--card-bleed`).
 - `src/components/NavLink.astro`: back/forward links with SFX. Used on the catalog, the detail page, and the home Cases section ("Catalog ⟶").
 

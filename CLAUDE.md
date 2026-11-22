@@ -8,6 +8,22 @@ Thomas Rutzer's personal portfolio, hosted at thomasrutzer.dev. Thomas' focus is
 
 Shared terms (catalog, entry, case, card, …) are defined in [docs/glossary.md](docs/glossary.md). Use them in code, routes, UI copy and docs.
 
+## Folder architecture
+
+Feature-driven, with a shared layer:
+
+- `src/features/<feature>/` holds everything one feature owns: components, React islands, CSS, logic and tests (e.g. `cases`, `catalog`, later `posts`). Import with `@features/*`.
+- `src/components/` holds the shared design system (Panel, Dial, Jack, Signal, Waveform, NavLink, …), with no feature knowledge.
+- `src/lib/` holds cross-cutting helpers (`page.ts`, `sfx.ts`, `routes.ts`).
+- `src/pages/` holds thin routes only: load data, compose features.
+
+Rules:
+
+- Dependencies point one way: features may import `components/`, `layouts/` and `lib/`, never the reverse.
+- Features import each other deliberately: `catalog` may use `cases` (and later `posts`); `cases` must not import `catalog`. Shared route constants live in `lib/routes.ts`.
+- Move something to `components/` only once a second feature needs it.
+- No barrel `index.ts` files: import files directly.
+
 ## Commands
 
 ```sh

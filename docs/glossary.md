@@ -16,7 +16,7 @@ One item in the catalog. Today every entry is a **case**. Later, entries will al
 
 ## Case
 
-A piece of client or personal work, from the `cases` content collection. Each case has its own **detail page** at `/cases/[slug]`, where the slug is the collection `id` (the file name). See [src/lib/cases.ts](../src/lib/cases.ts).
+A piece of client or personal work, from the `cases` content collection. Each case has its own **detail page** at `/cases/[slug]`, where the slug is the collection `id` (the file name). See [src/features/cases/cases.ts](../src/features/cases/cases.ts).
 
 ## Post
 

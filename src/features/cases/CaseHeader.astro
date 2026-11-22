@@ -1,5 +1,5 @@
 ---
-import CaseDuration from "@components/CaseDuration.astro";
+import CaseDuration from "@features/cases/CaseDuration.astro";
 import Panel from "@components/Panel.astro";
 
 interface Props {
@@ -22,7 +22,7 @@ const Heading = `h${level}` as const;
 
   The detail hero (level 1) carries the view-transition names statically;
   catalog cards only get them while transitioning (data-transitioning, set
-  by @lib/case-transitions).
+  by @features/cases/case-transitions).
 -->
 <header class:list={{ hero: level === 1 }}>
   <Panel>
@@ -87,5 +87,5 @@ const Heading = `h${level}` as const;
 </style>
 
 <script>
-  import "@lib/case-transitions";
+  import "@features/cases/case-transitions";
 </script>

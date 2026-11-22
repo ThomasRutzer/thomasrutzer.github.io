@@ -1,9 +1,9 @@
 ---
-import { CATALOG_BASE } from "@lib/catalog/routes";
+import { CATALOG_BASE } from "@lib/routes";
 import { getCollection } from "astro:content";
 import CaseTabs from "./CaseTabs.astro";
-import NavLink from "./NavLink.astro";
-import SectionTitle from "./SectionTitle.astro";
+import NavLink from "@components/NavLink.astro";
+import SectionTitle from "@components/SectionTitle.astro";
 
 const cases = await getCollection("cases");
 ---
