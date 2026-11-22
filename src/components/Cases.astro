@@ -1,5 +1,5 @@
 ---
-import { CASES_BASE } from "@lib/cases";
+import { CATALOG_BASE } from "@lib/catalog/routes";
 import { getCollection } from "astro:content";
 import CaseTabs from "./CaseTabs.astro";
 import NavLink from "./NavLink.astro";
@@ -13,7 +13,7 @@ const cases = await getCollection("cases");
     <SectionTitle withSpacing={true}>Latest Work</SectionTitle>
     <CaseTabs cases={cases} />
     <nav aria-label="Cases">
-      <NavLink href={CASES_BASE}>All cases</NavLink>
+      <NavLink href={CATALOG_BASE}>Catalog</NavLink>
     </nav>
   </div>
 </section>

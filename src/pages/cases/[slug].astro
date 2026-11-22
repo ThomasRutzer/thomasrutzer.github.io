@@ -10,7 +10,7 @@ import Panel from "@components/Panel.astro";
 import RadialProgress from "@components/RadialProgress.astro";
 import TechHighlights from "@components/TechHighlights.astro";
 import Layout from "@layouts/BaseLayout.astro";
-import { CASES_BASE } from "@lib/cases";
+import { CATALOG_BASE } from "@lib/catalog/routes";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -34,8 +34,8 @@ const hasStats = (data.stats?.length ?? 0) > 0;
 ---
 
 <Layout title={`${data.title} — thomas rutzer`} description={data.description}>
-  <NavLink slot="header-start" href={CASES_BASE} direction="back">
-    All cases
+  <NavLink slot="header-start" href={CATALOG_BASE} direction="back">
+    Catalog
   </NavLink>
 
   <main class="container">

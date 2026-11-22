@@ -6,7 +6,7 @@ interface Props {
   title: string;
   startDate: Date;
   endDate?: Date;
-  /** Heading level: the detail page uses 1, overview cards use 2. */
+  /** Heading level: the detail page uses 1, catalog cards use 2. */
   level?: 1 | 2;
 }
 
@@ -15,13 +15,13 @@ const Heading = `h${level}` as const;
 ---
 
 <!--
-  Shared structure between the case detail hero and the overview cards:
-  panel > title + duration. The React overview card mirrors this markup, so
-  keep them in sync. Keep detail-only content out of here: everything inside
+  Shared structure between the case detail hero and the catalog cards:
+  panel > title + duration. The catalog island renders this markup through
+  Astro slots, so there is a single source for it. Keep detail-only content out of here: everything inside
   is part of the morph snapshot and would be scaled with the panel.
 
   The detail hero (level 1) carries the view-transition names statically;
-  overview cards only get them while transitioning (data-transitioning, set
+  catalog cards only get them while transitioning (data-transitioning, set
   by @lib/case-transitions).
 -->
 <header class:list={{ hero: level === 1 }}>

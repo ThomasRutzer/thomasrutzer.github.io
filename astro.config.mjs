@@ -6,6 +6,10 @@ import { defineConfig, fontProviders } from "astro/config";
 export default defineConfig({
   site: "https://thomasrutzer.dev",
   integrations: [react()],
+  // The case listing moved into the catalog; keep old links working.
+  redirects: {
+    "/cases": "/catalog",
+  },
   fonts: [
     {
       provider: fontProviders.local(),

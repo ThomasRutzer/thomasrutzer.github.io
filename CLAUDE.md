@@ -4,6 +4,10 @@
 
 Thomas Rutzer's personal portfolio, hosted at thomasrutzer.dev. Thomas' focus is a split between architecture & engineering unique interfaces & interactions. This two aspects are reflected visually, where architecture is visualized with a purple shade, and the execution of the UI in a yellow shaed. Beyond showcasing web development work, the design deliberately reflects his identity as a musician — aesthetic choices should honour both dimensions.
 
+## Glossary
+
+Shared terms (catalog, entry, case, card, …) are defined in [docs/glossary.md](docs/glossary.md). Use them in code, routes, UI copy and docs.
+
 ## Commands
 
 ```sh

@@ -2,7 +2,7 @@
  * React islands can't use Astro scoped styles, so this file is global and
  * everything is nested under the island's root attribute.
  */
-[data-cases-overview] {
+[data-catalog] {
   /* Panels bleed out by --space-m on each side, so the column gap has to
      clear both bleeds. */
   --card-bleed: var(--space-m);
