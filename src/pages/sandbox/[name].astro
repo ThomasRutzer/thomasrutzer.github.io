@@ -1,0 +1,143 @@
+---
+import Panel from "@components/Panel.astro";
+import Layout from "@layouts/BaseLayout.astro";
+
+/** Dev only: production builds get no paths, so no sandbox page ships. */
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [{ params: { name: "primitives" } }];
+}
+---
+
+<Layout title="Sandbox — primitives">
+  <main class="container">
+    <h1>Primitives</h1>
+
+    <Panel name="Fields">
+      <form role="search" onsubmit="return false">
+        <label>
+          Search
+          <input type="search" name="q" placeholder="status:deployed" />
+        </label>
+        <label>
+          Text
+          <input type="text" name="text" placeholder="Plain text" />
+        </label>
+        <label>
+          Select
+          <select name="status">
+            <option>deployed</option>
+            <option>in progress</option>
+            <option>archived</option>
+          </select>
+        </label>
+        <label>
+          Disabled
+          <input type="text" disabled value="Disabled" />
+        </label>
+      </form>
+    </Panel>
+
+    <Panel name="Switches">
+      <fieldset>
+        <legend>Type</legend>
+        <label data-type="architecture">
+          <input type="checkbox" role="switch" checked />
+          Architecture
+        </label>
+        <label data-type="engineering">
+          <input type="checkbox" role="switch" checked />
+          Engineering
+        </label>
+        <label>
+          <input type="checkbox" role="switch" />
+          Off
+        </label>
+      </fieldset>
+    </Panel>
+
+    <Panel name="Keys">
+      <fieldset data-sandbox-keys>
+        <legend>Solo</legend>
+        <button type="button" data-ui="key" aria-pressed="true">Default</button>
+        <button
+          type="button"
+          data-ui="key"
+          data-type="architecture"
+          aria-pressed="false">Architecture</button
+        >
+        <button
+          type="button"
+          data-ui="key"
+          data-type="engineering"
+          aria-pressed="true">Engineering</button
+        >
+        <button type="button" data-ui="key" aria-pressed="false" disabled
+          >Disabled</button
+        >
+      </fieldset>
+      <p>
+        Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter. Showing
+        <output>3</output> of 7 entries.
+      </p>
+    </Panel>
+
+    <Panel name="Popover">
+      <div>
+        <button type="button" data-ui="key" popovertarget="sandbox-popover"
+          >Toggle popover</button
+        >
+        <div id="sandbox-popover" popover data-ui="popover">
+          A popover with <kbd>Esc</kbd> to close.
+        </div>
+      </div>
+    </Panel>
+  </main>
+</Layout>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding-block: 0 var(--space-l);
+    color: var(--color-foreground);
+  }
+
+  form,
+  fieldset,
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-ui);
+    font-size: var(--font-step-0);
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+</style>
+
+<script>
+  import { onPageLoad } from "@lib/page";
+  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
+
+  onPageLoad(() => {
+    const keys = document.querySelectorAll<HTMLButtonElement>(
+      "[data-sandbox-keys] [data-ui='key']",
+    );
+    bindHoverFocusSFX(keys);
+
+    keys.forEach((key) => {
+      key.addEventListener("click", () => {
+        const pressed = key.getAttribute("aria-pressed") !== "true";
+        key.setAttribute("aria-pressed", String(pressed));
+        getSFX().play(pressed ? "toggle-on" : "toggle-off");
+      });
+    });
+  });
+</script>
