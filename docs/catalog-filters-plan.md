@@ -10,7 +10,7 @@ Brings the filter form and URL-driven state from the React prototype (`example/F
 | 0. Feature-driven folders      | Done  | `1a237bf` |
 | 0. Exclude `example/` from tsc | Done  | `69ae7c4` |
 | 1. Primitives (`site.css`)     | Done  | `b67b91d` |
-| 2. Filter logic and editors    | Done  |           |
+| 2. Filter logic and editors    | Done  | `f002760` |
 | 3. Filter UI                   | Open  |           |
 | 4. Music-themed list           | Open  |           |
 | 5. Manual checks               | Open  |           |
