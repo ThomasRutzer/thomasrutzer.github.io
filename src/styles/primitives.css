@@ -13,11 +13,17 @@
  */
 
 :root {
-  --control-bg: color-mix(in srgb, var(--color-foreground) 80%, var(--color-muted));
+  --control-bg: color-mix(
+    in srgb,
+    var(--color-foreground) 80%,
+    var(--color-muted)
+  );
   --control-border: var(--color-muted);
   --control-fg: var(--color-ui);
   --control-fg-dim: color-mix(in srgb, var(--color-ui) 45%, transparent);
   --control-accent: var(--color-p100);
+  /* The mute LED. The palette has no red, so it lives here. */
+  --control-mute: #f2766b;
 }
 
 /* Architecture is purple, engineering is yellow. */
@@ -96,40 +102,58 @@
 
 /* ---------------------------------------------------------------- Switch */
 
+/*
+ * Looks like a short linear Progress: a row of bars. Off, every bar is in
+ * --color-ui. On, an accent layer fills the bars one by one (25 ms per bar,
+ * as in Progress) and drains them in reverse. Both layers are gradients, so
+ * it works without pseudo-elements on inputs.
+ */
 :where(input[type="checkbox"][role="switch"]) {
-  --switch-size: 1.1em;
+  --switch-bars: 8;
+  --switch-bar: 3px;
+  --switch-gap: 2px;
 
   appearance: none;
   flex-shrink: 0;
-  inline-size: calc(var(--switch-size) * 2);
-  block-size: var(--switch-size);
-  margin: 0;
-  border: var(--border-stroke-width) solid var(--control-border);
-  border-radius: var(--switch-size);
-  background-color: var(--control-bg);
-  /* The knob is a gradient, so it works without pseudo-elements on inputs. */
-  background-image: radial-gradient(
-    circle closest-side,
-    var(--control-fg-dim) 70%,
-    transparent 75%
+  inline-size: calc(
+    var(--switch-bars) * var(--switch-bar) + (var(--switch-bars) - 1) *
+      var(--switch-gap)
   );
-  background-size: calc(var(--switch-size) - 2px) 100%;
+  block-size: var(--space-s);
+  margin: 0;
+  border: 0;
+  border-radius: 1px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--control-accent) 0 var(--switch-bar),
+      transparent var(--switch-bar) calc(var(--switch-bar) + var(--switch-gap))
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-ui) 0 var(--switch-bar),
+      transparent var(--switch-bar) calc(var(--switch-bar) + var(--switch-gap))
+    );
+  background-size:
+    0% 100%,
+    100% 100%;
   background-position: 0 0;
   background-repeat: no-repeat;
   cursor: pointer;
   vertical-align: middle;
   transition:
     outline-color 140ms ease,
-    background-position 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-image 200ms ease;
+    background-size calc(var(--switch-bars) * 25ms)
+      steps(var(--switch-bars), end),
+    filter 200ms ease;
 
   &:checked {
-    background-image: radial-gradient(
-      circle closest-side,
-      var(--control-accent) 70%,
-      transparent 75%
+    background-size:
+      100% 100%,
+      100% 100%;
+    filter: drop-shadow(
+      0 0 0.25em color-mix(in srgb, var(--control-accent) 60%, transparent)
     );
-    background-position: 100% 0;
   }
 
   &:disabled {
@@ -208,6 +232,11 @@
     transition:
       background-color 140ms ease,
       box-shadow 140ms ease;
+  }
+
+  /* A mute key lights in the mute color. */
+  &[data-mode="mute"] {
+    --control-accent: var(--control-mute);
   }
 
   &[aria-pressed="true"] {

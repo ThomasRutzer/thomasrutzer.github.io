@@ -8,6 +8,7 @@
   "icon": "eclipse",
   "image": "https://example.com/image.jpg",
   "status": "deployed",
+  "featured": true,
   "businessCase": [
     {
       "label": "handled items per year",

@@ -6,6 +6,7 @@
   "tags": [],
   "icon": "twin",
   "status": "deployed",
+  "featured": false,
   "businessCase": [
     {
       "label": "Lockers Fleet",

@@ -1,0 +1,114 @@
+/*
+ * React islands can't use Astro scoped styles, so this file is global and
+ * everything is nested under the editor's root attribute. Base looks for the
+ * slider, keys and fieldset come from primitives.css.
+ */
+[data-fader] {
+  /* One row per enum value; the cap's detents line up with the row centers. */
+  --fader-row: 2rem;
+
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: var(--space-xs) var(--space-s);
+  color: var(--control-fg);
+  font-size: var(--font-step-0);
+
+  [data-fader-strip] {
+    display: contents;
+  }
+
+  [data-ui="slider"] {
+    inline-size: auto;
+    /* The track runs from the first row's center to the last row's center. */
+    padding-block: calc(var(--fader-row) / 2);
+    padding-inline: var(--space-s);
+  }
+
+  [data-fader-control] {
+    display: flex;
+    justify-content: center;
+    block-size: 100%;
+  }
+
+  [data-ui="slider-track"] {
+    flex-grow: 0;
+    inline-size: 0.25rem;
+    block-size: 100%;
+  }
+
+  [data-ui="slider-thumb"] {
+    inline-size: 2.5rem;
+    block-size: 1rem;
+    transition:
+      outline-color 140ms ease,
+      bottom 160ms cubic-bezier(0.23, 1, 0.32, 1);
+
+    &[data-dragging] {
+      transition: outline-color 140ms ease;
+    }
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The marks, like dB labels beside the fader slot. */
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    block-size: var(--fader-row);
+    color: var(--control-fg-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition:
+      color 140ms ease,
+      opacity 140ms ease;
+
+    &::before {
+      content: "";
+      inline-size: 0.75em;
+      block-size: var(--border-stroke-width);
+      background-color: currentColor;
+    }
+
+    &[aria-current="true"] {
+      color: var(--control-fg);
+    }
+
+    &[data-state="solo"] {
+      color: var(--control-accent);
+    }
+
+    &[data-state="mute"] {
+      color: var(--control-mute);
+    }
+
+    &.dim {
+      opacity: 0.4;
+    }
+
+    output {
+      color: inherit;
+      opacity: 0.7;
+    }
+  }
+
+  [data-fader-keys] {
+    display: flex;
+    grid-column: 1;
+    justify-content: center;
+    gap: var(--space-3xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-fader] {
+    [data-ui="slider-thumb"],
+    li {
+      transition-duration: 0ms;
+    }
+  }
+}
