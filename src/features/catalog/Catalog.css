@@ -1,51 +1,60 @@
 /*
  * React islands can't use Astro scoped styles, so this file is global and
  * everything is nested under the island's root attribute. The list's filter
- * animation is GSAP Flip, in Catalog.tsx.
+ * animation is GSAP Flip, in Catalog.tsx. The views bring their own files
+ * (views/*.css, views/Track.astro).
  */
 [data-catalog] {
-  /* Panels bleed out by --space-m on each side, so the column gap has to
-     clear both bleeds. */
-  --card-bleed: var(--space-m);
+  /* Track.astro and the arrangement switch layouts on this container. */
+  container: catalog / inline-size;
+  /* The arrangement's lane names. */
+  --lane-head: 14rem;
 
   display: flex;
   flex-direction: column;
-  gap: var(--space-l);
+  gap: var(--space-s);
 
-  > ul {
-    /* Flip positions leaving cards absolutely, relative to the list. */
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    column-gap: calc(var(--card-bleed) * 2 + var(--space-s));
-    row-gap: var(--space-l);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  /* The record: a dark hardware panel, like the form and the desk. */
+  [data-record] {
+    padding: var(--space-2xs);
+    border-radius: calc(var(--border-radius-s) + var(--space-3xs));
+    background-color: var(--control-bg);
+    color: var(--control-fg);
   }
 
-  > ul a {
-    display: block;
-    /* Match the panel's bleed, so outline and panel share the same box. */
-    margin-inline: calc(var(--card-bleed) * -1);
-    padding-inline: var(--card-bleed);
-    border-radius: calc(var(--border-radius-s) + var(--space-xs));
-    color: inherit;
-    text-decoration: none;
-    outline: var(--border-stroke-width) solid transparent;
-    outline-offset: var(--space-3xs);
-    transition: outline-color 140ms ease;
+  /* Empty state: "Silence." over a flat waveform. */
+  [data-silence] {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+    padding-block: var(--space-l);
+    color: var(--control-fg-dim);
+    text-align: center;
 
-    &:hover,
-    &:focus-visible {
-      outline-color: var(--color-p100);
+    .waveform {
+      inline-size: min(20rem, 100%);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    p:first-of-type {
+      font-family: var(--font-title);
+      font-size: var(--font-step-2);
+      color: var(--control-fg);
     }
   }
+}
 
-  /* Empty state. */
-  > p {
-    margin: 0;
-    color: var(--color-foreground);
-    font-size: var(--font-step-1);
+/* Architecture and engineering are two buses, purple and yellow: on the
+   desk and in the drawer's fader. */
+:is([data-mixer], [data-filter-drawer]) {
+  [data-value="architecture"] {
+    --control-accent: var(--color-p100);
+  }
+
+  [data-value="engineering"] {
+    --control-accent: var(--color-y100);
   }
 }

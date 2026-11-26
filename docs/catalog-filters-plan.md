@@ -12,7 +12,7 @@ Brings the filter form and URL-driven state from the React prototype (`example/F
 | 1. Primitives (`site.css`)     | Done        | `b67b91d` |
 | 2. Filter logic and editors    | Done        | `f002760` |
 | 3. Filter UI                   | In progress |           |
-| 4. Music-themed list           | Open        |           |
+| 4. Music-themed list           | In progress |           |
 | 5. Manual checks               | Open        |           |
 
 ## Decisions
@@ -167,6 +167,16 @@ Depends on feedback on the sketch.
 - **Empty state:** "Silence." over a flat `Waveform`.
 - Both views render the same `<ol>`.
 - Commits: the tracklist first, then the arrangement.
+
+### As built
+
+- **`type` field:** `fields.ts` extends the case schema with `type: z.array(tagTypeSchema)`, filled by `catalogData()` from `tags[].type`. As an array of an enum it gets the fader ("Bus", hotkey `T`). Marks carry `data-value`, so architecture and engineering take purple and yellow on the desk and in the drawer.
+- **`views/Mixer.tsx`:** every field's editor side by side. The drawer and its hotkeys stay as the keyboard path. The desk's levels count the entries the search and the _other_ fields' filters leave, so soloing one strip drops the others' levels. Fader marks gained a level meter (one segment per entry).
+- **`views/Track.astro`:** the slot content, replacing the `CaseHeader` cards. Catalog numbers go by release order (oldest is `TR-001`). Duration counts whole months, inclusive (`timeline.ts`). Running entries end at build time and show a `Signal`. It carries the morph's view-transition names while transitioning.
+- **`views/Tracklist.tsx`:** the shared `<ol>`. Sides are labelled per row (`A`, `B`, `A/B`, or none), not grouped, so the order stays newest first.
+- **`views/Arrangement.tsx`:** the ruler, above the same `<ol>`, from `@container catalog (min-width: 56rem)`. Clip positions go into a generated `<style>` as `--start` / `--end`, since inline styles are not allowed.
+- **Loop brace:** the year filter is still deferred, so for now the brace spans what currently plays. It becomes the year filter once `YearRangeEditor` exists.
+- **Not checked in a browser yet**: Phase 5 covers the morph from a track row to the hero, Flip on lanes, and the narrow and wide layouts.
 
 ## Phase 5: Manual checks
 

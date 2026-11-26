@@ -15,14 +15,14 @@ const Heading = `h${level}` as const;
 ---
 
 <!--
-  Shared structure between the case detail hero and the catalog cards:
-  panel > title + duration. The catalog island renders this markup through
-  Astro slots, so there is a single source for it. Keep detail-only content out of here: everything inside
-  is part of the morph snapshot and would be scaled with the panel.
+  The case detail hero: panel > title + duration. Keep detail-only content
+  out of here: everything inside is part of the morph snapshot and would be
+  scaled with the panel.
 
-  The detail hero (level 1) carries the view-transition names statically;
-  catalog cards only get them while transitioning (data-transitioning, set
-  by @features/cases/case-transitions).
+  The hero (level 1) carries the view-transition names statically. Its
+  counterpart in the catalog is the track (@features/catalog/views/Track),
+  which only gets them while transitioning (data-transitioning, set by
+  @features/cases/case-transitions).
 -->
 <header class:list={{ hero: level === 1 }}>
   <Panel>

@@ -1,0 +1,35 @@
+/*
+ * The tracklist. Global (React island), nested under the list's root
+ * attribute. Each row's own layout (tracklist row or arrangement lane) is in
+ * Track.astro.
+ */
+[data-tracklist] {
+  /* Flip positions leaving tracks absolutely, relative to the list. */
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* Visible tracks come first, so hidden ones never sit between two rows. */
+  > li:not([hidden]) + li:not([hidden]) {
+    border-block-start: var(--border-stroke-width) solid var(--control-border);
+  }
+
+  a {
+    display: block;
+    border-radius: var(--border-radius-s);
+    color: inherit;
+    text-decoration: none;
+    outline: var(--border-stroke-width) solid transparent;
+    outline-offset: calc(var(--border-stroke-width) * -1);
+    transition:
+      outline-color 140ms ease,
+      background-color 140ms ease;
+
+    &:hover,
+    &:focus-visible {
+      outline-color: var(--control-accent);
+      background-color: color-mix(in srgb, var(--color-ui) 4%, transparent);
+    }
+  }
+}

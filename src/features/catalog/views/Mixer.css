@@ -1,0 +1,18 @@
+/*
+ * The mixing desk. Global (React island), nested under the desk's root
+ * attribute. The strips bring their own looks (FaderEditor.css,
+ * ChannelEditor.css).
+ */
+[data-mixer] {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+  padding: var(--space-xs);
+  overflow-x: auto;
+  border-radius: calc(var(--border-radius-s) + var(--space-3xs));
+  background-color: var(--control-bg);
+
+  > * {
+    flex: none;
+  }
+}

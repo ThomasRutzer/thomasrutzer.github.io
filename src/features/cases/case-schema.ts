@@ -1,5 +1,8 @@
 import { z } from "astro/zod";
 
+/** A tag's side of the work: architecture (purple) or engineering (yellow). */
+export const tagTypeSchema = z.enum(["architecture", "engineering"]);
+
 /**
  * The case collection schema. It lives apart from `content.config.ts` so the
  * catalog island can import it without pulling in `astro:content` or the
@@ -19,7 +22,7 @@ export const caseSchema = z.object({
     .array(
       z.object({
         label: z.string(),
-        type: z.enum(["engineering", "architecture"]),
+        type: tagTypeSchema,
       }),
     )
     .optional(),

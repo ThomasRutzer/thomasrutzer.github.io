@@ -2,7 +2,11 @@ import { getSFX, hoverFocusSFX } from "@lib/sfx";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import FilterChip from "./FilterChip";
 import FilterDrawer, { type DrawerStep } from "./FilterDrawer";
-import { hasFilterSyntax, parseFilterInput } from "./filters/engine";
+import {
+  hasFilterSyntax,
+  parseFilterInput,
+  withFilter,
+} from "./filters/engine";
 import type { Filter, FilterConfiguration } from "./filters/model";
 import { SEARCH_HOTKEY, useCatalogHotkeys } from "./hotkeys";
 import { CATALOG_BASE } from "@lib/routes";
@@ -20,16 +24,6 @@ type Props = {
   onCommit(text: string, filters: Filter[]): void;
   onReset(): void;
 };
-
-/** Replaces a field's filter (one filter per field) or removes it. */
-const withFilter = (
-  filters: readonly Filter[],
-  field: string,
-  next: Filter | undefined,
-) => [
-  ...filters.filter((filter) => filter.field !== field),
-  ...(next ? [next] : []),
-];
 
 /**
  * The catalog's search form: chips, a search field and the filter drawer.

@@ -1,35 +1,49 @@
 ---
 import Catalog, { type CatalogEntry } from "@features/catalog/Catalog";
-import { catalogFilters } from "@features/catalog/filters/fields";
-import CaseHeader from "@features/cases/CaseHeader.astro";
+import { catalogData } from "@features/catalog/filters/fields";
+import { catalogNumber, spanOf } from "@features/catalog/views/timeline";
+import Track from "@features/catalog/views/Track.astro";
 import Footer from "@components/Footer.astro";
 import NavLink from "@components/NavLink.astro";
 import SectionTitle from "@components/SectionTitle.astro";
+import Waveform from "@components/Waveform.astro";
 import Layout from "@layouts/BaseLayout.astro";
 import { caseUrl } from "@features/cases/cases";
 import { getCollection } from "astro:content";
+
+// Running entries end at build time.
+const now = new Date();
 
 // Newest first.
 const cases = (await getCollection("cases")).sort(
   (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
 );
 
+// Catalog numbers in release order: the oldest case is TR-001.
+const numbers = new Map(
+  [...cases].reverse().map((c, i) => [c.id, catalogNumber(i)]),
+);
+
+const tracks = cases.map((c, i) => ({
+  case: c,
+  slot: `entry${i}`,
+  number: numbers.get(c.id)!,
+  data: catalogData(c.data),
+  span: spanOf(c.data.startDate, c.data.endDate, now),
+}));
+
 // Slot names are index-based, so they need no camelCase conversion when
 // Astro hands them to React as props. `data` carries only the filtered
 // fields, as plain JSON.
-const entries: CatalogEntry[] = cases.map((c, i) => ({
-  id: c.id,
-  href: caseUrl(c.id),
-  slot: `entry${i}`,
-  title: c.data.title,
-  description: c.data.description,
-  tech: c.data.tech,
-  data: Object.fromEntries(
-    catalogFilters.fields.map(({ field }) => [
-      field,
-      c.data[field as keyof typeof c.data],
-    ]),
-  ),
+const entries: CatalogEntry[] = tracks.map((t) => ({
+  id: t.case.id,
+  href: caseUrl(t.case.id),
+  slot: t.slot,
+  title: t.case.data.title,
+  description: t.case.data.description,
+  tech: t.case.data.tech,
+  data: t.data,
+  span: t.span,
 }));
 ---
 
@@ -44,16 +58,17 @@ const entries: CatalogEntry[] = cases.map((c, i) => ({
 
     <Catalog client:load entries={entries}>
       {
-        cases.map((c, i) => (
-          <CaseHeader
-            slot={`entry${i}`}
-            level={2}
-            title={c.data.title}
-            startDate={c.data.startDate}
-            endDate={c.data.endDate}
+        tracks.map((t) => (
+          <Track
+            slot={t.slot}
+            number={t.number}
+            title={t.case.data.title}
+            types={t.data.type}
+            span={t.span}
           />
         ))
       }
+      <Waveform slot="silence" flat aspectRatio={16} />
     </Catalog>
   </main>
 

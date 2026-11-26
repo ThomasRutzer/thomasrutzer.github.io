@@ -12,9 +12,11 @@ interface Label {
 interface Props {
   labels?: Label[];
   aspectRatio?: number;
+  /** A flat line: silence. */
+  flat?: boolean;
 }
 
-const { labels = [], aspectRatio = 1 } = Astro.props;
+const { labels = [], aspectRatio = 1, flat = false } = Astro.props;
 
 // Fixed waveform data (sampled audio waveform). The SVG viewBox is 0 0 100 100.
 const W = 100;
@@ -104,7 +106,8 @@ const points: [number, number][] = [
 ];
 
 // Flatten the amplitude around the centerline so the wave reads as calmer.
-const AMPLITUDE = 0.45;
+// A flat waveform draws the centerline only.
+const AMPLITUDE = flat ? 0 : 0.45;
 const scaledPoints: [number, number][] = points.map(([x, y]) => [
   x,
   50 + (y - 50) * AMPLITUDE,

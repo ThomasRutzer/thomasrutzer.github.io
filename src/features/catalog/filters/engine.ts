@@ -45,6 +45,16 @@ export function parseFilterInput(
   return { filters, text: text.trim(), errors };
 }
 
+/** Replaces a field's filter (one filter per field) or removes it. */
+export const withFilter = (
+  filters: readonly Filter[],
+  field: string,
+  next: Filter | undefined,
+): Filter[] => [
+  ...filters.filter((filter) => filter.field !== field),
+  ...(next ? [next] : []),
+];
+
 export function matchesFilters(
   record: Record<string, unknown>,
   filters: readonly Filter[],

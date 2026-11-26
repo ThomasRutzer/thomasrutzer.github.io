@@ -119,6 +119,7 @@ export default function FaderEditor({
             return (
               <li
                 key={option}
+                data-value={option}
                 data-state={state}
                 className={
                   (soloed && state !== "solo") || state === "mute"
@@ -128,7 +129,17 @@ export default function FaderEditor({
                 aria-current={option === selected ? "true" : undefined}
               >
                 <span>{option}</span>
-                {n !== undefined && <output>{n}</output>}
+                {n !== undefined && (
+                  <>
+                    <output>{n}</output>
+                    {/* The count as a level: one segment per entry. */}
+                    <span data-level aria-hidden="true">
+                      {fieldValues?.map((_, i) => (
+                        <i key={i} className={i < n ? "active" : undefined} />
+                      ))}
+                    </span>
+                  </>
+                )}
               </li>
             );
           })}
