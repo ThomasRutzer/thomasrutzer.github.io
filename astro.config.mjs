@@ -6,6 +6,15 @@ import { defineConfig, fontProviders } from "astro/config";
 export default defineConfig({
   site: "https://thomasrutzer.dev",
   integrations: [react()],
+  vite: {
+    optimizeDeps: {
+      // The React renderer is served unbundled in dev and imports
+      // `react-dom/client`. Without pre-bundling it, the browser gets the raw
+      // CommonJS file and hydration fails ("does not provide an export named
+      // 'createRoot'").
+      include: ["react-dom/client"],
+    },
+  },
   // The case listing moved into the catalog; keep old links working.
   redirects: {
     "/cases": "/catalog",

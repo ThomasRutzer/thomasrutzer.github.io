@@ -1,21 +1,30 @@
 /*
  * React islands can't use Astro scoped styles, so this file is global and
- * everything is nested under the island's root attribute.
+ * everything is nested under the island's root attribute. The list's filter
+ * animation is GSAP Flip, in Catalog.tsx.
  */
 [data-catalog] {
   /* Panels bleed out by --space-m on each side, so the column gap has to
      clear both bleeds. */
   --card-bleed: var(--space-m);
 
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  column-gap: calc(var(--card-bleed) * 2 + var(--space-s));
-  row-gap: var(--space-l);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
 
-  a {
+  > ul {
+    /* Flip positions leaving cards absolutely, relative to the list. */
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    column-gap: calc(var(--card-bleed) * 2 + var(--space-s));
+    row-gap: var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ul a {
     display: block;
     /* Match the panel's bleed, so outline and panel share the same box. */
     margin-inline: calc(var(--card-bleed) * -1);
@@ -31,5 +40,12 @@
     &:focus-visible {
       outline-color: var(--color-p100);
     }
+  }
+
+  /* Empty state. */
+  > p {
+    margin: 0;
+    color: var(--color-foreground);
+    font-size: var(--font-step-1);
   }
 }

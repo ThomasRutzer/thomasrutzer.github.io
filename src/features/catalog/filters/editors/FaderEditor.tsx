@@ -1,5 +1,5 @@
 import { Slider } from "@base-ui/react/slider";
-import { getSFX } from "@lib/sfx";
+import { getSFX, hoverFocusSFX as hoverSFX } from "@lib/sfx";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import type { FilterEditorProps } from "../model";
 import "./FaderEditor.css";
@@ -10,12 +10,6 @@ type Props = FilterEditorProps<string, string> & {
 };
 
 type State = "solo" | "mute" | undefined;
-
-const canHover = () => window.matchMedia("(hover: hover)").matches;
-const hoverSFX = {
-  onPointerEnter: () => canHover() && getSFX().play("hover"),
-  onFocus: () => getSFX().play("hover"),
-};
 
 const entries = (count: number) =>
   `${count} ${count === 1 ? "entry" : "entries"}`;

@@ -18,6 +18,19 @@ export function getSFX(): UISFXPlayer {
   };
 }
 
+/**
+ * React props that play the hover cue on hover (pointer devices only) and on
+ * focus, the counterpart of `bindHoverFocusSFX` for islands.
+ */
+export const hoverFocusSFX = {
+  onPointerEnter: () => {
+    if (window.matchMedia("(hover: hover)").matches) getSFX().play("hover");
+  },
+  onFocus: () => {
+    getSFX().play("hover");
+  },
+};
+
 export function bindHoverFocusSFX(
   elements: Iterable<HTMLElement>,
   opts: {

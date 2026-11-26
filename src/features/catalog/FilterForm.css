@@ -1,0 +1,131 @@
+/*
+ * The catalog's search form. Global (React island), nested under the form's
+ * root attribute. Base looks for the field, keys, switch and kbd come from
+ * primitives.css.
+ */
+[data-filter-form] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-xs);
+  border-radius: calc(var(--border-radius-s) + var(--space-3xs));
+  background-color: var(--control-bg);
+  color: var(--control-fg);
+  font-size: var(--font-step-0);
+
+  /* Search field, drawer trigger and reset in one row. */
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  label:has(input[type="search"]) {
+    position: relative;
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+
+    /* The label text is for screen readers; the placeholder shows the hint. */
+    > span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    input {
+      flex: 1;
+      padding-inline-end: calc(var(--space-2xs) + 2em);
+    }
+
+    kbd {
+      position: absolute;
+      inset-inline-end: var(--space-2xs);
+      pointer-events: none;
+    }
+  }
+
+  [data-ui="key"] kbd {
+    margin-inline-start: var(--space-3xs);
+  }
+
+  /* Chips. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-3xs) var(--space-3xs) var(--space-3xs) var(--space-2xs);
+    border: var(--border-stroke-width) solid var(--control-border);
+    border-radius: var(--border-radius-s);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    > span {
+      color: var(--control-fg-dim);
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      color: var(--control-fg-dim);
+      cursor: pointer;
+    }
+
+    b {
+      font-weight: inherit;
+      color: var(--control-accent);
+    }
+
+    &[data-negate] {
+      --control-accent: var(--control-mute);
+
+      b {
+        text-decoration: line-through;
+      }
+    }
+
+    button {
+      inline-size: 1.6em;
+      block-size: 1.6em;
+      padding: 0;
+      border: 0;
+      border-radius: var(--border-radius-s);
+      background: none;
+      color: var(--control-fg-dim);
+      cursor: pointer;
+      outline: var(--border-stroke-width) solid transparent;
+      transition: outline-color 140ms ease;
+
+      &:hover,
+      &:focus-visible {
+        outline-color: var(--control-accent);
+        color: var(--control-fg);
+      }
+    }
+  }
+
+  /* Live count and errors. */
+  p {
+    margin: 0;
+    color: var(--control-fg-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [role="alert"] {
+    color: var(--control-mute);
+  }
+}

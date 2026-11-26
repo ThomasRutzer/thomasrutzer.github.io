@@ -1,0 +1,52 @@
+/*
+ * The filter drawer's content. The drawer is portalled to <body>, so these
+ * rules hang off the popup's own attribute, not the catalog's. The drawer
+ * parts themselves come from primitives.css.
+ */
+[data-filter-drawer] {
+  font-size: var(--font-step-0);
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-step-1);
+  }
+
+  /* The description. */
+  h2 + p {
+    margin: var(--space-3xs) 0 var(--space-s);
+    color: var(--control-fg-dim);
+  }
+
+  /* Field list. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+
+    > span {
+      color: var(--control-fg-dim);
+      text-transform: uppercase;
+    }
+  }
+
+  [data-ui="key"] kbd {
+    margin-inline-start: var(--space-3xs);
+  }
+
+  /* The editor, then the way back to the field list. */
+  [data-fader],
+  [data-channel] {
+    display: flex;
+    inline-size: fit-content;
+    margin-block-end: var(--space-s);
+  }
+}

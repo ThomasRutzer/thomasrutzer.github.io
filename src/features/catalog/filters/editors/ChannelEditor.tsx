@@ -1,15 +1,9 @@
-import { getSFX } from "@lib/sfx";
+import { getSFX, hoverFocusSFX as hoverSFX } from "@lib/sfx";
 import type { FilterEditorProps } from "../model";
 import "./ChannelEditor.css";
 
 type Props = FilterEditorProps<boolean, boolean | undefined> & {
   label: string;
-};
-
-const canHover = () => window.matchMedia("(hover: hover)").matches;
-const hoverSFX = {
-  onPointerEnter: () => canHover() && getSFX().play("hover"),
-  onFocus: () => getSFX().play("hover"),
 };
 
 /**

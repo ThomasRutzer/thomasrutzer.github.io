@@ -58,6 +58,14 @@ export function matchesFilters(
   });
 }
 
+/**
+ * Whether the input holds typed syntax (`field:value`). Plain text searches
+ * as you type; typed syntax applies on submit.
+ */
+export function hasFilterSyntax(input: string): boolean {
+  return /(^|\s)-?[A-Za-z_]\w*:/.test(input);
+}
+
 /** Reads `{ status: ["deployed"], type: ["-architecture"] }`, e.g. from URLSearchParams. */
 export function parseFilterState(
   state: Record<string, readonly string[]>,

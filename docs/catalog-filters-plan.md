@@ -4,23 +4,23 @@ Brings the filter form and URL-driven state from the React prototype (`example/F
 
 ## Status
 
-| Phase                          | State | Commit    |
-| ------------------------------ | ----- | --------- |
-| 0. Rename to catalog, glossary | Done  | `23c308b` |
-| 0. Feature-driven folders      | Done  | `1a237bf` |
-| 0. Exclude `example/` from tsc | Done  | `69ae7c4` |
-| 1. Primitives (`site.css`)     | Done  | `b67b91d` |
-| 2. Filter logic and editors    | Done  | `f002760` |
-| 3. Filter UI                   | Open  |           |
-| 4. Music-themed list           | Open  |           |
-| 5. Manual checks               | Open  |           |
+| Phase                          | State       | Commit    |
+| ------------------------------ | ----------- | --------- |
+| 0. Rename to catalog, glossary | Done        | `23c308b` |
+| 0. Feature-driven folders      | Done        | `1a237bf` |
+| 0. Exclude `example/` from tsc | Done        | `69ae7c4` |
+| 1. Primitives (`site.css`)     | Done        | `b67b91d` |
+| 2. Filter logic and editors    | Done        | `f002760` |
+| 3. Filter UI                   | In progress |           |
+| 4. Music-themed list           | Open        |           |
+| 5. Manual checks               | Open        |           |
 
 ## Decisions
 
 - The catalog stays a React island forever. Editors are defined together with their filter type, as in the prototype.
 - Entries are cases now and posts later. The case collection schema in `content.config.ts` is the catalog's schema: filters are configured from it, with no separate catalog entry schema.
 - Editors are generic by data type: a boolean field gets the channel, an enum field gets the fader. A field's editor follows from its zod type in the schema, as `enumFilter` already does in the prototype.
-- Kept from the prototype: `@tanstack/react-hotkeys`, the base-ui `Drawer` and `Slider`, and the typed query syntax (`status:deployed`, `-type:architecture`) as an easter egg.
+- Kept from the prototype: `@tanstack/react-hotkeys`, the base-ui `Drawer` and `Slider`, fuzzy text search with `fuse.js`, GSAP, and the typed query syntax (`status:deployed`, `-type:architecture`) as an easter egg.
 - Dropped: nuqs, the base-ui `Toggle`, and msw.
 - Tests are deferred.
 - `example/` is deleted after the port.
@@ -41,6 +41,7 @@ src/features/catalog/
     fields.ts                  catalogFilters = defineFilters(caseSchema, …)
     editors/                   ChannelEditor.tsx, FaderEditor.tsx, EditorSandbox.tsx (dev)
   url-state.ts                 useCatalogUrl
+  use-catalog-results.ts       filters, then Fuse search
   hotkeys.ts                   catalog hotkey map
   views/                       Tracklist.tsx, Arrangement.tsx (phase 4)
 ```
@@ -138,13 +139,16 @@ A channel strip like a mixing desk fader.
 - **`Catalog.tsx`:**
   - Filtering toggles `hidden` and order on the slot cards, so the morph to the detail page keeps working.
   - A live region announces the count ("3 of 7 entries").
-  - Every filter change fades and blurs the list.
+  - Every change animates with GSAP Flip: leaving cards fade and blur out, staying cards glide to their new place, arriving cards fade and blur in. Flip clears its inline styles when done, so the case morph never snapshots a moved card. Reduced motion skips it (`gsap.matchMedia`).
+- **Search** (`use-catalog-results.ts`), as in the prototype: structured filters first, then Fuse over `title`, `description` and `tech` (`threshold: 0.3`). While searching, cards are ordered by relevance.
+  - Plain text searches as you type. Typed syntax applies on Enter.
+  - A committed or cleared filter closes the drawer, as in the prototype, so the list's animation shows the change.
 - **Sound effects:**
   - `toggle-on` / `toggle-off` when a filter changes
   - `hover` on hover and focus
   - `open` / `close` for the drawer
   - `undo` on reset
-- **Hydration:** the first paint shows all entries. The URL filter then applies under the fade and blur.
+- **Hydration:** the first paint shows all entries. The URL filter then applies under the same Flip animation.
 
 ## Phase 4: Music-themed list (`views/`)
 

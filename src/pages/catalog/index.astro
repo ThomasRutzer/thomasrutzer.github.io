@@ -1,5 +1,6 @@
 ---
 import Catalog, { type CatalogEntry } from "@features/catalog/Catalog";
+import { catalogFilters } from "@features/catalog/filters/fields";
 import CaseHeader from "@features/cases/CaseHeader.astro";
 import Footer from "@components/Footer.astro";
 import NavLink from "@components/NavLink.astro";
@@ -14,11 +15,21 @@ const cases = (await getCollection("cases")).sort(
 );
 
 // Slot names are index-based, so they need no camelCase conversion when
-// Astro hands them to React as props.
+// Astro hands them to React as props. `data` carries only the filtered
+// fields, as plain JSON.
 const entries: CatalogEntry[] = cases.map((c, i) => ({
   id: c.id,
   href: caseUrl(c.id),
   slot: `entry${i}`,
+  title: c.data.title,
+  description: c.data.description,
+  tech: c.data.tech,
+  data: Object.fromEntries(
+    catalogFilters.fields.map(({ field }) => [
+      field,
+      c.data[field as keyof typeof c.data],
+    ]),
+  ),
 }));
 ---
 
