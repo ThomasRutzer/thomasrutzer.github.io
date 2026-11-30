@@ -79,7 +79,12 @@
 
 <script>
   import { onPageLoad } from "@lib/page";
-  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
+  import {
+    bindHoverFocusSFX,
+    getSFX,
+    onSFXEnabledChange,
+    setSFXEnabled,
+  } from "@lib/sfx";
 
   onPageLoad(() => {
     const sfx = getSFX();
@@ -90,7 +95,7 @@
 
     bindHoverFocusSFX(buttons);
 
-    buttons.forEach((button) => {
+    const unsubscribers = Array.from(buttons, (button) => {
       const label = button.querySelector<HTMLElement>(
         "[data-sound-toggle-label]",
       );
@@ -107,11 +112,14 @@
         const enabled = !sfx.isEnabled();
 
         if (!enabled) sfx.play("toggle-off");
-        sfx.setEnabled(enabled);
+        setSFXEnabled(enabled);
         if (enabled) sfx.play("toggle-on");
-
-        render(enabled);
       });
+
+      // Stay in sync when an Island or another toggle flips SFX.
+      return onSFXEnabledChange(render);
     });
+
+    return () => unsubscribers.forEach((unsubscribe) => unsubscribe());
   });
 </script>
