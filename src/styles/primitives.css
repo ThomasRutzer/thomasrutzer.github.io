@@ -15,19 +15,27 @@
   --focus-ring-outer: var(--color-p400);
 }
 
-/* Architecture is purple, engineering is yellow. */
-:where(.theme-architecture) {
+/*
+ * Accents: Architecture is purple, UI Engineering is yellow. Patch cables
+ * have no default here: without an accent, they keep their own foreground
+ * cable and yellow spark (see PatchCable.astro).
+ */
+:where(.accent-architecture) {
   --control-accent: var(--color-p200);
   --control-accent-fill: var(--color-p100);
   --focus-ring-inner: var(--color-p100);
   --focus-ring-outer: var(--color-p400);
+  --cable-color: var(--color-p200);
+  --cable-spark: var(--color-p100);
 }
 
-:where(.theme-engineering) {
+:where(.accent-ui-engineering) {
   --control-accent: var(--color-y100);
   --control-accent-fill: var(--color-y100);
   --focus-ring-inner: var(--color-y100);
   --focus-ring-outer: var(--color-y300);
+  --cable-color: var(--color-y100);
+  --cable-spark: var(--color-y100);
 }
 
 /*
@@ -48,7 +56,7 @@
  * On light surfaces it is two-tone: a bright inner band (box-shadow) and a
  * dark outer band (outline). Inside `.surface-dark` the bright band alone is
  * the ring. `--focus-halo` is declared here, on the element, so it picks up
- * the element's own theme. Primitives with their own box-shadow (e.g.
+ * the element's own accent. Primitives with their own box-shadow (e.g.
  * .primary-button) add the halo to their list.
  */
 :where(
@@ -127,7 +135,6 @@
     );
   }
 }
-
 
 :where(input[type="search"], input[type="text"], select) {
   min-width: 0;

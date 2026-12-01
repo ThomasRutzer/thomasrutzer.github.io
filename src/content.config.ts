@@ -8,11 +8,11 @@ const caseCollection = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     startDate: z.string().transform((str) => new Date(str)),
-    endDate: z.string().transform((str) => new Date(str)).optional(),
-    by: z.union([
-      z.string(),
-      z.object({ label: z.string(), url: z.url() }),
-    ]),
+    endDate: z
+      .string()
+      .transform((str) => new Date(str))
+      .optional(),
+    by: z.union([z.string(), z.object({ label: z.string(), url: z.url() })]),
     tags: z
       .array(
         z.object({

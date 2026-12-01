@@ -18,7 +18,8 @@ _Avoid_: Frontend, design, UX
 
 **Focus area**:
 One of the two halves, Architecture or UI Engineering. Also the home section
-that presents both side by side.
+that presents both side by side. A UI element shows its Focus area through an
+Accent.
 
 ## Content
 
@@ -58,7 +59,8 @@ _Avoid_: Card (a Card contains a Panel), box
 **Patch cable**:
 A draggable cable between Jacks. In **select** mode, plugging it into a Jack
 chooses something (a Case in Latest Work). In **tether** mode it only connects
-two points.
+two points. An Accent colours its cable, Plug and Spark; without one, the cable
+is foreground-coloured.
 
 **Jack**:
 A socket a Patch cable plugs into. A cable has one **origin** and one or more
@@ -68,7 +70,8 @@ A socket a Patch cable plugs into. A cable has one **origin** and one or more
 The draggable end of a Patch cable.
 
 **Spark**:
-The yellow glow that runs along a cable when it connects.
+The glow that runs along a cable when it connects. Yellow by default, purple
+on a cable with the Architecture Accent.
 
 **Section connector**:
 A tethered Patch cable drawn between page sections, purely decorative.
@@ -83,6 +86,13 @@ A rotary knob that shows a 0–1 value.
 A sampled audio wave used as a timeline, with labelled points along it.
 
 ## Interaction
+
+**Accent**:
+The colour of a Focus area, applied to a UI element. Set with
+`.accent-architecture` or `.accent-ui-engineering` on the element or an
+ancestor, or with an `accent` prop. Without one, an element uses its default
+colours.
+_Avoid_: Theme (that is the whole site's look, e.g. dark mode)
 
 **SFX**:
 The short interface sounds on hover, focus and click. Hover and focus always

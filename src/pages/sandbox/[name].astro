@@ -53,11 +53,11 @@ const surfaces = ["light", "dark"] as const;
             <div class:list={{ "surface-dark": surface === "dark" }}>
               <fieldset>
                 <legend>Type</legend>
-                <label class="theme-architecture">
+                <label class="accent-architecture">
                   <input type="checkbox" role="switch" checked />
                   Architecture
                 </label>
-                <label class="theme-engineering">
+                <label class="accent-ui-engineering">
                   <input type="checkbox" role="switch" checked />
                   Engineering
                 </label>
@@ -78,10 +78,16 @@ const surfaces = ["light", "dark"] as const;
                 <button type="button" class="primary-button">
                   Get in touch
                 </button>
-                <button type="button" class="primary-button theme-architecture">
+                <button
+                  type="button"
+                  class="primary-button accent-architecture"
+                >
                   Architecture
                 </button>
-                <button type="button" class="primary-button theme-engineering">
+                <button
+                  type="button"
+                  class="primary-button accent-ui-engineering"
+                >
                   Engineering
                 </button>
                 <button type="button" class="primary-button" disabled>
@@ -90,7 +96,10 @@ const surfaces = ["light", "dark"] as const;
                 <button type="button" class="ghost-button">
                   Ghost
                 </button>
-                <button type="button" class="ghost-button theme-engineering">
+                <button
+                  type="button"
+                  class="ghost-button accent-ui-engineering"
+                >
                   Ghost engineering
                 </button>
               </fieldset>
@@ -104,10 +113,10 @@ const surfaces = ["light", "dark"] as const;
               <fieldset>
                 <legend>Links</legend>
                 <a href="#">Plain link</a>
-                <a href="#" class="theme-architecture">
+                <a href="#" class="accent-architecture">
                   Architecture
                 </a>
-                <a href="#" class="theme-engineering">
+                <a href="#" class="accent-ui-engineering">
                   Engineering
                 </a>
                 <a href="#" class="primary-button">
@@ -133,7 +142,7 @@ const surfaces = ["light", "dark"] as const;
                 <button
                   type="button"
                   data-ui="key"
-                  class="theme-architecture"
+                  class="accent-architecture"
                   aria-pressed="false"
                 >
                   Architecture
@@ -141,7 +150,7 @@ const surfaces = ["light", "dark"] as const;
                 <button
                   type="button"
                   data-ui="key"
-                  class="theme-engineering"
+                  class="accent-ui-engineering"
                   aria-pressed="true"
                 >
                   Engineering

@@ -6,9 +6,15 @@ interface Props {
   width?: "sm" | "md" | "lg" | "full";
   direction?: "normal" | "reverse";
   withSpacing?: boolean;
+  accent?: "architecture" | "ui-engineering";
 }
 
-const { width = "md", direction = "normal", withSpacing = true } = Astro.props;
+const {
+  width = "md",
+  direction = "normal",
+  withSpacing = true,
+  accent,
+} = Astro.props;
 ---
 
 <div
@@ -18,7 +24,7 @@ const { width = "md", direction = "normal", withSpacing = true } = Astro.props;
   ]}
   aria-hidden="true"
 >
-  <PatchCable mode="tether">
+  <PatchCable mode="tether" accent={accent}>
     <Jack data-cable-origin />
     <Jack data-cable-target />
   </PatchCable>
