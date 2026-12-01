@@ -70,9 +70,7 @@ function lightningPath(start: Point, end: Point): string {
     points.push({ x, y });
   }
 
-  return points
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
-    .join(" ");
+  return points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
 }
 
 const prefersReducedMotion = () =>

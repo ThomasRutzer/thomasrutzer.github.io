@@ -20,6 +20,9 @@ const entries =
         featured: data.featured,
       }))
     : [];
+
+/** Every set renders once per surface: the page, and the dark Panel well. */
+const surfaces = ["light", "dark"] as const;
 ---
 
 <Layout title={`Sandbox — ${name}`}>
@@ -38,91 +41,182 @@ const entries =
       <main class="container">
         <h1>Primitives</h1>
 
-        <Panel name="Fields">
-          <form role="search" onsubmit="return false">
-            <label>
-              Search
-              <input type="search" name="q" placeholder="status:deployed" />
-            </label>
-            <label>
-              Text
-              <input type="text" name="text" placeholder="Plain text" />
-            </label>
-            <label>
-              Select
-              <select name="status">
-                <option>deployed</option>
-                <option>in progress</option>
-                <option>archived</option>
-              </select>
-            </label>
-            <label>
-              Disabled
-              <input type="text" disabled value="Disabled" />
-            </label>
-          </form>
-        </Panel>
-
-        <Panel name="Switches">
-          <fieldset>
-            <legend>Type</legend>
-            <label data-type="architecture">
-              <input type="checkbox" role="switch" checked />
-              Architecture
-            </label>
-            <label data-type="engineering">
-              <input type="checkbox" role="switch" checked />
-              Engineering
-            </label>
-            <label>
-              <input type="checkbox" role="switch" />
-              Off
-            </label>
-          </fieldset>
-        </Panel>
-
-        <Panel name="Keys">
-          <fieldset data-sandbox-keys>
-            <legend>Solo</legend>
-            <button type="button" data-ui="key" aria-pressed="true">
-              Default
-            </button>
-            <button
-              type="button"
-              data-ui="key"
-              data-type="architecture"
-              aria-pressed="false"
-            >
-              Architecture
-            </button>
-            <button
-              type="button"
-              data-ui="key"
-              data-type="engineering"
-              aria-pressed="true"
-            >
-              Engineering
-            </button>
-            <button type="button" data-ui="key" aria-pressed="false" disabled>
-              Disabled
-            </button>
-          </fieldset>
-          <p>
-            Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter. Showing
-            <output>3</output> of 7 entries.
-          </p>
-        </Panel>
-
-        <Panel name="Popover">
-          <div>
-            <button type="button" data-ui="key" popovertarget="sandbox-popover">
-              Toggle popover
-            </button>
-            <div id="sandbox-popover" popover data-ui="popover">
-              A popover with <kbd>Esc</kbd> to close.
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <form role="search" onsubmit="return false">
+                <label>
+                  Search
+                  <input type="search" name="q" placeholder="status:deployed" />
+                </label>
+                <label>
+                  Text
+                  <input type="text" name="text" placeholder="Plain text" />
+                </label>
+                <label>
+                  Select
+                  <select name="status">
+                    <option>deployed</option>
+                    <option>in progress</option>
+                    <option>archived</option>
+                  </select>
+                </label>
+                <label>
+                  Disabled
+                  <input type="text" disabled value="Disabled" />
+                </label>
+              </form>
             </div>
-          </div>
-        </Panel>
+          ))}
+        </section>
+
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset>
+                <legend>Type</legend>
+                <label class="accent-architecture">
+                  <input type="checkbox" role="switch" checked />
+                  Architecture
+                </label>
+                <label class="accent-ui-engineering">
+                  <input type="checkbox" role="switch" checked />
+                  Engineering
+                </label>
+                <label>
+                  <input type="checkbox" role="switch" />
+                  Off
+                </label>
+              </fieldset>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset data-sandbox-buttons>
+                <legend>Press</legend>
+                <button type="button" class="primary-button">
+                  Get in touch
+                </button>
+                <button
+                  type="button"
+                  class="primary-button accent-architecture"
+                >
+                  Architecture
+                </button>
+                <button
+                  type="button"
+                  class="primary-button accent-ui-engineering"
+                >
+                  Engineering
+                </button>
+                <button type="button" class="primary-button" disabled>
+                  Disabled
+                </button>
+                <button type="button" class="ghost-button">
+                  Ghost
+                </button>
+                <button
+                  type="button"
+                  class="ghost-button accent-ui-engineering"
+                >
+                  Ghost engineering
+                </button>
+              </fieldset>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset>
+                <legend>Links</legend>
+                <a href="#">Plain link</a>
+                <a href="#" class="accent-architecture">
+                  Architecture
+                </a>
+                <a href="#" class="accent-ui-engineering">
+                  Engineering
+                </a>
+                <a href="#" class="primary-button">
+                  Button link
+                </a>
+              </fieldset>
+              <p>
+                An inline <a href="#">link inside running text</a> that may wrap
+                onto a second line when the column gets narrow.
+              </p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset data-sandbox-keys>
+                <legend>Solo</legend>
+                <button type="button" data-ui="key" aria-pressed="true">
+                  Default
+                </button>
+                <button
+                  type="button"
+                  data-ui="key"
+                  class="accent-architecture"
+                  aria-pressed="false"
+                >
+                  Architecture
+                </button>
+                <button
+                  type="button"
+                  data-ui="key"
+                  class="accent-ui-engineering"
+                  aria-pressed="true"
+                >
+                  Engineering
+                </button>
+                <button
+                  type="button"
+                  data-ui="key"
+                  aria-pressed="false"
+                  disabled
+                >
+                  Disabled
+                </button>
+              </fieldset>
+              <p>
+                Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter.
+                Showing <output>3</output> of 7 entries.
+              </p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset>
+                <legend>Popover</legend>
+                <button
+                  type="button"
+                  data-ui="key"
+                  popovertarget={`sandbox-popover-${surface}`}
+                >
+                  Toggle popover
+                </button>
+                <div
+                  id={`sandbox-popover-${surface}`}
+                  popover
+                  data-ui="popover"
+                >
+                  A popover with <kbd>Esc</kbd> to close.
+                </div>
+              </fieldset>
+            </div>
+          ))}
+        </section>
       </main>
     )
   }
@@ -137,6 +231,26 @@ const entries =
     color: var(--color-foreground);
   }
 
+  /* One set per row: the page surface left, the dark surface right. */
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-s);
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+      padding: var(--space-s);
+      border-radius: var(--border-radius-s);
+    }
+  }
+
+  .surface-dark {
+    background: var(--color-surface-dark);
+    color: var(--color-ui);
+  }
+
   form,
   fieldset,
   p {
@@ -144,8 +258,11 @@ const entries =
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-xs);
-    color: var(--color-ui);
     font-size: var(--font-step-0);
+  }
+
+  legend {
+    color: inherit;
   }
 
   label {
@@ -171,6 +288,17 @@ const entries =
         key.setAttribute("aria-pressed", String(pressed));
         getSFX().play(pressed ? "toggle-on" : "toggle-off");
       });
+    });
+
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-sandbox-buttons] button",
+    );
+    bindHoverFocusSFX(buttons, {
+      skip: (button) => button.matches(":disabled"),
+    });
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => getSFX().play("press"));
     });
   });
 </script>

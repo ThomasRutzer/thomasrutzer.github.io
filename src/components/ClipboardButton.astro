@@ -7,29 +7,22 @@ interface Props {
 const { label, copy } = Astro.props;
 ---
 
-<button type="button" class="clipboard-field" data-copy={copy} title="Copy to clipboard">
+<button
+  type="button"
+  class="ghost-button clipboard-field"
+  data-copy={copy}
+  title="Copy to clipboard"
+>
   <span class="label">{label}</span>
   <span class="confirm">Copied to clipboard</span>
 </button>
 
 <style>
+  /* Chrome, hover and focus come from .ghost-button in primitives.css. */
   .clipboard-field {
     display: grid;
     align-items: center;
-    border: none;
-    background: none;
-    padding: 0;
-    margin: 0;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
     text-align: left;
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--color-p300);
-    }
 
     span {
       grid-area: 1 / 1;

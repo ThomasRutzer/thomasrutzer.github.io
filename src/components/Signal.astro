@@ -35,15 +35,33 @@ const { variant = "purple" } = Astro.props;
 
   @keyframes pulse {
     0%,
-    100% { opacity: 0.2; }
-    8%   { opacity: 1; }
-    14%  { opacity: 0.25; }
-    22%  { opacity: 0.75; }
-    30%  { opacity: 0.15; }
-    55%  { opacity: 0.9; }
-    62%  { opacity: 0.2; }
-    75%  { opacity: 0.55; }
-    85%  { opacity: 0.15; }
+    100% {
+      opacity: 0.2;
+    }
+    8% {
+      opacity: 1;
+    }
+    14% {
+      opacity: 0.25;
+    }
+    22% {
+      opacity: 0.75;
+    }
+    30% {
+      opacity: 0.15;
+    }
+    55% {
+      opacity: 0.9;
+    }
+    62% {
+      opacity: 0.2;
+    }
+    75% {
+      opacity: 0.55;
+    }
+    85% {
+      opacity: 0.15;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

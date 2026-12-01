@@ -3,9 +3,11 @@ interface Props {
   mode?: "select" | "tether";
   /** Index of the target the plug initially rests on (select mode). */
   active?: number;
+  /** Colours cable, plug and spark. An accent class on an ancestor works too. */
+  accent?: "architecture" | "ui-engineering";
 }
 
-const { mode = "select", active = 0 } = Astro.props;
+const { mode = "select", active = 0, accent } = Astro.props;
 ---
 
 <!--
@@ -13,7 +15,11 @@ const { mode = "select", active = 0 } = Astro.props;
   `data-cable-origin` and at least one `data-cable-target` element (e.g. Jack).
   See ./patch-cable.ts for behaviour and events.
 -->
-<patch-cable data-mode={mode} data-active={active}>
+<patch-cable
+  class:list={[accent && `accent-${accent}`]}
+  data-mode={mode}
+  data-active={active}
+>
   <slot />
 
   <svg aria-hidden="true">
@@ -26,6 +32,10 @@ const { mode = "select", active = 0 } = Astro.props;
 
 <style>
   patch-cable {
+    /* Fallbacks for a cable without an accent; accent classes set both. */
+    --_cable: var(--cable-color, var(--color-foreground));
+    --_spark: var(--cable-spark, var(--color-y100));
+
     display: block;
     position: relative;
     height: 100%;
@@ -43,19 +53,19 @@ const { mode = "select", active = 0 } = Astro.props;
 
   path[data-cable] {
     fill: none;
-    stroke: var(--color-foreground);
+    stroke: var(--_cable);
     stroke-width: 4;
   }
 
   path[data-spark] {
     fill: none;
-    stroke: var(--color-y100);
+    stroke: var(--_spark);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
     opacity: 0;
-    filter: drop-shadow(0 0 3px var(--color-y100))
-      drop-shadow(0 0 6px var(--color-y100));
+    filter: drop-shadow(0 0 3px var(--_spark))
+      drop-shadow(0 0 6px var(--_spark));
   }
 
   [data-plug] {
@@ -65,9 +75,9 @@ const { mode = "select", active = 0 } = Astro.props;
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--color-foreground);
+    background: var(--_cable);
     border: 3px solid var(--color-bg);
-    box-shadow: 0 0 0 1px var(--color-foreground);
+    box-shadow: 0 0 0 1px var(--_cable);
     cursor: grab;
     -webkit-tap-highlight-color: transparent;
     touch-action: none;

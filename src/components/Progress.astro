@@ -11,7 +11,9 @@ const clamped = Math.max(0, Math.min(100, progress));
 
 const BAR_COUNT = 40;
 const activeCount = Math.round((clamped / 100) * BAR_COUNT);
-const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({ active: i < activeCount }));
+const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({
+  active: i < activeCount,
+}));
 ---
 
 <figure>
@@ -29,7 +31,10 @@ const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({ active: i < activeCo
   >
     {
       bars.map((bar, i) => (
-        <span class:list={["bar", { active: bar.active }]} style={`--i: ${i}`} />
+        <span
+          class:list={["bar", { active: bar.active }]}
+          style={`--i: ${i}`}
+        />
       ))
     }
   </div>
@@ -76,7 +81,8 @@ const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({ active: i < activeCo
     background: var(--color-ui);
 
     &.active {
-      animation: bar-fill 0.4s calc(var(--i) * 25ms) ease both,
+      animation:
+        bar-fill 0.4s calc(var(--i) * 25ms) ease both,
         bar-glow 3s calc(var(--i) * 90ms) ease-in-out infinite;
     }
   }
