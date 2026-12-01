@@ -8,7 +8,7 @@ import {
   withFilter,
 } from "./filters/engine";
 import type { Filter, FilterConfiguration } from "./filters/model";
-import { SEARCH_HOTKEY, useCatalogHotkeys } from "./hotkeys";
+import { SEARCH_HOTKEY, useCatalogHotkeys, withShortcut } from "./hotkeys";
 import { CATALOG_BASE } from "@lib/routes";
 import "./FilterForm.css";
 
@@ -120,23 +120,6 @@ export default function FilterForm({
       onSubmit={handleSubmit}
     >
       <div>
-        <label>
-          <span>Search the catalog</span>
-          <input
-            ref={inputRef}
-            type="search"
-            name="q"
-            value={draft}
-            placeholder="Search, or try status:deployed"
-            aria-invalid={errors.length > 0 || undefined}
-            aria-describedby={allErrors.length ? "catalog-errors" : undefined}
-            aria-keyshortcuts={SEARCH_HOTKEY}
-            onChange={(event) => handleChange(event.target.value)}
-            {...hoverFocusSFX}
-          />
-          <kbd aria-hidden="true">{SEARCH_HOTKEY}</kbd>
-        </label>
-
         <FilterDrawer
           configuration={configuration}
           filters={filters}
@@ -150,9 +133,29 @@ export default function FilterForm({
           }
         />
 
+        <label>
+          <span>Search the catalog</span>
+          <input
+            ref={inputRef}
+            type="search"
+            name="q"
+            value={draft}
+            placeholder={`${withShortcut("Search", SEARCH_HOTKEY)}, or try status:deployed`}
+            aria-invalid={errors.length > 0 || undefined}
+            aria-describedby={allErrors.length ? "catalog-errors" : undefined}
+            aria-keyshortcuts={SEARCH_HOTKEY}
+            onChange={(event) => handleChange(event.target.value)}
+            {...hoverFocusSFX}
+          />
+        </label>
+
+        <button type="submit" className="primary-button" {...hoverFocusSFX}>
+          Search
+        </button>
+
         <button
           type="button"
-          data-ui="key"
+          className="ghost-button"
           disabled={!text && !draft && filters.length === 0}
           onClick={handleReset}
           {...hoverFocusSFX}

@@ -6,6 +6,14 @@ export const SEARCH_HOTKEY = "/" satisfies Hotkey;
 /** Opens the filter drawer on its field list. */
 export const DRAWER_HOTKEY = "F" satisfies Hotkey;
 
+/** A hotkey as text; a sequence's chords are joined with spaces. */
+export const shortcutText = (hotkey?: Hotkey) =>
+  typeof hotkey === "string" ? hotkey : hotkey?.join(" ");
+
+/** An action's label with its shortcut appended, e.g. "Add filter (F)". */
+export const withShortcut = (label: string, hotkey?: Hotkey) =>
+  hotkey ? `${label} (${shortcutText(hotkey)})` : label;
+
 type Options = {
   configuration: FilterConfiguration;
   /** The drawer is open. */

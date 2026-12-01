@@ -56,6 +56,7 @@ npm run format #fix format
 - All interactive UI elements must be reachable via Keyboard
 - All interactive UI elements should at least be checked for sound effects, hover and focus should use the same Click anther one.
 - For content switches, a tuple of fade and blur should make the change obvious
+- When a keyboard shortcut for an action is available, append it to the matching label with (SHORTCUT)
 
 ### Variants
 

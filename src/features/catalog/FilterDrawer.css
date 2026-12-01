@@ -38,10 +38,6 @@
     }
   }
 
-  [data-ui="key"] kbd {
-    margin-inline-start: var(--space-3xs);
-  }
-
   /* The editor, then the way back to the field list. */
   [data-fader],
   [data-channel] {

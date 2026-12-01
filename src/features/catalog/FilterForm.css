@@ -13,7 +13,7 @@
   color: var(--control-fg);
   font-size: var(--font-step-0);
 
-  /* Search field, drawer trigger and reset in one row. */
+  /* Drawer trigger, search field, submit and reset in one row. */
   > div {
     display: flex;
     flex-wrap: wrap;
@@ -39,18 +39,16 @@
 
     input {
       flex: 1;
-      padding-inline-end: calc(var(--space-2xs) + 2em);
-    }
-
-    kbd {
-      position: absolute;
-      inset-inline-end: var(--space-2xs);
-      pointer-events: none;
     }
   }
 
-  [data-ui="key"] kbd {
-    margin-inline-start: var(--space-3xs);
+  /*
+   * Add filter and reset: ghost buttons, padded like the controls next to
+   * them. Colors stay with .ghost-button: this file is unlayered and would
+   * override its hover.
+   */
+  > div > .ghost-button {
+    padding: var(--space-3xs) var(--space-2xs);
   }
 
   /* Chips. */
@@ -98,23 +96,11 @@
       }
     }
 
+    /* Remove: chrome, hover and focus come from .ghost-button. */
     button {
       inline-size: 1.6em;
       block-size: 1.6em;
-      padding: 0;
-      border: 0;
-      border-radius: var(--border-radius-s);
-      background: none;
-      color: var(--control-fg-dim);
-      cursor: pointer;
-      outline: var(--border-stroke-width) solid transparent;
-      transition: outline-color 140ms ease;
-
-      &:hover,
-      &:focus-visible {
-        outline-color: var(--control-accent);
-        color: var(--control-fg);
-      }
+      text-align: center;
     }
   }
 

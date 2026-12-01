@@ -2,7 +2,7 @@ import { Drawer } from "@base-ui/react/drawer";
 import { hoverFocusSFX } from "@lib/sfx";
 import { useRef } from "react";
 import type { Filter, FilterConfiguration, FilterField } from "./filters/model";
-import { DRAWER_HOTKEY } from "./hotkeys";
+import { DRAWER_HOTKEY, shortcutText, withShortcut } from "./hotkeys";
 import "./FilterDrawer.css";
 
 /** Which editor the drawer shows: none (the field list) or one field's. */
@@ -54,8 +54,13 @@ export default function FilterDrawer({
     <Drawer.Root open={open} onOpenChange={onOpenChange} swipeDirection="down">
       <Drawer.Trigger
         render={
-          <button type="button" data-ui="key" {...hoverFocusSFX}>
-            Add filter <kbd>{DRAWER_HOTKEY}</kbd>
+          <button
+            type="button"
+            className="ghost-button"
+            aria-keyshortcuts={DRAWER_HOTKEY}
+            {...hoverFocusSFX}
+          >
+            {withShortcut("+ Filter", DRAWER_HOTKEY)}
           </button>
         }
       />
@@ -90,15 +95,15 @@ export default function FilterDrawer({
                         <button
                           type="button"
                           data-ui="key"
+                          aria-keyshortcuts={shortcutText(field.hotkey)}
                           onClick={() => onStepChange({ field, negate: false })}
                           {...hoverFocusSFX}
                         >
-                          {field.label}
-                          {field.hotkey && <kbd>{field.hotkey}</kbd>}
+                          {withShortcut(field.label, field.hotkey)}
                         </button>
                       ) : (
                         <>
-                          <span>{field.label}</span>
+                          <span>{withShortcut(field.label, field.hotkey)}</span>
                           {[false, true].map((negate) => (
                             <button
                               key={String(negate)}
