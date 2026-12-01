@@ -1,14 +1,14 @@
 ---
-import Catalog, { type CatalogEntry } from "@features/catalog/Catalog";
-import { catalogData } from "@features/catalog/filters/fields";
-import { catalogNumber, spanOf } from "@features/catalog/views/timeline";
-import Track from "@features/catalog/views/Track.astro";
 import Footer from "@components/Footer.astro";
 import NavLink from "@components/NavLink.astro";
 import SectionTitle from "@components/SectionTitle.astro";
 import Waveform from "@components/Waveform.astro";
-import Layout from "@layouts/BaseLayout.astro";
 import { caseUrl } from "@features/cases/cases";
+import Catalog, { type CatalogEntry } from "@features/catalog/Catalog";
+import { catalogData } from "@features/catalog/filters/fields";
+import { catalogNumber, spanOf } from "@features/catalog/views/timeline";
+import Track from "@features/catalog/views/Track.astro";
+import Layout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
 // Running entries end at build time.
@@ -68,7 +68,6 @@ const entries: CatalogEntry[] = tracks.map((t) => ({
           />
         ))
       }
-      <Waveform slot="silence" flat aspectRatio={16} />
     </Catalog>
   </main>
 
