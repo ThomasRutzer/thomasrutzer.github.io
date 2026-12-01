@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check-ts": "astro check"
+    "check-ts": "astro check",
+    "format": "prettier --write .",
+    "check-prettier": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/check": "^0.9.11",

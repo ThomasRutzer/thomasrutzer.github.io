@@ -10,7 +10,7 @@ const hasHeader = Boolean(name || rev || Astro.slots.has("header"));
 ---
 
 <section class:list={["panel", className]} aria-label={name}>
-  <div class="panel-content">
+  <div class="panel-content surface-dark">
     {
       hasHeader && (
         <header class="panel-header">
@@ -40,11 +40,7 @@ const hasHeader = Boolean(name || rev || Astro.slots.has("header"));
       var(--color-muted) 55%,
       var(--color-foreground)
     );
-    --panel-well: color-mix(
-      in srgb,
-      var(--color-foreground) 80%,
-      var(--color-muted)
-    );
+    --panel-well: var(--color-surface-dark);
     --panel-highlight: color-mix(in srgb, var(--color-p100) 10%, transparent);
     --panel-inset: var(--space-xs);
 

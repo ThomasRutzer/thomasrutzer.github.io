@@ -13,7 +13,8 @@ npm run dev       # dev server at localhost:4321
 npm run build     # production build to ./dist/
 npm run preview   # preview production build locally
 npm run check-ts   # check .astro files
-npx prettier --write .  # format all files
+npm run check-prettier #check format
+npm run format #fix format
 ```
 
 **Design system**

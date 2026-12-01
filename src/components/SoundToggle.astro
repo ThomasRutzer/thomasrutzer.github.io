@@ -1,4 +1,9 @@
-<button type="button" data-sound-toggle aria-pressed="true">
+<button
+  type="button"
+  class="ghost-button"
+  data-sound-toggle
+  aria-pressed="true"
+>
   <svg class="wave" viewBox="0 0 40 16" aria-hidden="true">
     <path
       class="wave-path"
@@ -13,20 +18,16 @@
 </button>
 
 <style>
+  /* Chrome and focus ring come from .ghost-button in primitives.css. */
   button {
     display: flex;
     align-items: center;
     flex-direction: column-reverse;
-    border: none;
-    background: none;
     padding: var(--space-xs);
-    margin: 0;
     margin-top: calc(var(--space-xs) * -1);
     color: var(--color-foreground);
-    cursor: pointer;
 
-    &:hover,
-    &:focus-visible {
+    &:hover {
       color: var(--color-y100);
     }
   }

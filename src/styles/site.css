@@ -8,6 +8,7 @@
 :root {
   /* Step 0: 11px → 13px */
   --font-step-0: clamp(0.6875rem, 0.6512rem + 0.1613vw, 0.8125rem);
+  --font-step-0-letter-spacing: 0.04em;
   /* Step 1: 15px → 21px */
   --font-step-1: clamp(0.9375rem, 0.8286rem + 0.4839vw, 1.3125rem);
   /* Step 2: 18.75px → 31.5px */
@@ -54,6 +55,11 @@
   --color-y300: #504800;
   --color-ui: #d8d6d0;
   --color-muted: #2e2e3a;
+  --color-surface-dark: color-mix(
+    in srgb,
+    var(--color-foreground) 80%,
+    var(--color-muted)
+  );
 
   /* Layout */
   --container-max: 80rem;
@@ -96,12 +102,6 @@ h2 {
 
 a {
   text-decoration: none;
-  color: inherit;
-
-  &:hover,
-  &:focus-visible {
-    color: var(--color-p300);
-  }
 }
 
 .container {

@@ -1,5 +1,4 @@
 ---
-import Panel from "@components/Panel.astro";
 import Layout from "@layouts/BaseLayout.astro";
 
 /** Dev only: production builds get no paths, so no sandbox page ships. */
@@ -9,6 +8,9 @@ export function getStaticPaths() {
 }
 
 const { name } = Astro.params;
+
+/** Every set renders once per surface: the page, and the dark Panel well. */
+const surfaces = ["light", "dark"] as const;
 ---
 
 <Layout title={`Sandbox — ${name}`}>
@@ -17,90 +19,149 @@ const { name } = Astro.params;
       <main class="container">
         <h1>Primitives</h1>
 
-        <Panel name="Fields">
-          <form role="search" onsubmit="return false">
-            <label>
-              Search
-              <input type="search" name="q" placeholder="status:deployed" />
-            </label>
-            <label>
-              Text
-              <input type="text" name="text" placeholder="Plain text" />
-            </label>
-            <label>
-              Select
-              <select name="status">
-                <option>deployed</option>
-                <option>in progress</option>
-                <option>archived</option>
-              </select>
-            </label>
-            <label>
-              Disabled
-              <input type="text" disabled value="Disabled" />
-            </label>
-          </form>
-        </Panel>
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <form role="search" onsubmit="return false">
+                <label>
+                  Search
+                  <input type="search" name="q" placeholder="status:deployed" />
+                </label>
+                <label>
+                  Text
+                  <input type="text" name="text" placeholder="Plain text" />
+                </label>
+                <label>
+                  Select
+                  <select name="status">
+                    <option>deployed</option>
+                    <option>in progress</option>
+                    <option>archived</option>
+                  </select>
+                </label>
+                <label>
+                  Disabled
+                  <input type="text" disabled value="Disabled" />
+                </label>
+              </form>
+            </div>
+          ))}
+        </section>
 
-        <Panel name="Switches">
-          <fieldset>
-            <legend>Type</legend>
-            <label data-type="architecture">
-              <input type="checkbox" role="switch" checked />
-              Architecture
-            </label>
-            <label data-type="engineering">
-              <input type="checkbox" role="switch" checked />
-              Engineering
-            </label>
-            <label>
-              <input type="checkbox" role="switch" />
-              Off
-            </label>
-          </fieldset>
-        </Panel>
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset>
+                <legend>Type</legend>
+                <label class="theme-architecture">
+                  <input type="checkbox" role="switch" checked />
+                  Architecture
+                </label>
+                <label class="theme-engineering">
+                  <input type="checkbox" role="switch" checked />
+                  Engineering
+                </label>
+                <label>
+                  <input type="checkbox" role="switch" />
+                  Off
+                </label>
+              </fieldset>
+            </div>
+          ))}
+        </section>
 
-        <Panel name="Buttons">
-          <fieldset data-sandbox-buttons>
-            <legend>Press</legend>
-            <button type="button">Button</button>
-            <button type="button" disabled>
-              Disabled
-            </button>
-          </fieldset>
-        </Panel>
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset data-sandbox-buttons>
+                <legend>Press</legend>
+                <button type="button" class="primary-button">
+                  Get in touch
+                </button>
+                <button type="button" class="primary-button theme-architecture">
+                  Architecture
+                </button>
+                <button type="button" class="primary-button theme-engineering">
+                  Engineering
+                </button>
+                <button type="button" class="primary-button" disabled>
+                  Disabled
+                </button>
+                <button type="button" class="ghost-button">
+                  Ghost
+                </button>
+                <button type="button" class="ghost-button theme-engineering">
+                  Ghost engineering
+                </button>
+              </fieldset>
+            </div>
+          ))}
+        </section>
 
-        <Panel name="Keys">
-          <fieldset data-sandbox-keys>
-            <legend>Solo</legend>
-            <button type="button" data-ui="key" aria-pressed="true">
-              Default
-            </button>
-            <button
-              type="button"
-              data-ui="key"
-              data-type="architecture"
-              aria-pressed="false"
-            >
-              Architecture
-            </button>
-            <button
-              type="button"
-              data-ui="key"
-              data-type="engineering"
-              aria-pressed="true"
-            >
-              Engineering
-            </button>
-            <button type="button" data-ui="key" aria-pressed="false" disabled>
-              Disabled
-            </button>
-          </fieldset>
-          <p>
-            Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter. Showing
-            <output>3</output> of 7 entries.
-          </p>
-        </Panel>
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset>
+                <legend>Links</legend>
+                <a href="#">Plain link</a>
+                <a href="#" class="theme-architecture">
+                  Architecture
+                </a>
+                <a href="#" class="theme-engineering">
+                  Engineering
+                </a>
+                <a href="#" class="primary-button">
+                  Button link
+                </a>
+              </fieldset>
+              <p>
+                An inline <a href="#">link inside running text</a> that may wrap
+                onto a second line when the column gets narrow.
+              </p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          {surfaces.map((surface) => (
+            <div class:list={{ "surface-dark": surface === "dark" }}>
+              <fieldset data-sandbox-keys>
+                <legend>Solo</legend>
+                <button type="button" data-ui="key" aria-pressed="true">
+                  Default
+                </button>
+                <button
+                  type="button"
+                  data-ui="key"
+                  class="theme-architecture"
+                  aria-pressed="false"
+                >
+                  Architecture
+                </button>
+                <button
+                  type="button"
+                  data-ui="key"
+                  class="theme-engineering"
+                  aria-pressed="true"
+                >
+                  Engineering
+                </button>
+                <button
+                  type="button"
+                  data-ui="key"
+                  aria-pressed="false"
+                  disabled
+                >
+                  Disabled
+                </button>
+              </fieldset>
+              <p>
+                Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter.
+                Showing <output>3</output> of 7 entries.
+              </p>
+            </div>
+          ))}
+        </section>
       </main>
     )
   }
@@ -115,6 +176,26 @@ const { name } = Astro.params;
     color: var(--color-foreground);
   }
 
+  /* One set per row: the page surface left, the dark surface right. */
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-s);
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+      padding: var(--space-s);
+      border-radius: var(--border-radius-s);
+    }
+  }
+
+  .surface-dark {
+    background: var(--color-surface-dark);
+    color: var(--color-ui);
+  }
+
   form,
   fieldset,
   p {
@@ -122,8 +203,11 @@ const { name } = Astro.params;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-xs);
-    color: var(--color-ui);
     font-size: var(--font-step-0);
+  }
+
+  legend {
+    color: inherit;
   }
 
   label {
