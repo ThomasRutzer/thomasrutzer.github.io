@@ -37,7 +37,7 @@ export default function FilterChip({
       <b>{value}</b>
       <button
         type="button"
-        className="ghost-button"
+        data-variant="ghost"
         aria-label={`Remove filter: ${definition.label} is ${filter.negate ? "not " : ""}${value}`}
         onClick={() => {
           getSFX().play("toggle-off");

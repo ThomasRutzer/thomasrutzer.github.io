@@ -149,13 +149,13 @@ export default function FilterForm({
           />
         </label>
 
-        <button type="submit" className="primary-button" {...hoverFocusSFX}>
+        <button type="submit" data-variant="primary" {...hoverFocusSFX}>
           Search
         </button>
 
         <button
           type="button"
-          className="ghost-button"
+          data-variant="ghost"
           disabled={!text && !draft && filters.length === 0}
           onClick={handleReset}
           {...hoverFocusSFX}

@@ -44,10 +44,10 @@
 
   /*
    * Add filter and reset: ghost buttons, padded like the controls next to
-   * them. Colors stay with .ghost-button: this file is unlayered and would
+   * them. Colors stay with the ghost variant: this file is unlayered and would
    * override its hover.
    */
-  > div > .ghost-button {
+  > div > [data-variant="ghost"] {
     padding: var(--space-3xs) var(--space-2xs);
   }
 
@@ -96,7 +96,7 @@
       }
     }
 
-    /* Remove: chrome, hover and focus come from .ghost-button. */
+    /* Remove: chrome, hover and focus come from the ghost variant. */
     button {
       inline-size: 1.6em;
       block-size: 1.6em;

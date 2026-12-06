@@ -24,7 +24,7 @@
 
   /*
    * Two-tone focus ring: the bright inner band reads on dark surfaces,
-   * the dark outer band on light ones. Trial on .primary-button only.
+   * the dark outer band on light ones. Trial on the primary button only.
    */
   --focus-ring-width: 2px;
   --focus-ring-inner: var(--color-p100);
@@ -73,7 +73,7 @@
  * dark outer band (outline). Inside `.surface-dark` the bright band alone is
  * the ring. `--focus-halo` is declared here, on the element, so it picks up
  * the element's own accent. Primitives with their own box-shadow (e.g.
- * .primary-button) add the halo to their list.
+ * the primary button) add the halo to their list.
  */
 :where(
   input[type="search"],
@@ -82,8 +82,8 @@
   select,
   [data-ui="key"],
   [data-ui="slider-thumb"],
-  .primary-button,
-  .ghost-button,
+  :is(button, a)[data-variant="primary"],
+  :is(button, a)[data-variant="ghost"],
   a[href]
 ) {
   --focus-halo: 0 0 0 var(--focus-ring-width) var(--focus-ring-inner);
@@ -134,7 +134,7 @@
   }
 }
 
-:where(.ghost-button) {
+:where(:is(button, a)[data-variant="ghost"]) {
   margin: 0;
   padding: 0;
   border: none;
@@ -166,7 +166,7 @@
  * keyboard focus draws the shared ring. The cap keeps its highlight in
  * box-shadow, so its focus states re-add the halo next to it.
  */
-:where(.primary-button) {
+:where(:is(button, a)[data-variant="primary"]) {
   --button-glow: color-mix(in srgb, var(--control-accent) 45%, transparent);
   --button-highlight: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
   --button-glow-shadow: 0 0 1.25em var(--button-glow);

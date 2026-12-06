@@ -56,7 +56,7 @@ export default function FilterDrawer({
         render={
           <button
             type="button"
-            className="ghost-button"
+            data-variant="ghost"
             aria-keyshortcuts={DRAWER_HOTKEY}
             {...hoverFocusSFX}
           >

@@ -97,30 +97,33 @@ const surfaces = ["light", "dark"] as const;
             <div class:list={{ "surface-dark": surface === "dark" }}>
               <fieldset data-sandbox-buttons>
                 <legend>Press</legend>
-                <button type="button" class="primary-button">
+                <button type="button" data-variant="primary">
                   Get in touch
                 </button>
                 <button
                   type="button"
-                  class="primary-button accent-architecture"
+                  data-variant="primary"
+                  class="accent-architecture"
                 >
                   Architecture
                 </button>
                 <button
                   type="button"
-                  class="primary-button accent-ui-engineering"
+                  data-variant="primary"
+                  class="accent-ui-engineering"
                 >
                   Engineering
                 </button>
-                <button type="button" class="primary-button" disabled>
+                <button type="button" data-variant="primary" disabled>
                   Disabled
                 </button>
-                <button type="button" class="ghost-button">
+                <button type="button" data-variant="ghost">
                   Ghost
                 </button>
                 <button
                   type="button"
-                  class="ghost-button accent-ui-engineering"
+                  data-variant="ghost"
+                  class="accent-ui-engineering"
                 >
                   Ghost engineering
                 </button>
@@ -141,7 +144,7 @@ const surfaces = ["light", "dark"] as const;
                 <a href="#" class="accent-ui-engineering">
                   Engineering
                 </a>
-                <a href="#" class="primary-button">
+                <a href="#" data-variant="primary">
                   Button link
                 </a>
               </fieldset>

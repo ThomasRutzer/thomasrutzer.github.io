@@ -23,7 +23,7 @@ const { cases } = Astro.props;
       {
         cases.map((c, i) => (
           <button
-            class="ghost-button"
+            data-variant="ghost"
             role="tab"
             id={`tab-${c.id}`}
             aria-controls={`panel-${c.id}`}
