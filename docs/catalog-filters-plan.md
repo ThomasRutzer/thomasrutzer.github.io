@@ -114,7 +114,7 @@ A channel strip like a mixing desk fader.
   - `aria-valuetext` reads e.g. "deployed, 3 entries, soloed".
   - The S and M keys are in the Tab order. While the cap has focus, `S` and `M` also work as shortcuts.
 - **Sounds:** `hover` on hover and focus of the cap and keys, `snap` on each detent, `toggle-on` / `toggle-off` for S and M.
-- **New token:** `--control-mute` for the mute LED. The palette has no red yet.
+- **New token:** `-color-alert` for the mute LED. The palette has no red yet.
 - **Sandbox:** a React island with a fader per enum field of the case schema, fed with the real cases.
 
 ### Rest

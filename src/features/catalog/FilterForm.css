@@ -1,30 +1,64 @@
-/*
- * The catalog's search form. Global (React island), nested under the form's
- * root attribute. Base looks for the field, keys, switch and kbd come from
- * primitives.css.
- */
 [data-filter-form] {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  padding: var(--space-xs);
-  border-radius: calc(var(--border-radius-s) + var(--space-3xs));
-  background-color: var(--control-bg);
   color: var(--control-fg);
-  font-size: var(--font-step-0);
+  container-type: inline-size;
 
-  /* Drawer trigger, search field, submit and reset in one row. */
+  /*
+   * Drawer trigger, search field, submit and reset. Wide: one line, the
+   * controls keep their size and the field takes what is left. Narrow: field
+   * and submit on top, drawer trigger and reset below.
+   */
   > div {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: "filter field submit reset";
     align-items: center;
     gap: var(--space-2xs);
+
+    > * {
+      white-space: nowrap;
+    }
+
+    > :first-child {
+      grid-area: filter;
+    }
+
+    > label {
+      grid-area: field;
+    }
+
+    > [type="submit"] {
+      grid-area: submit;
+    }
+
+    > :last-child {
+      grid-area: reset;
+    }
+  }
+
+  @container (width < 36rem) {
+    > div {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "field submit"
+        "filter reset";
+
+      > :first-child {
+        justify-self: start;
+      }
+
+      > :last-child {
+        justify-self: end;
+      }
+    }
   }
 
   label:has(input[type="search"]) {
     position: relative;
     display: flex;
-    flex: 1 1 16rem;
+    min-inline-size: 0;
     align-items: center;
 
     /* The label text is for screen readers; the placeholder shows the hint. */
@@ -39,14 +73,11 @@
 
     input {
       flex: 1;
+      min-inline-size: 0;
+      text-overflow: ellipsis;
     }
   }
 
-  /*
-   * Add filter and reset: ghost buttons, padded like the controls next to
-   * them. Colors stay with the ghost variant: this file is unlayered and would
-   * override its hover.
-   */
   > div > [data-variant="ghost"] {
     padding: var(--space-3xs) var(--space-2xs);
   }
@@ -89,29 +120,23 @@
     }
 
     &[data-negate] {
-      --control-accent: var(--control-mute);
+      --control-accent: var(-color-alert);
 
       b {
         text-decoration: line-through;
       }
     }
-
-    /* Remove: chrome, hover and focus come from the ghost variant. */
-    button {
-      inline-size: 1.6em;
-      block-size: 1.6em;
-      text-align: center;
-    }
   }
 
-  /* Live count and errors. */
-  p {
+  p[role="status"] {
     margin: 0;
     color: var(--control-fg-dim);
     font-variant-numeric: tabular-nums;
+    font-size: var(--font-step-0);
   }
 
   [role="alert"] {
-    color: var(--control-mute);
+    color: var(--color-alert);
+    font-size: var(--font-step-0);
   }
 }

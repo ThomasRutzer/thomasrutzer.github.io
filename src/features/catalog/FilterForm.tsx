@@ -25,12 +25,6 @@ type Props = {
   onReset(): void;
 };
 
-/**
- * The catalog's search form: chips, a search field and the filter drawer.
- * Plain text searches as you type. Typed syntax (`status:deployed`,
- * `-featured:true`) applies on Enter. Without JS, it's a GET form that
- * reloads the catalog with `?q=…`.
- */
 export default function FilterForm({
   configuration,
   text,
@@ -80,7 +74,6 @@ export default function FilterForm({
   function handleChange(value: string) {
     setDraft(value);
     setErrors([]);
-    if (!hasFilterSyntax(value)) onCommit(value, filters);
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -140,7 +133,7 @@ export default function FilterForm({
             type="search"
             name="q"
             value={draft}
-            placeholder={`${withShortcut("Search", SEARCH_HOTKEY)}, or try status:deployed`}
+            placeholder={`Search title, or try status:deployed`}
             aria-invalid={errors.length > 0 || undefined}
             aria-describedby={allErrors.length ? "catalog-errors" : undefined}
             aria-keyshortcuts={SEARCH_HOTKEY}

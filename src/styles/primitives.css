@@ -19,8 +19,6 @@
   --control-fg-dim: color-mix(in srgb, var(--color-ui) 45%, transparent);
   --control-accent: var(--color-p200);
   --control-accent-fill: var(--color-p100);
-  /* The mute LED. The palette has no red, so it lives here. */
-  --control-mute: #f2766b;
 
   /*
    * Two-tone focus ring: the bright inner band reads on dark surfaces,
@@ -141,7 +139,7 @@
   border-radius: var(--border-radius-s);
   background: none;
   color: inherit;
-  font: inherit;
+  font-size: var(--font-step-0);
   letter-spacing: inherit;
   text-align: inherit;
   cursor: pointer;
@@ -161,11 +159,6 @@
   }
 }
 
-/*
- * A backlit button cap in the accent colour. Hover makes it glow;
- * keyboard focus draws the shared ring. The cap keeps its highlight in
- * box-shadow, so its focus states re-add the halo next to it.
- */
 :where(:is(button, a)[data-variant="primary"]) {
   --button-glow: color-mix(in srgb, var(--control-accent) 45%, transparent);
   --button-highlight: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
@@ -250,9 +243,10 @@
 }
 
 :where(input[type="search"]) {
+  /* No native clear button: forms that need one offer a Reset key. */
   &::-webkit-search-cancel-button {
-    filter: grayscale(1);
-    opacity: 0.6;
+    appearance: none;
+    display: none;
   }
 }
 
@@ -411,7 +405,7 @@
 
   /* A mute key lights in the mute color. */
   &[data-mode="mute"] {
-    --control-accent: var(--control-mute);
+    --control-accent: var(-color-alert);
   }
 
   &[aria-pressed="true"] {

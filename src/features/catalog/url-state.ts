@@ -45,14 +45,7 @@ export function writeCatalogUrl(
   return params.toString();
 }
 
-/**
- * The catalog's state, kept in the URL. Changes replace the current history
- * entry (no new entry per filter change). Browser back / forward and
- * ClientRouter navigations re-read it.
- *
- * The first render is always empty, so server and client markup match: the
- * URL filters apply right after hydration.
- */
+
 export function useCatalogUrl(configuration: FilterConfiguration) {
   const [state, setState] = useState<CatalogUrlState>(EMPTY);
 

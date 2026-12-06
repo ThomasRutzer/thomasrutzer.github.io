@@ -44,8 +44,12 @@ const { variant = "default", active } = Astro.props;
   section {
     border: 1px solid var(--color-muted);
 
-    &[data-variant="inset"] { background: var(--color-surface-dark); }
-    &[data-active] { border-color: var(--color-p100); }
+    &[data-variant="inset"] {
+      background: var(--color-surface-dark);
+    }
+    &[data-active] {
+      border-color: var(--color-p100);
+    }
   }
 </style>
 ```

@@ -33,9 +33,8 @@ const { href, direction = "forward" } = Astro.props;
   import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
 
   onPageLoad(() => {
-    const links = document.querySelectorAll<HTMLAnchorElement>(
-      "a[data-nav-link]",
-    );
+    const links =
+      document.querySelectorAll<HTMLAnchorElement>("a[data-nav-link]");
     const sfx = getSFX();
 
     bindHoverFocusSFX(links);
