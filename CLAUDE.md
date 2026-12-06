@@ -17,41 +17,8 @@ npm run check-prettier #check format
 npm run format #fix format
 ```
 
-**Design system**
+## Design system
 
-- Fluid type scale: `--font-step-0` through `--font-step-4` (generated with Utopia, 360px → 1600px viewport)
-- Fluid space scale: `--space-3xs` through `--space-3xl` with one-up pairs
-- Color palette: dark theme (`--color-bg: #0c0c0e`) with purple (`--color-p*`) and yellow (`--color-y*`) accent families
-- Layout: `--container-max: 80rem`, `.container` utility class centers content
-- **No BEM or class-based selectors in component styles.** Use Astro scoped `<style>` blocks with HTML tag selectors and native CSS nesting. Classes are only acceptable for stateful modifiers (e.g. `.active`, `.hidden`) or when targeting a slot child that needs a stable hook — never for structural naming.
-- **NEVER** use inline style attributes
+[DESIGN.md](DESIGN.md) holds the tokens, fonts, component styling rules and interaction rules. Follow it for every component. When a styling convention is settled, update it there, not here.
 
-**Fonts** — two custom fonts loaded via Astro's font API ([astro.config.mjs](astro.config.mjs)):
-
-- `PPNeueMachinaInktrap` → `--font-title` (used for `h1` and hero text)
-- `PPNeueMontrealText` → `--font-main` (body font)
-
-**Interaction**
-
-- All interactive UI elements must be reachable via Keyboard
-- All interactive UI elements should at least be checked for sound effects, hover and focus should use the same Click anther one.
-- For content switches, a tuple of fade and blur should make the change obvious
-
-### Variants
-
-Variants in components should be defined with class:list of Astro and a resulting modifier class
-
----
-
-```
-const { isRed } = Astro.props;
-
-<!-- If `isRed` is truthy, class will be "box red". -->
-<!-- If `isRed` is falsy, class will be "box". -->
-<div class:list={['box', { red: isRed }]}><slot /></div>
-
-<style>
-  .box { border: 1px solid blue; }
-  .red { border-color: red; }
-</style>
-```
+@DESIGN.md

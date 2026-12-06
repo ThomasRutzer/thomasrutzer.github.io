@@ -18,11 +18,10 @@ const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({
 
 <figure>
   <figcaption>
-    <span class="label">{label}</span>
-    {value && <span class="value">{value}</span>}
+    <span>{label}</span>
+    {value && <span>{value}</span>}
   </figcaption>
   <div
-    class="bars"
     role="progressbar"
     aria-valuenow={clamped}
     aria-valuemin={0}
@@ -31,10 +30,7 @@ const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({
   >
     {
       bars.map((bar, i) => (
-        <span
-          class:list={["bar", { active: bar.active }]}
-          style={`--i: ${i}`}
-        />
+        <span data-active={bar.active || undefined} style={`--i: ${i}`} />
       ))
     }
   </div>
@@ -52,38 +48,36 @@ const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+
+    span {
+      font-family: var(--font-main);
+      font-size: var(--font-step-0);
+      color: var(--color-ui);
+    }
+
+    /* The label; the optional value follows it. */
+    span:first-child {
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
   }
 
-  .label {
-    font-family: var(--font-main);
-    font-size: var(--font-step-0);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-ui);
-  }
-
-  .value {
-    font-family: var(--font-main);
-    font-size: var(--font-step-0);
-    color: var(--color-ui);
-  }
-
-  .bars {
+  [role="progressbar"] {
     display: flex;
     gap: 2px;
     height: var(--space-s);
-  }
 
-  .bar {
-    flex: 1;
-    min-width: 2px;
-    border-radius: 1px;
-    background: var(--color-ui);
+    span {
+      flex: 1;
+      min-width: 2px;
+      border-radius: 1px;
+      background: var(--color-ui);
 
-    &.active {
-      animation:
-        bar-fill 0.4s calc(var(--i) * 25ms) ease both,
-        bar-glow 3s calc(var(--i) * 90ms) ease-in-out infinite;
+      &[data-active] {
+        animation:
+          bar-fill 0.4s calc(var(--i) * 25ms) ease both,
+          bar-glow 3s calc(var(--i) * 90ms) ease-in-out infinite;
+      }
     }
   }
 
@@ -107,7 +101,7 @@ const bars = Array.from({ length: BAR_COUNT }, (_, i) => ({
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bar.active {
+    [role="progressbar"] span[data-active] {
       animation: none;
       background: var(--color-p100);
     }
