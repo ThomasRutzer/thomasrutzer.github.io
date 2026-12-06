@@ -14,16 +14,16 @@ const ariaLabel = till
   : `Project since ${from}`;
 ---
 
-<div class:list={{ ongoing: !till }}>
+<div data-ongoing={!till || undefined}>
   <Progress label={from} value={till} progress={100} ariaLabel={ariaLabel} />
 </div>
 
 <style>
   div {
     font-variant-numeric: tabular-nums;
-  }
 
-  .ongoing :global(figcaption) {
-    justify-content: flex-end;
+    &[data-ongoing] :global(figcaption) {
+      justify-content: flex-end;
+    }
   }
 </style>
