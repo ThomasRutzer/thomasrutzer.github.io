@@ -1,14 +1,14 @@
 ---
-import CaseIcon from "@components/CaseIcon.astro";
 import CaseDeco from "@components/CaseDeco.astro";
+import CaseIcon from "@components/CaseIcon.astro";
 import Jack from "@components/Jack.astro";
-import PatchCable from "@components/patch-cable/PatchCable.astro";
 import Panel from "@components/Panel.astro";
+import PatchCable from "@components/patch-cable/PatchCable.astro";
 import type { CollectionEntry } from "astro:content";
+import CaseBy from "./CaseBy.astro";
+import CaseDuration from "./CaseDuration.astro";
 import RadialProgress from "./RadialProgress.astro";
 import TechHighlights from "./TechHighlights.astro";
-import CaseDuration from "./CaseDuration.astro";
-import CaseBy from "./CaseBy.astro";
 
 interface Props {
   cases: CollectionEntry<"cases">[];
@@ -134,11 +134,6 @@ const { cases } = Astro.props;
 
     [role="tablist"]:has(:active) & {
       border-right: var(--border-stroke-width) solid var(--color-muted);
-    }
-
-    /* Lift the focused tab so its ring is not covered by its neighbour. */
-    &:focus-visible {
-      z-index: 1;
     }
 
     &:first-child {
