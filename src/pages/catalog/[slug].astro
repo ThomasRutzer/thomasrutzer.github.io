@@ -29,15 +29,11 @@ interface Props {
 
 const { track } = Astro.props;
 const { data } = track.case;
-
-const hasBusinessCase = (data.businessCase?.length ?? 0) > 0;
-const hasTeam = (data.team?.length ?? 0) > 0;
-const hasStats = (data.stats?.length ?? 0) > 0;
 ---
 
 <Layout
   page="Catalog"
-  back={{ href: CATALOG_BASE, label: "Back to catalog" }}
+  back={{ href: CATALOG_BASE, label: "Back" }}
   title={`${data.title} — thomas rutzer`}
   description={data.description}
 >
