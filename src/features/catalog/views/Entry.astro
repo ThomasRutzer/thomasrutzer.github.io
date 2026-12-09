@@ -2,11 +2,9 @@
 import { formatDuration, isoDuration, type Span } from "./timeline";
 
 interface Props {
-  /** Position in the catalog, 0-based; shown 1-based as `00001`. */
   index: number;
   title: string;
   span: Span;
-  /** Heading level: catalog rows use 2, the Detail page header uses 1. */
   level?: 1 | 2;
 }
 
@@ -31,12 +29,12 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
 
 {
   /*
-    One Track. Its row (`[data-track-row]`) is provided by the parent: an <li>
-    in the catalog's Tracklist, followed by a "More +" link, or the <header>
-    of the Detail page, without one.
+    One Catalog Entry. Its row (`[data-entry-row]`) is provided by the parent:
+    an <li> in the catalog's EntryList, followed by a "More +" link, or the
+    <header> of the Detail page, without one.
   */
 }
-<div data-track>
+<div data-entry>
   <span data-index>{position}</span>
   <span>type: case</span>
   <Heading>{title}</Heading>
@@ -81,18 +79,18 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
 </style>
 
 <style is:global>
-  /* The row around a Track. Global, because the catalog's <li> is rendered by
+  /* The row around an Entry. Global, because the catalog's <li> is rendered by
      React, and the Detail page's <header> by the page.
-     In the catalog, the Track sits in an <astro-slot> (display: contents), so
+     In the catalog, the Entry sits in an <astro-slot> (display: contents), so
      never select it with a child combinator from the row. */
-  [data-track-row] {
+  [data-entry-row] {
     display: flex;
     align-items: baseline;
     gap: var(--space-s);
     padding: var(--space-xs) var(--space-2xs);
     border-top: var(--border-stroke-width) dashed var(--control-border);
 
-    [data-track] {
+    [data-entry] {
       flex: 1;
       min-inline-size: 0;
     }
@@ -100,14 +98,14 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
 
   /* Catalog ↔ Detail morph: the row travels between its place in the list
      and the top of the Detail page. The Detail header holds the names
-     statically; a catalog row only while transitioning (track-transitions).
+     statically; a catalog row only while transitioning (entry-transitions).
      Title, years and duration get their own names because the catalog row's
      "More +" link pushes them aside. */
-  header[data-track-row],
-  [data-track-row]:has([data-track][data-transitioning]) {
-    view-transition-name: case-track;
+  header[data-entry-row],
+  [data-entry-row]:has([data-entry][data-transitioning]) {
+    view-transition-name: case-entry;
 
-    [data-track] {
+    [data-entry] {
       :is(h1, h2) {
         view-transition-name: case-title;
       }
@@ -124,7 +122,7 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
 
   /* Pseudo-elements live on <html>. */
   @media (prefers-reduced-motion: no-preference) {
-    ::view-transition-group(case-track),
+    ::view-transition-group(case-entry),
     ::view-transition-group(case-title),
     ::view-transition-group(case-years),
     ::view-transition-group(case-duration) {
@@ -135,5 +133,5 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
 </style>
 
 <script>
-  import "./track-transitions";
+  import "./entry-transitions";
 </script>

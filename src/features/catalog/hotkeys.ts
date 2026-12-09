@@ -48,11 +48,6 @@ export function useCatalogHotkeys({
 }: Options) {
   useHotkeys(
     [
-      {
-        hotkey: SEARCH_HOTKEY,
-        callback: onSearch,
-        options: { enabled: !open },
-      },
       { hotkey: DRAWER_HOTKEY, callback: onOpen, options: { enabled: !open } },
       {
         hotkey: RESET_HOTKEY,

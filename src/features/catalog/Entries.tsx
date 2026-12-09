@@ -3,8 +3,8 @@ import { catalogFilters } from "./filters/fields";
 import { DRAWER_HOTKEY, RESET_HOTKEY, withShortcut } from "./hotkeys";
 import { useCatalogUrl } from "./url-state";
 import { useCatalogResults, type SearchableEntry } from "./use-catalog-results";
-import Tracklist from "./views/Tracklist";
-import "./Tracks.css";
+import EntryList from "./views/EntryList";
+import "./Entries.css";
 
 export interface CatalogEntry extends SearchableEntry {
   href: string;
@@ -16,11 +16,11 @@ interface Props {
   [slot: string]: unknown;
 }
 
-export default function Tracks({ entries, silence, ...slots }: Props) {
+export default function Entries({ entries, silence, ...slots }: Props) {
   const { text, filters } = useCatalogUrl();
   const results = useCatalogResults(entries, text, filters, catalogFilters);
 
-  // The first render plays every track (as the server did); the URL filters
+  // The first render plays every entry (as the server did); the URL filters
   // mute the rest right after hydration.
   const playing = useMemo(
     () => new Set(results.map((entry) => entry.id)),
@@ -28,14 +28,14 @@ export default function Tracks({ entries, silence, ...slots }: Props) {
   );
 
   return (
-    <section aria-label="Entries" data-tracks>
-      <Tracklist
+    <section aria-label="Entries" data-entries>
+      <EntryList
         playing={playing}
-        entries={entries.map((entry) => ({
+        items={entries.map((entry) => ({
           id: entry.id,
           href: entry.href,
           title: entry.title,
-          track: slots[entry.slot] as ReactNode,
+          entry: slots[entry.slot] as ReactNode,
         }))}
       />
 

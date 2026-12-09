@@ -1,5 +1,5 @@
-/* Row layout, border and morph names: `[data-track-row]` in Track.astro. */
-[data-tracklist] {
+/* Row layout, border and morph names: `[data-entry-row]` in Entry.astro. */
+[data-entry-list] {
   position: relative;
   margin: 0;
   padding: 0;
@@ -22,7 +22,7 @@
       color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
     }
 
-    /* Tabbing to a muted track brings it back to full level. */
+    /* Tabbing to a muted entry brings it back to full level. */
     &[data-muted]:has(a:focus-visible) {
       color: var(--color-foreground);
     }

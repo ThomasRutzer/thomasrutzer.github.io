@@ -49,7 +49,7 @@ export function writeCatalogUrl(
 
 /**
  * The catalog's search and filters, shared by its islands (the filter form
- * and the tracks): one nanostore, as in Astro's "Share state between
+ * and the entries): one nanostore, as in Astro's "Share state between
  * islands" recipe. The URL is its source: it is read once the first island
  * subscribes, and again on back, forward and Astro page swaps.
  */

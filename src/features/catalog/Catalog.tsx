@@ -9,15 +9,10 @@ interface Props {
   entries: SearchableEntry[];
 }
 
-/**
- * The catalog's filter form and search. Its state lives in the shared store
- * in url-state, so the Tracks island shows what the form selects.
- */
 export default function Catalog({ entries }: Props) {
   const { text, filters, errors, commit, reset } = useCatalogUrl();
   const results = useCatalogResults(entries, text, filters, catalogFilters);
 
-  /** A field's values across all entries, for the drawer's counts. */
   const fieldValues = (field: string) =>
     entries.map((entry) => entry.data[field]);
 

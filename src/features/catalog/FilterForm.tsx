@@ -14,12 +14,7 @@ import {
   withFilter,
 } from "./filters/engine";
 import type { Filter, FilterConfiguration } from "./filters/model";
-import {
-  RESET_HOTKEY,
-  SEARCH_HOTKEY,
-  useCatalogHotkeys,
-  withShortcut,
-} from "./hotkeys";
+import { RESET_HOTKEY, useCatalogHotkeys, withShortcut } from "./hotkeys";
 import { CATALOG_BASE } from "@lib/routes";
 import "./FilterForm.css";
 
@@ -151,7 +146,6 @@ export default function FilterForm({
             placeholder={`Search title, or try status:deployed`}
             aria-invalid={errors.length > 0 || undefined}
             aria-describedby={allErrors.length ? "catalog-errors" : undefined}
-            aria-keyshortcuts={SEARCH_HOTKEY}
             onChange={(event) => handleChange(event.target.value)}
             {...hoverFocusSFX}
           />

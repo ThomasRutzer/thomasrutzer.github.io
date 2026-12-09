@@ -11,24 +11,24 @@ import {
   getCatalogCases,
   type CatalogCase,
 } from "@features/catalog/catalog-cases";
-import Track from "@features/catalog/views/Track.astro";
+import Entry from "@features/catalog/views/Entry.astro";
 import Layout from "@layouts/BaseLayout.astro";
 import { CATALOG_BASE } from "@lib/routes";
 
 export async function getStaticPaths() {
   const cases = await getCatalogCases();
-  return cases.map((track) => ({
-    params: { slug: track.case.id },
-    props: { track },
+  return cases.map((entry) => ({
+    params: { slug: entry.case.id },
+    props: { entry },
   }));
 }
 
 interface Props {
-  track: CatalogCase;
+  entry: CatalogCase;
 }
 
-const { track } = Astro.props;
-const { data } = track.case;
+const { entry } = Astro.props;
+const { data } = entry.case;
 ---
 
 <Layout
@@ -39,12 +39,12 @@ const { data } = track.case;
 >
   <main class="container">
     {/* The same row as in the catalog, without its "More +" link. */}
-    <header data-track-row>
-      <Track
+    <header data-entry-row>
+      <Entry
         level={1}
-        index={track.index}
+        index={entry.index}
         title={data.title}
-        span={track.span}
+        span={entry.span}
       />
     </header>
   </main>

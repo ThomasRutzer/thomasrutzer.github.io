@@ -1,8 +1,4 @@
-/*
- * React islands can't use Astro scoped styles, so this file is global and
- * everything is nested under the island's root attribute. The tracks are a
- * separate island (Tracks.css).
- */
+
 [data-catalog] {
   display: flex;
   flex-direction: column;

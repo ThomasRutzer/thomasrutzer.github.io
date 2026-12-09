@@ -8,9 +8,7 @@ export type CatalogCase = {
 };
 
 /**
- * Every Case in catalog order, newest first, with its position and span. The
- * catalog and the Detail page both read from here, so a Track shows the same
- * number on either page. Running entries end at build time.
+ * Every Case in catalog order, newest first
  */
 export async function getCatalogCases(): Promise<CatalogCase[]> {
   const now = new Date();
