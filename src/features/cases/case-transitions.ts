@@ -11,7 +11,7 @@ import type {
  * The detail hero carries `case-panel`, `case-title` and `case-duration`
  * statically (CaseHeader `.hero`). View-transition names must be unique, so
  * catalog cards only get them while transitioning, via `data-transitioning`
- * on the card's `header` (see CaseHeader styles). The header sits inside an
+ * on the card's `[data-track]` (see Track.astro styles). The track sits in an
  * Astro slot, which React treats as static HTML, so this never causes a
  * hydration mismatch.
  *
@@ -21,9 +21,9 @@ import type {
 
 const ATTR = "data-transitioning";
 
-const cardHeader = (root: ParentNode, slug: string) =>
+const cardTrack = (root: ParentNode, slug: string) =>
   root.querySelector<HTMLElement>(
-    `a[data-case-id="${CSS.escape(slug)}"] header`,
+    `[data-case-id="${CSS.escape(slug)}"] [data-track]`,
   );
 
 /** `/cases/lost-and-found/` → `lost-and-found`; anything else → null. */
@@ -49,7 +49,7 @@ document.addEventListener("astro:before-preparation", (event) => {
   const slug = slugFrom(to);
   if (!slug || !isCatalog(from)) return;
 
-  cardHeader(document, slug)?.setAttribute(ATTR, "");
+  cardTrack(document, slug)?.setAttribute(ATTR, "");
 });
 
 // Back (detail → catalog, by link or browser history): flag the matching card
@@ -62,9 +62,9 @@ document.addEventListener("astro:before-swap", (event) => {
   const slug = slugFrom(from);
   if (!slug || !isCatalog(to)) return;
 
-  const header = cardHeader(newDocument, slug);
-  if (!header) return;
+  const track = cardTrack(newDocument, slug);
+  if (!track) return;
 
-  header.setAttribute(ATTR, "");
-  viewTransition.finished.finally(() => header.removeAttribute(ATTR));
+  track.setAttribute(ATTR, "");
+  viewTransition.finished.finally(() => track.removeAttribute(ATTR));
 });

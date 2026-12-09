@@ -40,5 +40,3 @@ npm run format #fix format
 ## Design system
 
 [DESIGN.md](DESIGN.md) holds the tokens, fonts, component styling rules and interaction rules. Follow it for every component. When a styling convention is settled, update it there, not here.
-
-@DESIGN.md

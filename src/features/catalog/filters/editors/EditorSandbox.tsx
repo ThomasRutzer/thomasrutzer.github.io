@@ -13,8 +13,7 @@ type Props = {
  * filters live in the URL, so reload, back and forward can be tried here.
  */
 export default function EditorSandbox({ entries }: Props) {
-  const { text, filters, errors, commit, reset } =
-    useCatalogUrl(catalogFilters);
+  const { text, filters, errors, commit, reset } = useCatalogUrl();
 
   const setFilter = (field: string, next: Filter | undefined) =>
     commit(text, [

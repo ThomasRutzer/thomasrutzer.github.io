@@ -2,12 +2,15 @@
 import Footer from "@components/Footer.astro";
 import NavLink from "@components/NavLink.astro";
 import Panel from "@components/Panel.astro";
+import SectionConnector from "@components/SectionConnector.astro";
 import SectionTitle from "@components/SectionTitle.astro";
-import Waveform from "@components/Waveform.astro";
 import { caseUrl } from "@features/cases/cases";
-import Catalog, { type CatalogEntry } from "@features/catalog/Catalog";
+import Catalog from "@features/catalog/Catalog";
 import { catalogData } from "@features/catalog/filters/fields";
-import { catalogNumber, spanOf } from "@features/catalog/views/timeline";
+import Tracks, { type CatalogEntry } from "@features/catalog/Tracks";
+import type { SearchableEntry } from "@features/catalog/use-catalog-results";
+import { spanOf } from "@features/catalog/views/timeline";
+import Track from "@features/catalog/views/Track.astro";
 import Layout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
@@ -19,19 +22,16 @@ const cases = (await getCollection("cases")).sort(
   (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
 );
 
-// Catalog numbers in release order: the oldest case is TR-001.
-const numbers = new Map(
-  [...cases].reverse().map((c, i) => [c.id, catalogNumber(i)]),
-);
-
 const tracks = cases.map((c, i) => ({
   case: c,
   slot: `entry${i}`,
-  number: numbers.get(c.id)!,
   data: catalogData(c.data),
   span: spanOf(c.data.startDate, c.data.endDate, now),
 }));
 
+// Slot names are index-based, so they need no camelCase conversion when
+// Astro hands them to React as props. `data` carries only the filtered
+// fields, as plain JSON.
 const entries: CatalogEntry[] = tracks.map((t) => ({
   id: t.case.id,
   href: caseUrl(t.case.id),
@@ -42,6 +42,17 @@ const entries: CatalogEntry[] = tracks.map((t) => ({
   data: t.data,
   span: t.span,
 }));
+
+// The filter form only searches and counts: no tracks, links or spans.
+const searchable: SearchableEntry[] = entries.map(
+  ({ id, title, description, tech, data }) => ({
+    id,
+    title,
+    description,
+    tech,
+    data,
+  }),
+);
 ---
 
 <Layout
@@ -53,9 +64,24 @@ const entries: CatalogEntry[] = tracks.map((t) => ({
   <main class="container">
     <SectionTitle tag="h1" withSpacing={false}>Catalog</SectionTitle>
 
-    <Panel>
-      <Catalog client:load entries={entries} />
-    </Panel>
+    <div>
+      <Panel>
+        <Catalog client:load entries={searchable} />
+      </Panel>
+      <SectionConnector withSpacing={false} />
+      <Tracks client:load entries={entries}>
+        {
+          tracks.map((t, i) => (
+            <Track
+              slot={t.slot}
+              index={i}
+              title={t.case.data.title}
+              span={t.span}
+            />
+          ))
+        }
+      </Tracks>
+    </div>
   </main>
 
   <Footer />

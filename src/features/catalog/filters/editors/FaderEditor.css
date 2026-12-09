@@ -83,7 +83,7 @@
     }
 
     &[data-state="mute"] {
-      color: var(-color-alert);
+      color: var(--color-alert);
     }
 
     &.dim {
@@ -117,8 +117,8 @@
     }
 
     &[data-state="mute"] i.active {
-      background-color: var(-color-alert);
-      box-shadow: 0 0 0.25rem var(-color-alert);
+      background-color: var(--color-alert);
+      box-shadow: 0 0 0.25rem var(--color-alert);
     }
   }
 

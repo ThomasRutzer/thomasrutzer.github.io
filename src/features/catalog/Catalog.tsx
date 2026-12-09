@@ -2,24 +2,18 @@ import FilterForm from "./FilterForm";
 import { catalogFilters } from "./filters/fields";
 import { useCatalogUrl } from "./url-state";
 import { useCatalogResults, type SearchableEntry } from "./use-catalog-results";
-import type { Span } from "./views/timeline";
 import "./Catalog.css";
 
-export interface CatalogEntry extends SearchableEntry {
-  href: string;
-  /** Name of the Astro slot holding this entry's pre-rendered track. */
-  slot: string;
-  /** The entry's time on the arrangement's axis. */
-  span: Span;
-}
-
 interface Props {
-  entries: CatalogEntry[];
+  entries: SearchableEntry[];
 }
 
+/**
+ * The catalog's filter form and search. Its state lives in the shared store
+ * in url-state, so the Tracks island shows what the form selects.
+ */
 export default function Catalog({ entries }: Props) {
-  const { text, filters, errors, commit, reset } =
-    useCatalogUrl(catalogFilters);
+  const { text, filters, errors, commit, reset } = useCatalogUrl();
   const results = useCatalogResults(entries, text, filters, catalogFilters);
 
   /** A field's values across all entries, for the drawer's counts. */

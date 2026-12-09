@@ -1,0 +1,11 @@
+[data-tracks] {
+  /* Empty state: "Silence." over a flat waveform. */
+  [data-silence] {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+    padding-block: var(--space-l);
+    color: var(--control-fg-dim);
+    text-align: center;
+  }
+}

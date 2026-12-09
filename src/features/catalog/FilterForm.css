@@ -120,7 +120,7 @@
     }
 
     &[data-negate] {
-      --control-accent: var(-color-alert);
+      --control-accent: var(--color-alert);
 
       b {
         text-decoration: line-through;
