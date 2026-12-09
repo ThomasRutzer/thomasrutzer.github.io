@@ -15,7 +15,7 @@
 
 ## Decisions
 
-- `/catalog` is the catalog (glossary: [docs/glossary.md](glossary.md)), with a React island. `/cases` redirects there. Filters and search come later from the existing React prototype.
+- `/catalog` is the catalog (glossary: [GLOSSARY.md](../GLOSSARY.md)), with a React island. `/cases` redirects there. Filters and search come later from the existing React prototype.
 - `/cases/[slug]` is the detail page, pure Astro.
 - Shared morph elements: panel (`case-panel`), title (`case-title`), duration (`case-duration`). The detail page fades in everything else.
 - No icon in the shared structure. The `icon` field stays in the schema for the start page.

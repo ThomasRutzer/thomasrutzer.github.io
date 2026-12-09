@@ -1,5 +1,11 @@
 import { getSFX, hoverFocusSFX } from "@lib/sfx";
-import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type SubmitEvent,
+} from "react";
 import FilterChip from "./FilterChip";
 import FilterDrawer, { type DrawerStep } from "./FilterDrawer";
 import {
@@ -8,7 +14,12 @@ import {
   withFilter,
 } from "./filters/engine";
 import type { Filter, FilterConfiguration } from "./filters/model";
-import { SEARCH_HOTKEY, useCatalogHotkeys, withShortcut } from "./hotkeys";
+import {
+  RESET_HOTKEY,
+  SEARCH_HOTKEY,
+  useCatalogHotkeys,
+  withShortcut,
+} from "./hotkeys";
 import { CATALOG_BASE } from "@lib/routes";
 import "./FilterForm.css";
 
@@ -20,7 +31,7 @@ type Props = {
   urlErrors: string[];
   fieldValues(field: string): unknown[];
   /** Live count, e.g. "3 of 7 entries". */
-  status: string;
+  status: ReactNode;
   onCommit(text: string, filters: Filter[]): void;
   onReset(): void;
 };
@@ -62,13 +73,17 @@ export default function FilterForm({
     if (!next) setStep(null);
   };
 
+  const canReset = Boolean(text || draft || filters.length);
+
   useCatalogHotkeys({
     configuration,
     open,
     editing: open && step !== null,
+    canReset,
     onSearch: () => inputRef.current?.focus(),
     onOpen: () => openDrawer(null),
     onField: (field) => openDrawer({ field, negate: false }),
+    onReset: handleReset,
   });
 
   function handleChange(value: string) {
@@ -149,11 +164,12 @@ export default function FilterForm({
         <button
           type="button"
           data-variant="ghost"
-          disabled={!text && !draft && filters.length === 0}
+          disabled={!canReset}
+          aria-keyshortcuts={RESET_HOTKEY}
           onClick={handleReset}
           {...hoverFocusSFX}
         >
-          Reset
+          {withShortcut("Reset", RESET_HOTKEY)}
         </button>
       </div>
 
@@ -181,7 +197,9 @@ export default function FilterForm({
         </ul>
       )}
 
-      <p role="status">{status}</p>
+      <p role="status" aria-atomic="true">
+        {status}
+      </p>
 
       {allErrors.length > 0 && (
         <p id="catalog-errors" role="alert">

@@ -1,3 +1,4 @@
+import Count from "./Count";
 import FilterForm from "./FilterForm";
 import { catalogFilters } from "./filters/fields";
 import { useCatalogUrl } from "./url-state";
@@ -20,7 +21,12 @@ export default function Catalog({ entries }: Props) {
   const fieldValues = (field: string) =>
     entries.map((entry) => entry.data[field]);
 
-  const count = `${results.length} of ${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
+  const count = (
+    <>
+      <Count value={results.length} /> of {entries.length}{" "}
+      {entries.length === 1 ? "entry" : "entries"}
+    </>
+  );
 
   return (
     <div data-catalog>

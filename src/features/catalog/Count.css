@@ -1,0 +1,70 @@
+/* Number subtle change, after transitions.dev. Sizes in em follow the font. */
+[data-count] {
+  --count-duration: 455ms;
+  --count-distance: 0.14em;
+  --count-blur: 0.042em;
+  --count-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-variant-numeric: tabular-nums;
+
+  /* The plain number, for screen readers only. */
+  [data-count-label] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [aria-hidden] {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  [data-count-slot] {
+    position: relative;
+    display: inline-block;
+  }
+
+  [data-count-new] {
+    display: inline-block;
+    animation: count-in var(--count-duration) var(--count-ease) both;
+  }
+
+  [data-count-old] {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    pointer-events: none;
+    animation: count-out var(--count-duration) var(--count-ease) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-count-new] {
+      animation: none;
+    }
+
+    [data-count-old] {
+      display: none;
+    }
+  }
+}
+
+@keyframes count-in {
+  from {
+    transform: translateY(calc(var(--count-distance) * var(--count-dir, 1)));
+    opacity: 0;
+    filter: blur(var(--count-blur));
+  }
+}
+
+@keyframes count-out {
+  to {
+    transform: translateY(
+      calc(var(--count-distance) * var(--count-dir, 1) * -1)
+    );
+    opacity: 0;
+    filter: blur(var(--count-blur));
+  }
+}

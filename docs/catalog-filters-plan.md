@@ -1,6 +1,6 @@
 # Plan: Catalog filters and URL-driven state
 
-Brings the filter form and URL-driven state from the React prototype (`example/Filter`) into the catalog, and gives the list a music theme. The earlier catalog and case detail work is in [catalog-plan.md](catalog-plan.md). Terms are defined in [glossary.md](glossary.md).
+Brings the filter form and URL-driven state from the React prototype (`example/Filter`) into the catalog, and gives the list a music theme. The earlier catalog and case detail work is in [catalog-plan.md](catalog-plan.md). Terms are defined in [GLOSSARY.md](../GLOSSARY.md).
 
 ## Status
 
@@ -139,7 +139,7 @@ A channel strip like a mixing desk fader.
 - **`Catalog.tsx`:**
   - Filtering toggles `hidden` and order on the slot cards, so the morph to the detail page keeps working.
   - A live region announces the count ("3 of 7 entries").
-  - Every change animates with GSAP Flip: leaving cards fade and blur out, staying cards glide to their new place, arriving cards fade and blur in. Flip clears its inline styles when done, so the case morph never snapshots a moved card. Reduced motion skips it (`gsap.matchMedia`).
+  - Every change animates with GSAP Flip: leaving cards disappear at once, staying cards glide to their new place, arriving cards fade in. Flip clears its inline styles when done, so the case morph never snapshots a moved card. Reduced motion skips it (`gsap.matchMedia`).
 - **Search** (`use-catalog-results.ts`), as in the prototype: structured filters first, then Fuse over `title`, `description` and `tech` (`threshold: 0.3`). While searching, cards are ordered by relevance.
   - Plain text searches as you type. Typed syntax applies on Enter.
   - A committed or cleared filter closes the drawer, as in the prototype, so the list's animation shows the change.

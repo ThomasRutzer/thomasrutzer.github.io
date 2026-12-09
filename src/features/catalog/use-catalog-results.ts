@@ -35,7 +35,7 @@ export function useCatalogResults<T extends SearchableEntry>(
   const fuse = useMemo(
     () =>
       new Fuse(filtered, {
-        keys: ["title", "description", "tech"],
+        keys: ["title"],
         threshold: 0.3, // Lower is stricter.
         ignoreLocation: true, // Match anywhere in a long description.
       }),
