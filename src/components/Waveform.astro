@@ -225,12 +225,19 @@ const labelPoints = labels.map((l, i) => {
       scale 150ms ease,
       box-shadow 150ms ease;
 
-    &:hover,
     &:focus-visible {
       scale: 1.5;
       outline: none;
       box-shadow: 0 0 0 4px
         color-mix(in srgb, var(--color-p100) 35%, transparent);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        scale: 1.5;
+        box-shadow: 0 0 0 4px
+          color-mix(in srgb, var(--color-p100) 35%, transparent);
+      }
     }
 
     &:focus:not(:focus-visible) {
@@ -279,9 +286,14 @@ const labelPoints = labels.map((l, i) => {
       text-decoration: underline;
       text-underline-offset: 2px;
 
-      &:hover,
       &:focus-visible {
         color: var(--color-p100);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-p100);
+        }
       }
     }
   }

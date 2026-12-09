@@ -77,8 +77,10 @@
   box-shadow: var(--shadow-base), var(--glow-off), var(--focus-halo-off);
   transition: all 140ms ease;
 
-  &:hover:where(:not(:disabled)) {
-    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
+  @media (hover: hover) {
+    &:hover:where(:not(:disabled)) {
+      box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
+    }
   }
 
   &:focus-visible {
@@ -109,13 +111,15 @@
  * box glows in it: the darker shade on light surfaces, the bright one on
  * dark ones.
  */
-:where(a[href], .ghost-button) {
-  &:hover:not(:disabled) {
-    color: var(--color-p300);
-  }
+@media (hover: hover) {
+  :where(a[href], .ghost-button) {
+    &:hover:not(:disabled) {
+      color: var(--color-p300);
+    }
 
-  :where(.surface-dark) &:hover:not(:disabled) {
-    color: var(--color-p100);
+    :where(.surface-dark) &:hover:not(:disabled) {
+      color: var(--color-p100);
+    }
   }
 }
 
@@ -148,13 +152,15 @@
 }
 
 /* Hover gets its own cue: the border picks up the accent. */
-:where(input[type="search"], input[type="text"], select, [data-ui="key"]) {
-  &:hover:not(:disabled) {
-    border-color: color-mix(
-      in srgb,
-      var(--control-accent) 60%,
-      var(--control-border)
-    );
+@media (hover: hover) {
+  :where(input[type="search"], input[type="text"], select, [data-ui="key"]) {
+    &:hover:not(:disabled) {
+      border-color: color-mix(
+        in srgb,
+        var(--control-accent) 60%,
+        var(--control-border)
+      );
+    }
   }
 }
 

@@ -65,5 +65,6 @@ Exception: the context classes `.accent-*` and `.surface-dark` stay classes for 
   - Its colour is `--glow-color`. It defaults to the text colour; controls with an accent border or fill use `--control-accent`. To change one element's glow, set `--glow-color` (or its hover text colour), not a new shadow. There are no per-colour glow tokens.
   - Text links and ghost buttons turn `--color-p300` on hover, and `--color-p100` inside `.surface-dark`.
   - A primitive that sets its own `transition` list must include `box-shadow`.
+  - **Gate every `:hover` rule with `@media (hover: hover)`.** On touch devices a tap applies `:hover` and it sticks until the next tap elsewhere. Keep `:focus-visible` and `:active` outside the query; when a selector combines `:hover` with `:focus-visible`, split it. Hover sounds follow the same rule (see [sfx.ts](src/lib/sfx.ts)).
   - Exceptions: the Waveform markers keep their own hover and focus for now. The SFX toggle and the clipboard button have no glow (`--glow-strength: 0%`); they only change colour on hover.
 - For content switches, a tuple of fade and blur should make the change obvious

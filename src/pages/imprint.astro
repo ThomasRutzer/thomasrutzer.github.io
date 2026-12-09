@@ -120,8 +120,10 @@ import Layout from "@layouts/BaseLayout.astro";
     font-weight: 600;
     text-decoration: none;
 
-    &:hover {
-      color: var(--color-p300);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-p300);
+      }
     }
   }
 

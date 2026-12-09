@@ -28,8 +28,10 @@
     margin-top: calc(var(--space-xs) * -1);
     color: var(--color-foreground);
 
-    &:hover {
-      color: var(--color-y100);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-y100);
+      }
     }
   }
 
