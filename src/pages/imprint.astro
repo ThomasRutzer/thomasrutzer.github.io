@@ -1,11 +1,12 @@
 ---
-import NavLink from "@components/NavLink.astro";
 import Layout from "@layouts/BaseLayout.astro";
 ---
 
-<Layout title="Imprint — thomas rutzer">
-  <NavLink slot="header-start" href="/" direction="back">Back to home</NavLink>
-
+<Layout
+  page="Imprint"
+  back={{ href: "/", label: "Back to home" }}
+  title="Imprint — thomas rutzer"
+>
   <main class="container">
     <h1>Imprint</h1>
 

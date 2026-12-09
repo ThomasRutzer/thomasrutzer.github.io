@@ -1,7 +1,6 @@
 ---
 interface Props {
   href: string;
-  /** "back" leads with ⟵ and plays "close"; "forward" trails ⟶ and plays "open". */
   direction?: "back" | "forward";
 }
 
@@ -9,22 +8,16 @@ const { href, direction = "forward" } = Astro.props;
 ---
 
 <a href={href} data-nav-link={direction}>
-  {direction === "back" && "⟵ "}<slot />{direction === "forward" && " ⟶"}
+  {direction === "back" && "↰   "}<slot />{direction === "forward" && " ↳"}
 </a>
 
 <style>
   a {
     align-self: flex-start;
     font-size: var(--font-step-0);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-ui);
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--color-p100);
-    }
+    letter-spacing:var(--font-step-0-letter-spacing)
+    color: var(--color-muted);
+    margin-left: calc(var(--space-s) + 6px);
   }
 </style>
 

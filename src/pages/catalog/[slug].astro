@@ -4,7 +4,6 @@ import CaseStats from "@features/cases/CaseStats.astro";
 import CaseStatus from "@features/cases/CaseStatus.astro";
 import CaseTags from "@features/cases/CaseTags.astro";
 import Footer from "@components/Footer.astro";
-import NavLink from "@components/NavLink.astro";
 import Panel from "@components/Panel.astro";
 import RadialProgress from "@components/RadialProgress.astro";
 import TechHighlights from "@features/cases/TechHighlights.astro";
@@ -36,11 +35,12 @@ const hasTeam = (data.team?.length ?? 0) > 0;
 const hasStats = (data.stats?.length ?? 0) > 0;
 ---
 
-<Layout title={`${data.title} — thomas rutzer`} description={data.description}>
-  <NavLink slot="header-start" href={CATALOG_BASE} direction="back">
-    Catalog
-  </NavLink>
-
+<Layout
+  page="Catalog"
+  back={{ href: CATALOG_BASE, label: "Back to catalog" }}
+  title={`${data.title} — thomas rutzer`}
+  description={data.description}
+>
   <main class="container">
     {/* The same row as in the catalog, without its "More +" link. */}
     <header data-track-row>

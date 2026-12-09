@@ -3,10 +3,18 @@ import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Grid from "@components/Grid.astro";
 import GridItem from "@components/GridItem.astro";
+import NavLink from "@components/NavLink.astro";
+import SectionTitle from "@components/SectionTitle.astro";
 import SoundToggle from "@components/SoundToggle.astro";
 import "@styles/site.css";
 
 interface Props {
+  /** Page hint shown top left in the header, e.g. "Index" or "Catalog". */
+  page: string;
+  /** Use "h1" when the page hint is the page's only heading. */
+  pageTag?: "p" | "h1";
+  /** Optional back link, shown underneath the page hint. */
+  back?: { href: string; label: string };
   title?: string;
   description?: string;
   image?: string;
@@ -14,6 +22,9 @@ interface Props {
 }
 
 const {
+  page,
+  pageTag = "p",
+  back,
   title = "thomas rutzer — expert in crafting unique interfaces & interactions for the browser platform",
   description = "Hej, I'm Thomas. I architect & engineer unique interfaces & interactions for the browser platform — 12+ years shipping software",
   image = "/seo-default.jpg",
@@ -116,7 +127,17 @@ const jsonLd = {
     <header class="container">
       <Grid class="top-line">
         <GridItem span={{ base: 2, sm: 2, md: 2 }} align="start">
-          <slot name="header-start" />
+          <div class="page-hint">
+            <SectionTitle tag={pageTag} withSpacing={false}>{page}</SectionTitle
+            >
+            {
+              back && (
+                <NavLink href={back.href} direction="back">
+                  {back.label}
+                </NavLink>
+              )
+            }
+          </div>
         </GridItem>
         <GridItem
           span={{ base: 2, sm: 2, md: 2 }}
@@ -126,7 +147,7 @@ const jsonLd = {
           <SoundToggle />
         </GridItem>
         <GridItem span={{ base: 2, sm: 2, md: 2 }} justify="end" align="start">
-          <slot name="header-end" />
+          <p>50.93825° N 6.89799° E</p>
         </GridItem>
       </Grid>
     </header>
@@ -142,6 +163,13 @@ const jsonLd = {
     margin-bottom: var(--space-m);
     padding-bottom: var(--space-m);
     padding-top: var(--space-m);
+  }
+
+  .page-hint {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    color: var(--color-foreground);
   }
 </style>
 
