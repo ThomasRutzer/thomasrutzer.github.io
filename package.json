@@ -18,6 +18,7 @@
     "@astrojs/check": "^0.9.11",
     "@astrojs/react": "^7.1.9",
     "@base-ui/react": "^1.9.0",
+    "@gsap/react": "^2.1.2",
     "@tanstack/react-hotkeys": "^0.22.3",
     "astro": "^7.4.1",
     "fuse.js": "^7.1.0",
