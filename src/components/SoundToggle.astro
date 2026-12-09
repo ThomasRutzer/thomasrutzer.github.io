@@ -18,8 +18,9 @@
 </button>
 
 <style>
-  /* Chrome and focus ring come from the ghost variant in primitives.css. */
   button {
+    --glow-strength: 0%;
+
     display: flex;
     align-items: center;
     flex-direction: column-reverse;
@@ -27,8 +28,10 @@
     margin-top: calc(var(--space-xs) * -1);
     color: var(--color-foreground);
 
-    &:hover {
-      color: var(--color-y100);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-y100);
+      }
     }
   }
 

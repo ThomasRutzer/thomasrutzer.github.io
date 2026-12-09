@@ -20,25 +20,23 @@
   --control-accent: var(--color-p200);
   --control-accent-fill: var(--color-p100);
 
-  /*
-   * Two-tone focus ring: the bright inner band reads on dark surfaces,
-   * the dark outer band on light ones. Trial on the primary button only.
-   */
   --focus-ring-width: 2px;
   --focus-ring-inner: var(--color-p100);
-  --focus-ring-outer: var(--color-p400);
+  --focus-ring-outer: var(--color-p200);
+
+  /* Hover glow, see the shared hover and focus rule. */
+  --glow-blur: 1em;
+  --glow-strength: 45%;
 }
 
 /*
- * Accents: Architecture is purple, UI Engineering is yellow. Patch cables
- * have no default here: without an accent, they keep their own foreground
- * cable and yellow spark (see PatchCable.astro).
+ * Accents: Architecture is purple, UI Engineering is yellow.
  */
 :where(.accent-architecture) {
   --control-accent: var(--color-p200);
   --control-accent-fill: var(--color-p100);
   --focus-ring-inner: var(--color-p100);
-  --focus-ring-outer: var(--color-p400);
+  --focus-ring-outer: var(--color-p200);
   --cable-color: var(--color-p200);
   --cable-spark: var(--color-p100);
 }
@@ -47,7 +45,7 @@
   --control-accent: var(--color-y100);
   --control-accent-fill: var(--color-y100);
   --focus-ring-inner: var(--color-y100);
-  --focus-ring-outer: var(--color-y300);
+  --focus-ring-outer: var(--color-y200);
   --cable-color: var(--color-y100);
   --cable-spark: var(--color-y100);
 }
@@ -66,12 +64,7 @@
 }
 
 /*
- * Shared focus ring for every primitive, shown for keyboard focus only.
- * On light surfaces it is two-tone: a bright inner band (box-shadow) and a
- * dark outer band (outline). Inside `.surface-dark` the bright band alone is
- * the ring. `--focus-halo` is declared here, on the element, so it picks up
- * the element's own accent. Primitives with their own box-shadow (e.g.
- * the primary button) add the halo to their list.
+ * Shared hover and focus for every interactive primitive.
  */
 :where(
   input[type="search"],
@@ -81,43 +74,86 @@
   [data-ui="key"],
   [data-ui="slider-thumb"],
   :is(button, a)[data-variant="primary"],
-  :is(button, a)[data-variant="ghost"],
-  a[href]
+  :is(button, a)[data-variant="ghost"]
 ) {
+  --shadow-base: 0 0 transparent;
+  --glow-color: currentColor;
+  --glow: 0 0 var(--glow-blur)
+    color-mix(in srgb, var(--glow-color) var(--glow-strength), transparent);
+  --glow-off: 0 0 var(--glow-blur)
+    color-mix(in srgb, var(--glow-color) 0%, transparent);
   --focus-halo: 0 0 0 var(--focus-ring-width) var(--focus-ring-inner);
+  --focus-halo-off: 0 0 0 var(--focus-ring-width)
+    color-mix(in srgb, var(--focus-ring-inner) 0%, transparent);
 
   outline: var(--focus-ring-width) solid transparent;
   outline-offset: var(--focus-ring-width);
-  transition:
-    outline-color 140ms ease,
-    box-shadow 140ms ease,
-    border-color 140ms ease;
+  box-shadow: var(--shadow-base), var(--glow-off), var(--focus-halo-off);
+  transition: all 140ms ease;
+
+  @media (hover: hover) {
+    &:hover:where(:not(:disabled)) {
+      box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
+    }
+  }
 
   &:focus-visible {
     outline-color: var(--focus-ring-outer);
-    box-shadow: var(--focus-halo);
+    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo);
   }
 
   :where(.surface-dark) &:focus-visible {
     outline-color: var(--focus-ring-inner);
-    box-shadow: none;
+    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
+  }
+}
+
+/* Controls with an accent border or fill glow in their accent. */
+:where(
+  input[type="search"],
+  input[type="text"],
+  input[type="checkbox"][role="switch"],
+  select,
+  [data-ui="key"],
+  [data-ui="slider-thumb"],
+  :is(button, a)[data-variant="primary"]
+) {
+  --glow-color: var(--control-accent);
+}
+
+/*
+ * Text links and ghost buttons take a purple text colour on hover, and their
+ * box glows in it: the darker shade on light surfaces, the bright one on
+ * dark ones.
+ */
+@media (hover: hover) {
+  :where(a[href], :is(button, a)[data-variant="ghost"]) {
+    &:hover:not(:disabled) {
+      color: var(--color-p300);
+    }
+
+    :where(.surface-dark) &:hover:not(:disabled) {
+      color: var(--color-p100);
+    }
   }
 }
 
 /* Hover gets its own cue: the border picks up the accent. */
-:where(
-  input[type="search"],
-  input[type="text"],
-  select,
-  [data-ui="key"],
-  [data-ui="slider-thumb"]
-) {
-  &:hover:not(:disabled) {
-    border-color: color-mix(
-      in srgb,
-      var(--control-accent) 60%,
-      var(--control-border)
-    );
+@media (hover: hover) {
+  :where(
+    input[type="search"],
+    input[type="text"],
+    select,
+    [data-ui="key"],
+    [data-ui="slider-thumb"]
+  ) {
+    &:hover:not(:disabled) {
+      border-color: color-mix(
+        in srgb,
+        var(--control-accent) 60%,
+        var(--control-border)
+      );
+    }
   }
 }
 
@@ -126,10 +162,6 @@
 :where(a[href]) {
   color: inherit;
   border-radius: var(--border-radius-s);
-
-  &:hover {
-    color: var(--color-p300);
-  }
 }
 
 :where(:is(button, a)[data-variant="ghost"]) {
@@ -145,13 +177,9 @@
   cursor: pointer;
   transition:
     outline-color 140ms ease,
-    box-shadow 140ms ease,
+    box-shadow 200ms ease-out,
     color 140ms ease,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-
-  &:hover:not(:disabled) {
-    color: var(--color-p300);
-  }
 
   &:disabled {
     cursor: not-allowed;
@@ -159,10 +187,12 @@
   }
 }
 
+/*
+ * A backlit button cap in the accent colour. Glow and ring come from the
+ * shared hover and focus rule; the cap's top highlight is its base shadow.
+ */
 :where(:is(button, a)[data-variant="primary"]) {
-  --button-glow: color-mix(in srgb, var(--control-accent) 45%, transparent);
-  --button-highlight: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
-  --button-glow-shadow: 0 0 1.25em var(--button-glow);
+  --shadow-base: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
 
   display: inline-flex;
   align-items: center;
@@ -181,39 +211,14 @@
   font-size: var(--font-step-0);
   letter-spacing: var(--font-step-0-letter-spacing);
   cursor: pointer;
-  box-shadow: var(--button-highlight);
   transition:
     outline-color 140ms ease,
-    box-shadow 200ms ease,
+    box-shadow 200ms ease-out,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-
-  &:hover:not(:disabled) {
-    box-shadow: var(--button-highlight), var(--button-glow-shadow);
-  }
-
-  &:focus-visible {
-    box-shadow: var(--button-highlight), var(--focus-halo);
-  }
-
-  &:hover:not(:disabled):focus-visible {
-    box-shadow:
-      var(--button-highlight), var(--focus-halo), var(--button-glow-shadow);
-  }
 
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
-  }
-
-  /* On a dark surface the outline alone is the ring (see shared rule). */
-  :where(.surface-dark) & {
-    &:focus-visible {
-      box-shadow: var(--button-highlight);
-    }
-
-    &:hover:not(:disabled):focus-visible {
-      box-shadow: var(--button-highlight), var(--button-glow-shadow);
-    }
   }
 }
 
@@ -308,7 +313,7 @@
   vertical-align: middle;
   transition:
     outline-color 140ms ease,
-    box-shadow 140ms ease,
+    box-shadow 200ms ease-out,
     background-size calc(var(--switch-bars) * 25ms)
       steps(var(--switch-bars), end),
     filter 200ms ease;
@@ -386,7 +391,7 @@
   cursor: pointer;
   transition:
     outline-color 140ms ease,
-    box-shadow 140ms ease,
+    box-shadow 200ms ease-out,
     border-color 140ms ease,
     color 140ms ease,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -572,12 +577,12 @@
   /* The hidden range input takes focus, so the cap draws the shared ring. */
   &:has(:focus-visible) {
     outline-color: var(--focus-ring-outer);
-    box-shadow: var(--focus-halo);
+    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo);
   }
 
   :where(.surface-dark) &:has(:focus-visible) {
     outline-color: var(--focus-ring-inner);
-    box-shadow: none;
+    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
   }
 
   &[data-dragging] {

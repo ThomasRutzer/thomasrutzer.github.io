@@ -20,7 +20,7 @@ Two custom fonts loaded via Astro's font API ([astro.config.mjs](astro.config.mj
 ## Component styles
 
 - **No BEM or class-based selectors in component styles.** Use Astro scoped `<style>` blocks with HTML tag selectors and native CSS nesting. Classes are never used for structural naming or for variants/states (see [Variants and states](#variants-and-states)); the only class hooks are the context classes `.accent-*` and `.surface-dark`.
-- **NEVER** use inline style attributes
+- use inline style attributes only to set a value for CSS variables
 
 ### Variants and states
 
@@ -60,5 +60,12 @@ Exception: the context classes `.accent-*` and `.surface-dark` stay classes for 
 
 - All interactive UI elements must be reachable via Keyboard
 - All interactive UI elements should at least be checked for sound effects, hover and focus should use the same; Click another one.
+- **Hover glows, focus rings and glows.** Every button glows on hover, and keyboard focus adds the focus ring to the same glow. Both come from the shared rule in [primitives.css](src/styles/primitives.css); do not restyle hover or focus per component.
+  - The glow surrounds the element's box (a `box-shadow`), not its text or icon.
+  - Its colour is `--glow-color`. It defaults to the text colour; controls with an accent border or fill use `--control-accent`. To change one element's glow, set `--glow-color` (or its hover text colour), not a new shadow. There are no per-colour glow tokens.
+  - Text links and ghost buttons turn `--color-p300` on hover, and `--color-p100` inside `.surface-dark`.
+  - A primitive that sets its own `transition` list must include `box-shadow`.
+  - **Gate every `:hover` rule with `@media (hover: hover)`.** On touch devices a tap applies `:hover` and it sticks until the next tap elsewhere. Keep `:focus-visible` and `:active` outside the query; when a selector combines `:hover` with `:focus-visible`, split it. Hover sounds follow the same rule (see [sfx.ts](src/lib/sfx.ts)).
+  - Exceptions: the Waveform markers keep their own hover and focus for now. The SFX toggle and the clipboard button have no glow (`--glow-strength: 0%`); they only change colour on hover.
 - For content switches, a tuple of fade and blur should make the change obvious
 - When a keyboard shortcut for an action is available, append it to the matching label with (SHORTCUT)
