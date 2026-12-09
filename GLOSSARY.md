@@ -83,6 +83,13 @@ A rotary knob that shows a 0–1 value.
 **Waveform**:
 A sampled audio wave used as a timeline, with labelled points along it.
 
+**Track**:
+One Catalog Entry as a row: catalog number, type, title, years and duration.
+The Catalog lists Tracks, each followed by a "More +" link; the same Track,
+without the link, is the header of its Detail page, so the two morph into each
+other. See `src/features/catalog/views/Track.astro`.
+_Avoid_: Card, Case hero
+
 **Muted**:
 A track in the catalog that does not match the current search and filters.
 It keeps its place in the list, with its text pulled back, like a muted
@@ -104,11 +111,10 @@ _Avoid_: Audio, sound design, music
 
 ## Flagged ambiguities
 
-- **"Card" vs. Track.** Older docs and comments call an Entry in the Catalog a
-  "card" (e.g. `case-transitions.ts`, `CaseHeader` with `level={2}`). The
-  Catalog now renders Tracks; say "Track".
+- **"Card" vs. Track.** Older docs (`docs/catalog-plan.md`) call an Entry in
+  the Catalog a "card". The Catalog renders Tracks; say "Track".
 - **"Panel".** It means the hardware-faceplate container, but also the ARIA
   `tabpanel` in Latest Work and the content blocks on the Detail page (Brief,
   Team, …). In prose, "Panel" means the faceplate only.
-- **"Hero".** It is used for the Start page Intro (`Hero.astro`) and for the
-  Case hero. Say "Intro" for the first and "Case hero" for the second.
+- **"Hero".** It names the Start page Intro (`Hero.astro`); say "Intro". The
+  former Case hero is gone: the Detail page header is the Track.

@@ -6,9 +6,12 @@ interface Props {
   index: number;
   title: string;
   span: Span;
+  /** Heading level: catalog rows use 2, the Detail page header uses 1. */
+  level?: 1 | 2;
 }
 
-const { index, title, span } = Astro.props;
+const { index, title, span, level = 2 } = Astro.props;
+const Heading = `h${level}` as const;
 
 const position = String(index + 1).padStart(5, "0");
 
@@ -26,10 +29,17 @@ const yearRange = span.running
 const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12} ${months % 12 === 1 ? "month" : "months"}${span.running ? ", running" : ""}`;
 ---
 
+{
+  /*
+    One Track. Its row (`[data-track-row]`) is provided by the parent: an <li>
+    in the catalog's Tracklist, followed by a "More +" link, or the <header>
+    of the Detail page, without one.
+  */
+}
 <div data-track>
   <span data-index>{position}</span>
   <span>type: case</span>
-  <h2>{title}</h2>
+  <Heading>{title}</Heading>
   <span data-years>{yearRange}</span>
   <span data-case-duration>
     <time datetime={isoDuration(months)} aria-label={durationLabel}>
@@ -47,6 +57,7 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
     flex: 1;
   }
 
+  h1,
   h2 {
     margin: 0 auto 0 0;
     font: inherit;
@@ -67,17 +78,62 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+</style>
 
-  /* Card ↔ hero morph: names only while transitioning (case-transitions). */
-  div[data-transitioning] {
-    view-transition-name: case-panel;
+<style is:global>
+  /* The row around a Track. Global, because the catalog's <li> is rendered by
+     React, and the Detail page's <header> by the page.
+     In the catalog, the Track sits in an <astro-slot> (display: contents), so
+     never select it with a child combinator from the row. */
+  [data-track-row] {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    padding: var(--space-xs) var(--space-2xs);
+    border-top: var(--border-stroke-width) dashed var(--control-border);
 
-    h2 {
-      view-transition-name: case-title;
+    [data-track] {
+      flex: 1;
+      min-inline-size: 0;
     }
+  }
 
-    [data-case-duration] {
-      view-transition-name: case-duration;
+  /* Catalog ↔ Detail morph: the row travels between its place in the list
+     and the top of the Detail page. The Detail header holds the names
+     statically; a catalog row only while transitioning (track-transitions).
+     Title, years and duration get their own names because the catalog row's
+     "More +" link pushes them aside. */
+  header[data-track-row],
+  [data-track-row]:has([data-track][data-transitioning]) {
+    view-transition-name: case-track;
+
+    [data-track] {
+      :is(h1, h2) {
+        view-transition-name: case-title;
+      }
+
+      [data-years] {
+        view-transition-name: case-years;
+      }
+
+      [data-case-duration] {
+        view-transition-name: case-duration;
+      }
+    }
+  }
+
+  /* Pseudo-elements live on <html>. */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(case-track),
+    ::view-transition-group(case-title),
+    ::view-transition-group(case-years),
+    ::view-transition-group(case-duration) {
+      animation-duration: 520ms;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }
   }
 </style>
+
+<script>
+  import "./track-transitions";
+</script>

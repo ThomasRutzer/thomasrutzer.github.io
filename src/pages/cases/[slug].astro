@@ -1,6 +1,5 @@
 ---
 import CaseBy from "@features/cases/CaseBy.astro";
-import CaseHeader from "@features/cases/CaseHeader.astro";
 import CaseStats from "@features/cases/CaseStats.astro";
 import CaseStatus from "@features/cases/CaseStatus.astro";
 import CaseTags from "@features/cases/CaseTags.astro";
@@ -9,24 +8,28 @@ import NavLink from "@components/NavLink.astro";
 import Panel from "@components/Panel.astro";
 import RadialProgress from "@components/RadialProgress.astro";
 import TechHighlights from "@features/cases/TechHighlights.astro";
+import {
+  getCatalogCases,
+  type CatalogCase,
+} from "@features/catalog/catalog-cases";
+import Track from "@features/catalog/views/Track.astro";
 import Layout from "@layouts/BaseLayout.astro";
 import { CATALOG_BASE } from "@lib/routes";
-import { getCollection, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
-  const cases = await getCollection("cases");
-  return cases.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
+  const cases = await getCatalogCases();
+  return cases.map((track) => ({
+    params: { slug: track.case.id },
+    props: { track },
   }));
 }
 
 interface Props {
-  entry: CollectionEntry<"cases">;
+  track: CatalogCase;
 }
 
-const { entry } = Astro.props;
-const { data } = entry;
+const { track } = Astro.props;
+const { data } = track.case;
 
 const hasBusinessCase = (data.businessCase?.length ?? 0) > 0;
 const hasTeam = (data.team?.length ?? 0) > 0;
@@ -39,73 +42,15 @@ const hasStats = (data.stats?.length ?? 0) > 0;
   </NavLink>
 
   <main class="container">
-    <CaseHeader
-      title={data.title}
-      startDate={data.startDate}
-      endDate={data.endDate}
-    />
-
-    <div data-case-meta>
-      <CaseBy by={data.by} />
-      <CaseStatus status={data.status} />
-      <CaseTags tags={data.tags} />
-    </div>
-
-    {
-      data.description && (
-        <Panel name="Brief">
-          <p>{data.description}</p>
-        </Panel>
-      )
-    }
-
-    {
-      hasBusinessCase && (
-        <Panel name="Business case">
-          <aside>
-            {data.businessCase!.map((m) => (
-              <RadialProgress
-                label={m.label}
-                value={m.value}
-                progress={m.progress}
-              />
-            ))}
-          </aside>
-        </Panel>
-      )
-    }
-
-    {
-      hasTeam && (
-        <Panel name="Team">
-          <aside>
-            {data.team!.map((m) => (
-              <RadialProgress
-                label={m.label}
-                value={m.value}
-                progress={m.progress}
-              />
-            ))}
-          </aside>
-        </Panel>
-      )
-    }
-
-    {
-      hasStats && (
-        <Panel name="Key figures">
-          <CaseStats stats={data.stats!} />
-        </Panel>
-      )
-    }
-
-    {
-      data.tech.length > 0 && (
-        <Panel name="Tech">
-          <TechHighlights tech={data.tech} />
-        </Panel>
-      )
-    }
+    {/* The same row as in the catalog, without its "More +" link. */}
+    <header data-track-row>
+      <Track
+        level={1}
+        index={track.index}
+        title={data.title}
+        span={track.span}
+      />
+    </header>
   </main>
 
   <Footer />

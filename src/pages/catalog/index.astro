@@ -6,27 +6,17 @@ import SectionConnector from "@components/SectionConnector.astro";
 import SectionTitle from "@components/SectionTitle.astro";
 import { caseUrl } from "@features/cases/cases";
 import Catalog from "@features/catalog/Catalog";
+import { getCatalogCases } from "@features/catalog/catalog-cases";
 import { catalogData } from "@features/catalog/filters/fields";
 import Tracks, { type CatalogEntry } from "@features/catalog/Tracks";
 import type { SearchableEntry } from "@features/catalog/use-catalog-results";
-import { spanOf } from "@features/catalog/views/timeline";
 import Track from "@features/catalog/views/Track.astro";
 import Layout from "@layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
 
-// Running entries end at build time.
-const now = new Date();
-
-// Newest first.
-const cases = (await getCollection("cases")).sort(
-  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
-);
-
-const tracks = cases.map((c, i) => ({
-  case: c,
-  slot: `entry${i}`,
-  data: catalogData(c.data),
-  span: spanOf(c.data.startDate, c.data.endDate, now),
+const tracks = (await getCatalogCases()).map((c) => ({
+  ...c,
+  slot: `entry${c.index}`,
+  data: catalogData(c.case.data),
 }));
 
 // Slot names are index-based, so they need no camelCase conversion when
@@ -71,10 +61,10 @@ const searchable: SearchableEntry[] = entries.map(
       <SectionConnector withSpacing={false} />
       <Tracks client:load entries={entries}>
         {
-          tracks.map((t, i) => (
+          tracks.map((t) => (
             <Track
               slot={t.slot}
-              index={i}
+              index={t.index}
               title={t.case.data.title}
               span={t.span}
             />

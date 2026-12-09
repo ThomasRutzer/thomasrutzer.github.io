@@ -17,19 +17,13 @@ type Props = {
   playing: ReadonlySet<string>;
 };
 
-/**
- * The record's semantic base: one `<ol>` of tracks, each with a "More +"
- * link to its detail page.
- *
- * Filtering never removes a track: those that don't match are muted, like a
- * channel on a desk. They stay readable and their links stay reachable.
- */
 export default function Tracklist({ entries, playing }: Props) {
   return (
     <ol data-tracklist>
       {entries.map((entry) => (
         <li
           key={entry.id}
+          data-track-row
           data-case-id={entry.id}
           data-muted={!playing.has(entry.id) || undefined}
         >

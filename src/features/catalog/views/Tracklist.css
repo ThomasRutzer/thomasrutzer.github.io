@@ -1,3 +1,4 @@
+/* Row layout, border and morph names: `[data-track-row]` in Track.astro. */
 [data-tracklist] {
   position: relative;
   margin: 0;
@@ -6,26 +7,14 @@
   color: var(--color-foreground);
 
   > li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-s);
-    padding: var(--space-xs) var(--space-2xs);
-    border-top: var(--border-stroke-width) solid var(--control-border);
-    /* Muting fades like a fader pulled down, not a switch. Colour only, so
-       it stays under reduced motion too. */
     transition: color 200ms ease-out;
-
-    > [data-track] {
-      flex: 1;
-      min-inline-size: 0;
-    }
 
     > a {
       font-size: var(--font-step-0);
     }
 
-    & + li {
-      border-top-style: dashed;
+    &:first-child {
+      border-top-style: solid;
     }
 
     /* A muted channel: still on the desk, its signal pulled back. */

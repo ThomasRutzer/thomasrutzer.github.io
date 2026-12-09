@@ -142,13 +142,13 @@ a {
 @keyframes page-out {
   to {
     opacity: 0;
-    filter: blur(6px);
+    filter: blur(3px);
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    filter: blur(6px);
+    filter: blur(3px);
   }
 }
