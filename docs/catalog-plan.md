@@ -16,7 +16,7 @@
 ## Decisions
 
 - `/catalog` is the catalog (glossary: [GLOSSARY.md](../GLOSSARY.md)), with a React island. `/cases` redirects there. Filters and search come later from the existing React prototype.
-- `/cases/[slug]` is the detail page, pure Astro.
+- `/catalog/[slug]` is the detail page, pure Astro. `/cases/[slug]` redirects there.
 - Shared morph elements: panel (`case-panel`), title (`case-title`), duration (`case-duration`). The detail page fades in everything else.
 - No icon in the shared structure. The `icon` field stays in the schema for the start page.
 - **Duration is the existing `CaseDuration` year bar** ("2022 ▮▮▮▮ 2025"), not a text date. Ongoing cases leave the end value empty.
@@ -45,7 +45,7 @@ Detail-only (fade in): by, status, tags, brief, business case, team, key figures
 
 - `src/features/cases/CaseHeader.astro`: `header > Panel > h1|h2 + [data-case-duration] > CaseDuration`. Props: `title`, `startDate`, `endDate`, `level`.
 - `level={1}` adds the `hero` modifier, which sets the three view-transition names statically.
-- `src/features/cases/cases.ts`: `CASES_BASE` and `caseUrl(id)`. The collection `id` (file name) is the slug.
+- `src/features/cases/cases.ts`: `caseUrl(id)` (under `CATALOG_BASE`). The collection `id` (file name) is the slug.
 
 ## Phase 3: Detail page (done)
 

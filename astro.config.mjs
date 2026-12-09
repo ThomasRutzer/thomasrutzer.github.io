@@ -15,10 +15,6 @@ export default defineConfig({
       include: ["react-dom/client"],
     },
   },
-  // The case listing moved into the catalog; keep old links working.
-  redirects: {
-    "/cases": "/catalog",
-  },
   fonts: [
     {
       provider: fontProviders.local(),

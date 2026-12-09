@@ -1,4 +1,3 @@
-import { CASES_BASE } from "@features/cases/cases";
 import { CATALOG_BASE } from "@lib/routes";
 import type {
   TransitionBeforePreparationEvent,
@@ -27,9 +26,9 @@ const catalogTrack = (root: ParentNode, slug: string) =>
     `[data-case-id="${CSS.escape(slug)}"] [data-track]`,
   );
 
-/** `/cases/lost-and-found/` → `lost-and-found`; anything else → null. */
+/** `/catalog/lost-and-found/` → `lost-and-found`; anything else → null. */
 const slugFrom = (url: URL) => {
-  const match = url.pathname.match(new RegExp(`^${CASES_BASE}/([^/]+)/?$`));
+  const match = url.pathname.match(new RegExp(`^${CATALOG_BASE}/([^/]+)/?$`));
   return match ? decodeURIComponent(match[1]) : null;
 };
 
