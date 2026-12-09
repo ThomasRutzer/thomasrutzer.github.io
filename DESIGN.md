@@ -69,3 +69,7 @@ Exception: the context classes `.accent-*` and `.surface-dark` stay classes for 
   - Exceptions: the Waveform markers keep their own hover and focus for now. The SFX toggle and the clipboard button have no glow (`--glow-strength: 0%`); they only change colour on hover.
 - For content switches, a tuple of fade and blur should make the change obvious
 - When a keyboard shortcut for an action is available, append it to the matching label with (SHORTCUT)
+
+## Animations
+
+-

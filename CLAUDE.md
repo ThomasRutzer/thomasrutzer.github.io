@@ -6,7 +6,7 @@ Thomas Rutzer's personal portfolio, hosted at thomasrutzer.dev. Thomas' focus is
 
 ## Glossary
 
-Shared terms (catalog, entry, case, card, …) are defined in [docs/glossary.md](docs/glossary.md). Use them in code, routes, UI copy and docs.
+[GLOSSARY.md](GLOSSARY.md) defines the project's domain terms (catalog, entry, case, track, panel, accent, …). Use its terms in code, file names, routes, UI copy, comments and conversation. When a new term is settled, or a word turns out to be ambiguous, update it right away.
 
 ## Folder architecture
 
@@ -23,8 +23,6 @@ Rules:
 - Features import each other deliberately: `catalog` may use `cases` (and later `posts`); `cases` must not import `catalog`. Shared route constants live in `lib/routes.ts`.
 - Move something to `components/` only once a second feature needs it.
 - No barrel `index.ts` files: import files directly.
-
-**Vocabulary** — [GLOSSARY.md](GLOSSARY.md) defines the project's domain terms. Use its terms in code, comments and conversation. When a new term is settled, or a word turns out to be ambiguous, update it right away.
 
 ## Commands
 
