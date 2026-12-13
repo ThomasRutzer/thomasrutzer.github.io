@@ -6,9 +6,16 @@ interface Props {
   title: string;
   span: Span;
   level?: 1 | 2;
+  duration?: boolean;
 }
 
-const { index, title, span, level = 2 } = Astro.props;
+const {
+  index,
+  title,
+  span,
+  level = 2,
+  duration: showDuration = true,
+} = Astro.props;
 const Heading = `h${level}` as const;
 
 const position = String(index + 1).padStart(5, "0");
@@ -39,11 +46,15 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
   <span>type: case</span>
   <Heading>{title}</Heading>
   <span data-years>{yearRange}</span>
-  <span data-case-duration>
-    <time datetime={isoDuration(months)} aria-label={durationLabel}>
-      {duration}
-    </time>
-  </span>
+  {
+    showDuration && (
+      <span data-case-duration>
+        <time datetime={isoDuration(months)} aria-label={durationLabel}>
+          {duration}
+        </time>
+      </span>
+    )
+  }
 </div>
 
 <style>

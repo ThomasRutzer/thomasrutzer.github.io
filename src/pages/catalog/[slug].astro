@@ -1,12 +1,5 @@
 ---
-import CaseBy from "@features/cases/CaseBy.astro";
-import CaseStats from "@features/cases/CaseStats.astro";
-import CaseStatus from "@features/cases/CaseStatus.astro";
-import CaseTags from "@features/cases/CaseTags.astro";
 import Footer from "@components/Footer.astro";
-import Panel from "@components/Panel.astro";
-import RadialProgress from "@components/RadialProgress.astro";
-import TechHighlights from "@features/cases/TechHighlights.astro";
 import {
   getCatalogCases,
   type CatalogCase,
@@ -29,6 +22,13 @@ interface Props {
 
 const { entry } = Astro.props;
 const { data } = entry.case;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en", { month: "short", year: "numeric" });
+
+const period = `${formatDate(data.startDate)} – ${
+  data.endDate ? formatDate(data.endDate) : "today"
+}`;
 ---
 
 <Layout
@@ -38,15 +38,88 @@ const { data } = entry.case;
   description={data.description}
 >
   <main class="container">
-    {/* The same row as in the catalog, without its "More +" link. */}
     <header data-entry-row>
       <Entry
         level={1}
         index={entry.index}
         title={data.title}
         span={entry.span}
+        duration={false}
       />
     </header>
+
+    <article>
+      {
+        data.description && (
+          <section>
+            <h2>Description</h2>
+            {data.description && <p>{data.description}</p>}
+          </section>
+        )
+      }
+
+      <section>
+        <h2>Facts</h2>
+        <dl>
+          <dt>By</dt>
+          <dd>
+            {
+              typeof data.by === "string" ? (
+                data.by
+              ) : (
+                <a href={data.by.url} target="_blank" rel="noopener">
+                  {data.by.label}
+                </a>
+              )
+            }
+          </dd>
+          <dt>Period</dt>
+          <dd>{period}</dd>
+          <dt>Status</dt>
+          <dd>{data.status}</dd>
+          {
+            data.link && (
+              <>
+                <dt>Link</dt>
+                <dd>
+                  <a href={data.link} target="_blank" rel="noopener">
+                    {data.link}
+                  </a>
+                </dd>
+              </>
+            )
+          }
+        </dl>
+      </section>
+
+      {
+        data.businessCase && data.businessCase.length > 0 && (
+          <section>
+            <h2>Business case</h2>
+            <ul>
+              {data.businessCase.map((item) => (
+                <li>
+                  {item.value} {item.label}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        data.tech.length > 0 && (
+          <section>
+            <h2>Tech highlights</h2>
+            <ul>
+              {data.tech.map((line) => (
+                <li>{line.trim()}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </article>
   </main>
 
   <Footer />
@@ -61,23 +134,80 @@ const { data } = entry.case;
     color: var(--color-foreground);
   }
 
-  div[data-case-meta] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-m);
+  /* Own transition name, so the text follows the Track morph as a separate
+     step instead of riding along with the page crossfade. */
+  /* One label column for the whole article: sections and lists pass it down
+     through subgrid, so labels share one width and values align across
+     every list. */
+  article {
+    display: grid;
+    grid-template-columns: minmax(12ch, max-content) 1fr;
+    gap: var(--space-l) var(--space-s);
+    max-width: 60ch;
+    view-transition-name: case-detail;
+  }
+
+  section,
+  dl {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  section > :not(dl) {
+    grid-column: 1 / -1;
+  }
+
+  /* Pseudo-elements live on <html>, outside Astro's scope: :global() keeps
+     the scope attribute off these selectors, or they would never match. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(::view-transition-new(case-detail)) {
+      /* Waits for the Track morph (520ms, Entry.astro) to land. */
+      animation: case-detail-in 360ms cubic-bezier(0, 0, 0.2, 1) 520ms both;
+    }
+
+    :global(::view-transition-old(case-detail)) {
+      animation: page-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    }
+  }
+
+  @keyframes case-detail-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-2xs));
+    }
   }
 
   p {
-    max-width: 60ch;
     text-indent: var(--copy-text-indent);
   }
 
-  aside {
+  h2 {
+    margin-block-end: var(--space-2xs);
+    font-size: var(--font-step-0);
+    letter-spacing: var(--font-step-0-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  dl {
+    row-gap: var(--space-3xs);
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: var(--font-step-0);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
     display: flex;
-    gap: var(--space-m);
-    justify-content: center;
-    text-align: center;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding-inline-start: 2ch;
   }
 </style>

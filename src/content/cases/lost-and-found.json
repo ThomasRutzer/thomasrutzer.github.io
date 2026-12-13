@@ -4,7 +4,6 @@
   "startDate": "2022-06-01",
   "endDate": "2025-12-31",
   "by": { "label": "SprintEins", "url": "https://sprinteins.com/" },
-  "tags": [{ "label": "Audio Engineering", "type": "engineering" }],
   "icon": "eclipse",
   "image": "https://example.com/image.jpg",
   "status": "deployed",
