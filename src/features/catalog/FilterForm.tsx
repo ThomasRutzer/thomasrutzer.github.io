@@ -8,7 +8,9 @@ import {
   type SubmitEvent,
 } from "react";
 import FilterChip from "./FilterChip";
-import FilterDrawer, { type DrawerStep } from "./FilterDrawer";
+// Filter drawer disabled for the first release.
+// import FilterDrawer, { type DrawerStep } from "./FilterDrawer";
+import type { DrawerStep } from "./FilterDrawer";
 import {
   hasFilterSyntax,
   parseFilterInput,
@@ -124,6 +126,7 @@ export default function FilterForm({
       onSubmit={handleSubmit}
     >
       <div>
+        {/* Filter drawer (and its trigger) disabled for the first release.
         <FilterDrawer
           configuration={configuration}
           filters={filters}
@@ -136,6 +139,7 @@ export default function FilterForm({
             onCommit(text, withFilter(filters, field, filter))
           }
         />
+        */}
 
         <label>
           <span>Search the catalog</span>

@@ -48,23 +48,24 @@ export function useCatalogHotkeys({
 }: Options) {
   useHotkeys(
     [
-      { hotkey: DRAWER_HOTKEY, callback: onOpen, options: { enabled: !open } },
+      // Filter drawer hotkeys disabled for the first release.
+      // { hotkey: DRAWER_HOTKEY, callback: onOpen, options: { enabled: !open } },
       {
         hotkey: RESET_HOTKEY,
         callback: onReset,
         options: { enabled: !open && canReset },
       },
-      ...configuration.fields.flatMap((field) =>
-        field.hotkey
-          ? [
-              {
-                hotkey: field.hotkey,
-                callback: () => onField(field),
-                options: { enabled: !editing },
-              },
-            ]
-          : [],
-      ),
+      // ...configuration.fields.flatMap((field) =>
+      //   field.hotkey
+      //     ? [
+      //         {
+      //           hotkey: field.hotkey,
+      //           callback: () => onField(field),
+      //           options: { enabled: !editing },
+      //         },
+      //       ]
+      //     : [],
+      // ),
     ],
     { ignoreInputs: true, preventDefault: true },
   );
