@@ -13,6 +13,10 @@
       font-size: var(--font-step-0);
     }
 
+    [data-thumbnail] {
+      transition: opacity 200ms ease-out;
+    }
+
     &:first-child {
       border-top-style: solid;
     }
@@ -20,11 +24,19 @@
     /* A muted channel: still on the desk, its signal pulled back. */
     &[data-muted] {
       color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+
+      [data-thumbnail] {
+        opacity: 0.4;
+      }
     }
 
     /* Tabbing to a muted entry brings it back to full level. */
     &[data-muted]:has(a:focus-visible) {
       color: var(--color-foreground);
+
+      [data-thumbnail] {
+        opacity: 1;
+      }
     }
   }
 }

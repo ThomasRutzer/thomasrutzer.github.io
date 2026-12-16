@@ -1,4 +1,6 @@
 ---
+import type { ComponentProps } from "astro/types";
+import Thumbnail from "./Thumbnail.astro";
 import { formatDuration, isoDuration, type Span } from "./timeline";
 
 interface Props {
@@ -7,6 +9,7 @@ interface Props {
   span: Span;
   level?: 1 | 2;
   duration?: boolean;
+  images?: ComponentProps<typeof Thumbnail>["images"];
 }
 
 const {
@@ -15,6 +18,7 @@ const {
   span,
   level = 2,
   duration: showDuration = true,
+  images,
 } = Astro.props;
 const Heading = `h${level}` as const;
 
@@ -34,21 +38,15 @@ const yearRange = span.running
 const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12} ${months % 12 === 1 ? "month" : "months"}${span.running ? ", running" : ""}`;
 ---
 
-{
-  /*
-    One Catalog Entry. Its row (`[data-entry-row]`) is provided by the parent:
-    an <li> in the catalog's EntryList, followed by a "More +" link, or the
-    <header> of the Detail page, without one.
-  */
-}
 <div data-entry>
-  <span data-index>{position}</span>
+  <span>{position}</span>
   <span>type: case</span>
   <Heading>{title}</Heading>
+  {images && <Thumbnail images={images} />}
   <span data-years>{yearRange}</span>
   {
     showDuration && (
-      <span data-case-duration>
+      <span>
         <time datetime={isoDuration(months)} aria-label={durationLabel}>
           {duration}
         </time>
@@ -64,6 +62,7 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
     gap: var(--space-s);
     font-size: var(--font-step-0);
     flex: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   h1,
@@ -73,19 +72,8 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
     width: fit-content;
   }
 
-  [data-index] {
-    font-variant-numeric: tabular-nums;
-  }
-
-  [data-years] {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    width: 12ch;
-  }
-
-  [data-case-duration] {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  time {
+    text-align: right;
   }
 </style>
 
@@ -115,28 +103,11 @@ const durationLabel = `${years} ${years === 1 ? "year" : "years"}, ${months % 12
   header[data-entry-row],
   [data-entry-row]:has([data-entry][data-transitioning]) {
     view-transition-name: case-entry;
-
-    [data-entry] {
-      :is(h1, h2) {
-        view-transition-name: case-title;
-      }
-
-      [data-years] {
-        view-transition-name: case-years;
-      }
-
-      [data-case-duration] {
-        view-transition-name: case-duration;
-      }
-    }
   }
 
   /* Pseudo-elements live on <html>. */
   @media (prefers-reduced-motion: no-preference) {
-    ::view-transition-group(case-entry),
-    ::view-transition-group(case-title),
-    ::view-transition-group(case-years),
-    ::view-transition-group(case-duration) {
+    ::view-transition-group(case-entry) {
       animation-duration: 520ms;
       animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }

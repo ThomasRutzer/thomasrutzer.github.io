@@ -4,7 +4,6 @@ import { DRAWER_HOTKEY, RESET_HOTKEY, withShortcut } from "./hotkeys";
 import { useCatalogUrl } from "./url-state";
 import { useCatalogResults, type SearchableEntry } from "./use-catalog-results";
 import EntryList from "./views/EntryList";
-import "./Entries.css";
 
 export interface CatalogEntry extends SearchableEntry {
   href: string;
@@ -38,16 +37,6 @@ export default function Entries({ entries, silence, ...slots }: Props) {
           entry: slots[entry.slot] as ReactNode,
         }))}
       />
-
-      {results.length === 0 && (
-        <div data-silence>
-          <p>
-            Silence. Nothing plays with these settings. Change a{" "}
-            {withShortcut(" Filter", DRAWER_HOTKEY)}. or
-            {withShortcut(" Reset", RESET_HOTKEY)}.
-          </p>
-        </div>
-      )}
     </section>
   );
 }

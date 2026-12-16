@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+type CaseImage = NonNullable<
+  CollectionEntry<"cases">["data"]["images"]
+>[number];
+
+interface Props {
+  images: CaseImage[];
+}
+
+const { images } = Astro.props;
+
+// Painted back to front: back, middle, front. A missing image leaves a grey
+// plane in its place.
+const layers = [images[2], images[1], images[0]];
+---
+
+<div aria-hidden="true">
+  {
+    images.length > 0 &&
+      layers.map((image) =>
+        image ? (
+          <Image
+            src={image.src}
+            alt=""
+            width={96}
+            height={96}
+            fit="cover"
+            loading="lazy"
+          />
+        ) : (
+          <span />
+        ),
+      )
+  }
+</div>
+
+<style>
+  div {
+    --size: 1.6rem;
+    --offset: var(--space-3xs);
+
+    display: grid;
+    flex: none;
+    align-self: center;
+    inline-size: var(--size);
+    block-size: var(--size);
+    margin-inline: var(--space-2xs);
+    /* Takes up one line of text, however tall the stack is, so every row
+       has the same height, with or without images. */
+    margin-block: calc((1lh - var(--size)) / 2);
+
+    > * {
+      grid-area: 1 / 1;
+      display: block;
+      inline-size: calc(var(--size) - 2 * var(--space-3xs));
+      block-size: calc(var(--size) - 2 * var(--space-3xs));
+      object-fit: cover;
+    }
+
+    > :nth-child(1) {
+      background: color-mix(in srgb, var(--color-muted) 55%, var(--color-bg));
+    }
+
+    > :nth-child(2) {
+      background: color-mix(in srgb, var(--color-muted) 30%, var(--color-bg));
+      transform: translate(var(--offset), var(--offset));
+    }
+
+    > :nth-child(3) {
+      background: var(--color-muted);
+      transform: translate(calc(2 * var(--offset)), calc(2 * var(--offset)));
+    }
+  }
+</style>

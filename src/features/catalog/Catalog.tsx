@@ -3,7 +3,6 @@ import FilterForm from "./FilterForm";
 import { catalogFilters } from "./filters/fields";
 import { useCatalogUrl } from "./url-state";
 import { useCatalogResults, type SearchableEntry } from "./use-catalog-results";
-import "./Catalog.css";
 
 interface Props {
   entries: SearchableEntry[];

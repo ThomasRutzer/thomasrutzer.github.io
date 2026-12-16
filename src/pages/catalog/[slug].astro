@@ -7,6 +7,7 @@ import {
 } from "@features/catalog/catalog-cases";
 import Entry from "@features/catalog/views/Entry.astro";
 import Layout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 
 export async function getStaticPaths() {
   const cases = await getCatalogCases();
@@ -38,93 +39,115 @@ const period = `${formatDate(data.startDate)} – ${
   description={data.description}
 >
   <main class="container">
-    <header data-entry-row>
-      <Entry
-        level={1}
-        index={entry.index}
-        title={data.title}
-        span={entry.span}
-        duration={false}
-      />
-    </header>
-
     <article>
-      {
-        data.description && (
-          <section>
-            <SectionTitle withSpacing={false}>Description</SectionTitle>
-            <p data-lead>{data.description}</p>
-          </section>
-        )
-      }
+      <header data-entry-row>
+        <Entry
+          level={1}
+          index={entry.index}
+          title={data.title}
+          span={entry.span}
+          duration={false}
+        />
+      </header>
 
-      <section>
-        <SectionTitle withSpacing={false}>Facts</SectionTitle>
-        <dl>
-          <div>
-            <dt>By</dt>
-            <dd>
-              {
-                typeof data.by === "string" ? (
-                  data.by
-                ) : (
-                  <a href={data.by.url} target="_blank" rel="noopener">
-                    {data.by.label}
-                  </a>
-                )
-              }
-            </dd>
-          </div>
-          <div>
-            <dt>Period</dt>
-            <dd>{period}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{data.status}</dd>
-          </div>
-          {
-            data.link && (
-              <div>
-                <dt>Link</dt>
-                <dd>
-                  <a href={data.link} target="_blank" rel="noopener">
-                    {data.link}
-                  </a>
-                </dd>
-              </div>
-            )
-          }
-        </dl>
-      </section>
-
-      {
-        data.businessCase && data.businessCase.length > 0 && (
-          <section>
-            <h3>Business case</h3>
-            <ul data-variant="chevron">
-              {data.businessCase.map((item) => (
+      <div>
+        {
+          data.images && data.images.length > 0 && (
+            <ul data-variant="gallery" aria-label="Images">
+              {data.images.map((image, i) => (
                 <li>
-                  {item.value} {item.label}
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    widths={[480, 960, 1440]}
+                    sizes="(min-width: 64rem) 45vw, 100vw"
+                    loading={i === 0 ? "eager" : "lazy"}
+                  />
                 </li>
               ))}
             </ul>
-          </section>
-        )
-      }
+          )
+        }
 
-      {
-        data.tech.length > 0 && (
+        <div>
+          {
+            data.description && (
+              <section>
+                <SectionTitle withSpacing={false}>Description</SectionTitle>
+                <p data-lead>{data.description}</p>
+              </section>
+            )
+          }
+
           <section>
-            <h3>Tech highlights</h3>
-            <ul data-variant="chevron">
-              {data.tech.map((line) => (
-                <li>{line.trim()}</li>
-              ))}
-            </ul>
+            <SectionTitle withSpacing={false}>Facts</SectionTitle>
+            <dl>
+              <div>
+                <dt>By</dt>
+                <dd>
+                  {
+                    typeof data.by === "string" ? (
+                      data.by
+                    ) : (
+                      <a href={data.by.url} target="_blank" rel="noopener">
+                        {data.by.label}
+                      </a>
+                    )
+                  }
+                </dd>
+              </div>
+              <div>
+                <dt>Period</dt>
+                <dd>{period}</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{data.status}</dd>
+              </div>
+              {
+                data.link && (
+                  <div>
+                    <dt>Link</dt>
+                    <dd>
+                      <a href={data.link} target="_blank" rel="noopener">
+                        {data.link}
+                      </a>
+                    </dd>
+                  </div>
+                )
+              }
+            </dl>
           </section>
-        )
-      }
+
+          {
+            data.businessCase && data.businessCase.length > 0 && (
+              <section>
+                <h2>Business case</h2>
+                <ul data-variant="chevron">
+                  {data.businessCase.map((item) => (
+                    <li>
+                      {item.value} {item.label}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          {
+            data.tech.length > 0 && (
+              <section>
+                <h2>Tech highlights</h2>
+                <ul data-variant="chevron">
+                  {data.tech.map((line) => (
+                    <li>{line.trim()}</li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+        </div>
+      </div>
     </article>
   </main>
 
@@ -133,14 +156,20 @@ const period = `${formatDate(data.startDate)} – ${
 
 <style>
   main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
     padding-block: 0 var(--space-l);
     color: var(--color-foreground);
   }
 
+  /* The whole case: its Track as header, then the body. */
   article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  /* The body: images first on small screens; on wide ones, the text takes
+     the left column and the images sit next to it. */
+  article > div {
     --caption-color: color-mix(
       in srgb,
       var(--color-foreground) 50%,
@@ -150,8 +179,31 @@ const period = `${formatDate(data.startDate)} – ${
     display: flex;
     flex-direction: column;
     gap: var(--space-xl);
-    max-width: 60ch;
     view-transition-name: catalog-entry;
+
+    /* The text */
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      max-width: 60ch;
+    }
+
+    @media (min-width: 64rem) {
+      display: grid;
+      grid-template-columns: minmax(0, 60ch) minmax(0, 1fr);
+      align-items: start;
+
+      > ul {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      > div {
+        grid-column: 1;
+        grid-row: 1;
+      }
+    }
   }
 
   section {
@@ -177,7 +229,9 @@ const period = `${formatDate(data.startDate)} – ${
     }
   }
 
-  h3,
+  /* Captions. Astro passes this page's scope to SectionTitle's root, so
+     `:not([class])` keeps its h2 out. */
+  h2:not([class]),
   dt {
     margin: 0;
     color: var(--caption-color);
@@ -238,6 +292,28 @@ const period = `${formatDate(data.startDate)} – ${
         &::marker {
           color: var(--color-p300);
         }
+      }
+    }
+
+    /* The first image spans the full width, the rest pair up; a last image
+       without a partner spans the full width too. */
+    &[data-variant="gallery"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: start;
+
+      & li:first-child,
+      & li:last-child:nth-child(even) {
+        grid-column: 1 / -1;
+      }
+
+      & img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        border-radius: var(--border-radius-s);
+        background: var(--color-muted);
       }
     }
   }
