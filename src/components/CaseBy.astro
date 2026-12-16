@@ -15,7 +15,13 @@ const byUrl = typeof by === "string" ? undefined : by.url;
 <p class="case-by">
   {
     byUrl ? (
-      <a href={byUrl} target="_blank" rel="noreferrer">
+      <a
+        href={byUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-sfx-on-hover-focus
+        data-haptics-on-click="open"
+      >
         {byLabel}
       </a>
     ) : (
@@ -37,15 +43,3 @@ const byUrl = typeof by === "string" ? undefined : by.url;
     }
   }
 </style>
-
-<script>
-  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
-
-  const sfx = getSFX();
-  const links = document.querySelectorAll<HTMLAnchorElement>(".case-by a");
-
-  bindHoverFocusSFX(links);
-  links.forEach((link) =>
-    link.addEventListener("click", () => sfx.play("open")),
-  );
-</script>

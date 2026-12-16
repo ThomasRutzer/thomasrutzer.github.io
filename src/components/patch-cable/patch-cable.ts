@@ -1,6 +1,7 @@
+import { haptics } from "@lib/haptics";
 import { gsap } from "gsap";
 import { Draggable } from "gsap/Draggable";
-import { getSFX } from "@lib/sfx";
+import type { PlayingSFX } from "uisfx";
 
 gsap.registerPlugin(Draggable);
 
@@ -102,11 +103,9 @@ export class PatchCableElement extends HTMLElement {
   #plug!: HTMLElement;
   #draggable: Draggable | null = null;
   #resizeObserver: ResizeObserver | null = null;
-  #ui = getSFX();
-
   #hovered = -1;
   #sparkTimer: ReturnType<typeof setInterval> | null = null;
-  #sparkSound: ReturnType<ReturnType<typeof getSFX>["play"]> = null;
+  #sparkSound: PlayingSFX | null = null;
   // Where the spark arcs from: the dragged plug, or the plug mid-settle.
   #sparkOrigin: Point | null = null;
   // Target currently sparking from a settle, or -1.
@@ -244,7 +243,7 @@ export class PatchCableElement extends HTMLElement {
     if (prefersReducedMotion()) {
       gsap.set(plug, { x: target.x, y: target.y, opacity: 1 });
       this.#drawCableTo(target);
-      if (opts.spark) this.#ui.play("connect");
+      if (opts.spark) haptics("connect");
       return;
     }
 
@@ -276,7 +275,7 @@ export class PatchCableElement extends HTMLElement {
         if (this.#settleSparkIndex < 0 && progress >= SETTLE_SPARK_START) {
           this.#settleSparkIndex = index;
           this.#targets[index].toggleAttribute("data-cable-hot", true);
-          this.#ui.play("snap");
+          haptics("snap");
           this.#startSpark(index);
         } else if (this.#settleSparkIndex >= 0) {
           this.#drawSpark(index);
@@ -285,7 +284,7 @@ export class PatchCableElement extends HTMLElement {
       onComplete: () => {
         if (this.#settleSparkIndex < 0) return;
         this.#endSettleSpark();
-        this.#ui.play("connect");
+        haptics("connect");
       },
     });
 
@@ -337,10 +336,7 @@ export class PatchCableElement extends HTMLElement {
     draw();
     this.#sparkTimer = setInterval(draw, 55);
 
-    // "scanning" is a looping cue: start it once and keep the handle so
-    // #stopSpark can end it when the arc breaks or the plug is dropped. Its
-    // pack default (0.075) gets lost under the other cues.
-    this.#sparkSound = this.#ui.play("scanning", {
+    this.#sparkSound = haptics("loading", {
       retrigger: "restart",
       volume: 0.5,
     });
@@ -355,7 +351,7 @@ export class PatchCableElement extends HTMLElement {
     this.#stopSpark();
     if (index >= 0) {
       this.#targets[index].toggleAttribute("data-cable-hot", true);
-      this.#ui.play("snap");
+      haptics("snap");
       this.#startSpark(index);
     }
   }
@@ -387,7 +383,7 @@ export class PatchCableElement extends HTMLElement {
         host.dragging = true;
         gsap.killTweensOf(host.#plug);
         host.#endSettleSpark();
-        host.#ui.play("drag-start");
+        haptics("drag-start");
       },
       onDrag() {
         let point: Point = { x: this.x, y: this.y };
@@ -414,10 +410,10 @@ export class PatchCableElement extends HTMLElement {
         const target = host.#nearestTarget({ x: this.x, y: this.y });
 
         if (target >= 0 && target !== host.#active) {
-          host.#ui.play("connect");
+          haptics("connect");
           host.connectTo(target, { source: "drag", ease: "power2.out" });
         } else {
-          host.#ui.play(target >= 0 ? "drop" : "invalid-drop");
+          haptics(target >= 0 ? "drop" : "invalid-drop");
           host.#settle(host.#active, { ease: "power2.out" });
         }
       },

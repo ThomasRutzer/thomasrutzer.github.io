@@ -2,6 +2,7 @@
   type="button"
   class="ghost-button"
   data-sound-toggle
+  data-sfx-on-hover-focus
   aria-pressed="true"
 >
   <svg class="wave" viewBox="0 0 40 16" aria-hidden="true">
@@ -82,15 +83,14 @@
 </style>
 
 <script>
-  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
+  import { haptics } from "@lib/haptics";
+  import { getSFX } from "@lib/sfx";
 
   const sfx = getSFX();
 
   const buttons = document.querySelectorAll<HTMLButtonElement>(
     "[data-sound-toggle]",
   );
-
-  bindHoverFocusSFX(buttons);
 
   buttons.forEach((button) => {
     const label = button.querySelector<HTMLElement>(
@@ -107,9 +107,9 @@
     button.addEventListener("click", () => {
       const enabled = !sfx.isEnabled();
 
-      if (!enabled) sfx.play("toggle-off");
+      if (!enabled) haptics("toggle-off");
       sfx.setEnabled(enabled);
-      if (enabled) sfx.play("toggle-on");
+      if (enabled) haptics("toggle-on");
 
       render(enabled);
     });

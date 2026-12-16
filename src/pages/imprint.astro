@@ -4,7 +4,7 @@ import Layout from "@layouts/BaseLayout.astro";
 
 <Layout title="Imprint — thomas rutzer">
   <main class="container">
-    <a href="/" data-back>⟵ Back to home</a>
+    <a href="/" data-back data-sfx-on-hover-focus>⟵ Back to home</a>
 
     <h1>Imprint</h1>
 
@@ -133,9 +133,3 @@ import Layout from "@layouts/BaseLayout.astro";
     text-transform: uppercase;
   }
 </style>
-
-<script>
-  import { bindHoverFocusSFX } from "@lib/sfx";
-
-  bindHoverFocusSFX(document.querySelectorAll<HTMLAnchorElement>("main a"));
-</script>

@@ -24,20 +24,13 @@ interface Props {
       href="https://prev.thomasrutzer.dev"
       target="_blank"
       rel="noopener noreferrer"
+      data-sfx-on-hover-focus
       >Previous Portfolio
     </a>
     <ClipboardButton label="hi@thomasrutzer.dev" copy="hi@thomasrutzer.dev" />
-    <a href="/imprint">Imprint</a>
+    <a href="/imprint" data-sfx-on-hover-focus>Imprint</a>
   </nav>
 </footer>
-
-<script>
-  import { bindHoverFocusSFX } from "@lib/sfx";
-
-  bindHoverFocusSFX(
-    document.querySelectorAll<HTMLElement>("footer nav a, footer nav button"),
-  );
-</script>
 
 <style>
   footer {

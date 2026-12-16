@@ -58,9 +58,10 @@ Exception: the context classes `.accent-*` and `.surface-dark` stay classes for 
 
 ## Interaction
 
-- All interactive UI elements must be reachable via Keyboard
-- All interactive UI elements should at least be checked for sound effects, hover and focus should use the same; Click another one.
-- **Hover glows, focus rings and glows.** Every button glows on hover, and keyboard focus adds the focus ring to the same glow. Both come from the shared rule in [primitives.css](src/styles/primitives.css); do not restyle hover or focus per component.
+-Every interactive element must be reachable via Keyboard
+
+- Every interactive element qualifies for SFX; clicks also for Haptics. Hover and keyboard focus share one sound-only cue: add `data-sfx-on-hover-focus` (value optional, defaults to `hover`), or call `bindHoverFocusSFX` from [sfx.ts](src/lib/sfx.ts) when some elements must stay silent (e.g. the selected tab). Use `data-haptics-on-click="<cue>"` on the element, or call `haptics("<cue>")` from [haptics.ts](src/lib/haptics.ts) when the cue depends on state or happens after an async step. Do not call `getSFX().play()` for clicks.
+- Every interactive element must glow on hover, and keyboard focus adds the focus ring to the same glow. Both come from the shared rule in [primitives.css](src/styles/primitives.css); do not restyle hover or focus per component.
   - The glow surrounds the element's box (a `box-shadow`), not its text or icon.
   - Its colour is `--glow-color`. It defaults to the text colour; controls with an accent border or fill use `--control-accent`. To change one element's glow, set `--glow-color` (or its hover text colour), not a new shadow. There are no per-colour glow tokens.
   - Text links and ghost buttons turn `--color-p300` on hover, and `--color-p100` inside `.surface-dark`.

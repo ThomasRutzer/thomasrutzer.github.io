@@ -4,7 +4,7 @@ let instance: UISFXPlayer | null = null;
 
 export function getSFX(): UISFXPlayer {
   instance ??= createUISFX({
-    pack: "mechanical",
+    pack: "minimal",
     preferences: { key: "uisfx:preferences" },
   });
 
@@ -18,23 +18,74 @@ export function getSFX(): UISFXPlayer {
   };
 }
 
+type Cue = Parameters<UISFXPlayer["play"]>[0];
+
+const canHover = () => window.matchMedia("(hover: hover)").matches;
+
+// Only keyboard focus plays: a mouse click focuses the element right after
+// pointerenter already played, which would sound twice.
+const isKeyboardFocus = (el: Element) => el.matches(":focus-visible");
+
+/**
+ * Programmatic hover/focus SFX, for elements that need a `skip` rule (e.g.
+ * the selected tab). Plain elements use `data-sfx-on-hover-focus` instead.
+ */
 export function bindHoverFocusSFX(
   elements: Iterable<HTMLElement>,
   opts: {
-    cue?: Parameters<UISFXPlayer["play"]>[0];
+    cue?: Cue;
     skip?: (el: HTMLElement) => boolean;
   } = {},
 ): void {
   const { cue = "hover", skip } = opts;
   const sfx = getSFX();
-  const canHover = window.matchMedia("(hover: hover)").matches;
+  const hover = canHover();
 
   const play = (el: HTMLElement) => {
     if (!skip?.(el)) sfx.play(cue);
   };
 
   for (const el of elements) {
-    if (canHover) el.addEventListener("pointerenter", () => play(el));
-    el.addEventListener("focus", () => play(el));
+    if (hover) el.addEventListener("pointerenter", () => play(el));
+    el.addEventListener("focus", () => {
+      if (isKeyboardFocus(el)) play(el);
+    });
   }
+}
+
+let installed = false;
+
+/**
+ * Plays a sound when an element with `data-sfx-on-hover-focus` is hovered or
+ * gets keyboard focus. The value is the cue; empty means "hover". Disabled
+ * elements stay silent.
+ */
+export function installHoverFocusSFX(): void {
+  if (installed) return;
+  installed = true;
+
+  const find = (target: EventTarget | null) => {
+    const el = (target as Element | null)?.closest<HTMLElement>(
+      "[data-sfx-on-hover-focus]",
+    );
+    if (!el || el.matches(":disabled, [aria-disabled='true']")) return null;
+    return el;
+  };
+
+  const play = (el: HTMLElement) =>
+    getSFX().play((el.dataset.sfxOnHoverFocus || "hover") as Cue);
+
+  if (canHover()) {
+    // pointerover bubbles, pointerenter does not. Ignore moves between an
+    // element's own children so it plays once, like pointerenter.
+    document.addEventListener("pointerover", (e) => {
+      const el = find(e.target);
+      if (el && !el.contains(e.relatedTarget as Node | null)) play(el);
+    });
+  }
+
+  document.addEventListener("focusin", (e) => {
+    const el = find(e.target);
+    if (el && el === e.target && isKeyboardFocus(el)) play(el);
+  });
 }
