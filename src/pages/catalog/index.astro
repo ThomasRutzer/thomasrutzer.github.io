@@ -6,9 +6,9 @@ import { caseUrl } from "@features/cases/cases";
 import Catalog from "@features/catalog/Catalog";
 import { getCatalogCases } from "@features/catalog/catalog-cases";
 import { catalogData } from "@features/catalog/filters/fields";
-import Entries, { type CatalogEntry } from "@features/catalog/Entries";
 import type { SearchableEntry } from "@features/catalog/use-catalog-results";
-import Entry from "@features/catalog/views/Entry.astro";
+import Entry from "@features/catalog/Entry.astro";
+import EntryList, { type CatalogEntry } from "@features/catalog/EntryList";
 import Layout from "@layouts/BaseLayout.astro";
 
 const cases = (await getCatalogCases()).map((c) => ({
@@ -60,7 +60,7 @@ const searchable: SearchableEntry[] = entries.map(
         <Catalog client:load entries={searchable} />
       </Panel>
       <SectionConnector withSpacing={false} />
-      <Entries client:load entries={entries}>
+      <EntryList client:load entries={entries}>
         {
           cases.map((c) => (
             <Entry
@@ -73,7 +73,7 @@ const searchable: SearchableEntry[] = entries.map(
             />
           ))
         }
-      </Entries>
+      </EntryList>
     </div>
   </main>
 

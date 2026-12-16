@@ -87,7 +87,7 @@ A sampled audio wave used as a timeline, with labelled points along it.
 One Catalog Entry as a row: catalog number, type, title, years and duration.
 The Catalog lists Tracks, each followed by a "More +" link; the same Track,
 without the link, is the header of its Detail page, so the two morph into each
-other. See `src/features/catalog/views/Track.astro`.
+other.
 _Avoid_: Card, Case hero
 
 **Muted**:

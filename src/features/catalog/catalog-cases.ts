@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { spanOf, type Span } from "./views/timeline";
+import { spanOf, type Span } from "./timeline";
 
 export type CatalogCase = {
   case: CollectionEntry<"cases">;

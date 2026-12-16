@@ -5,7 +5,7 @@ import {
   getCatalogCases,
   type CatalogCase,
 } from "@features/catalog/catalog-cases";
-import Entry from "@features/catalog/views/Entry.astro";
+import Entry from "@features/catalog/Entry.astro";
 import Layout from "@layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 
@@ -73,14 +73,14 @@ const period = `${formatDate(data.startDate)} – ${
           {
             data.description && (
               <section>
-                <SectionTitle withSpacing={false}>Description</SectionTitle>
+                <SectionTitle withSpacing={true}>Description</SectionTitle>
                 <p data-lead>{data.description}</p>
               </section>
             )
           }
 
           <section>
-            <SectionTitle withSpacing={false}>Facts</SectionTitle>
+            <SectionTitle withSpacing={true}>Facts</SectionTitle>
             <dl>
               <div>
                 <dt>By</dt>
@@ -209,7 +209,7 @@ const period = `${formatDate(data.startDate)} – ${
   section {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: var(--space-2xs);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -259,6 +259,7 @@ const period = `${formatDate(data.startDate)} – ${
     flex-wrap: wrap;
     gap: var(--space-s) var(--space-l);
     margin: 0;
+    font-size: var(--font-step-0);
 
     & div {
       display: flex;
@@ -279,15 +280,16 @@ const period = `${formatDate(data.startDate)} – ${
     padding: 0;
     list-style: none;
     text-wrap: pretty;
+    font-size: var(--font-step-0);
 
     /* Same chevron list as the case tabs' tech highlights. p300, not p100:
        this list sits on the light background, not in a dark panel. */
     &[data-variant="chevron"] {
       gap: var(--space-2xs);
-      padding-inline-start: var(--space-l);
+      padding-inline-start: var(--space-xs);
 
       & li {
-        list-style: ">  ";
+        list-style: "> ";
 
         &::marker {
           color: var(--color-p300);
