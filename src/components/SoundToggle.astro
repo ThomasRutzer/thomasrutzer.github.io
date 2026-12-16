@@ -2,6 +2,7 @@
   type="button"
   data-variant="ghost"
   data-sound-toggle
+  data-sfx-on-hover-focus
   aria-pressed="true"
 >
   <svg class="wave" viewBox="0 0 40 16" aria-hidden="true">
@@ -82,13 +83,9 @@
 </style>
 
 <script>
+  import { haptics } from "@lib/haptics";
   import { onPageLoad } from "@lib/page";
-  import {
-    bindHoverFocusSFX,
-    getSFX,
-    onSFXEnabledChange,
-    setSFXEnabled,
-  } from "@lib/sfx";
+  import { getSFX, onSFXEnabledChange, setSFXEnabled } from "@lib/sfx";
 
   onPageLoad(() => {
     const sfx = getSFX();
@@ -96,8 +93,6 @@
     const buttons = document.querySelectorAll<HTMLButtonElement>(
       "[data-sound-toggle]",
     );
-
-    bindHoverFocusSFX(buttons);
 
     const unsubscribers = Array.from(buttons, (button) => {
       const label = button.querySelector<HTMLElement>(
@@ -115,9 +110,9 @@
       button.addEventListener("click", () => {
         const enabled = !sfx.isEnabled();
 
-        if (!enabled) sfx.play("toggle-off");
+        if (!enabled) haptics("toggle-off");
         setSFXEnabled(enabled);
-        if (enabled) sfx.play("toggle-on");
+        if (enabled) haptics("toggle-on");
       });
 
       // Stay in sync when an Island or another toggle flips SFX.

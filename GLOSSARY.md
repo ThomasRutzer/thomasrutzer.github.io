@@ -105,9 +105,15 @@ ancestor, or with an `accent` prop or a respective `data-acent`. Without one, an
 _Avoid_: Theme (that is the whole site's look, e.g. dark mode)
 
 **SFX**:
-The short interface sounds on hover, focus and click. Hover and focus always
-play the same sound. The visitor can turn them off with the SFX toggle.
+The short interface sounds on hover, focus and click. Hover and keyboard focus
+always play the same sound; a mouse click's focus stays silent. The visitor can turn them off with the SFX toggle.
 _Avoid_: Audio, sound design, music
+
+**Haptics**:
+An SFX cue played together with the vibration that belongs to it, e.g.
+`haptics("select")`. Cues without a vibration (hover, focus) only play their
+sound. Haptics follow the SFX toggle.
+_Avoid_: Vibration (that is only the tactile half), feedback
 
 ## Flagged ambiguities
 

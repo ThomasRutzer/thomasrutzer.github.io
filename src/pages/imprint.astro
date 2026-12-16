@@ -129,12 +129,3 @@ import Layout from "@layouts/BaseLayout.astro";
     }
   }
 </style>
-
-<script>
-  import { onPageLoad } from "@lib/page";
-  import { bindHoverFocusSFX } from "@lib/sfx";
-
-  onPageLoad(() => {
-    bindHoverFocusSFX(document.querySelectorAll<HTMLAnchorElement>("main a"));
-  });
-</script>

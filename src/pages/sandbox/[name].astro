@@ -97,13 +97,20 @@ const surfaces = ["light", "dark"] as const;
             <div class:list={{ "surface-dark": surface === "dark" }}>
               <fieldset data-sandbox-buttons>
                 <legend>Press</legend>
-                <button type="button" data-variant="primary">
+                <button
+                  type="button"
+                  data-variant="primary"
+                  data-sfx-on-hover-focus
+                  data-haptics-on-click="press"
+                >
                   Get in touch
                 </button>
                 <button
                   type="button"
                   data-variant="primary"
                   class="accent-architecture"
+                  data-sfx-on-hover-focus
+                  data-haptics-on-click="press"
                 >
                   Architecture
                 </button>
@@ -111,19 +118,34 @@ const surfaces = ["light", "dark"] as const;
                   type="button"
                   data-variant="primary"
                   class="accent-ui-engineering"
+                  data-sfx-on-hover-focus
+                  data-haptics-on-click="press"
                 >
                   Engineering
                 </button>
-                <button type="button" data-variant="primary" disabled>
+                <button
+                  type="button"
+                  data-variant="primary"
+                  data-sfx-on-hover-focus
+                  data-haptics-on-click="press"
+                  disabled
+                >
                   Disabled
                 </button>
-                <button type="button" data-variant="ghost">
+                <button
+                  type="button"
+                  data-variant="ghost"
+                  data-sfx-on-hover-focus
+                  data-haptics-on-click="press"
+                >
                   Ghost
                 </button>
                 <button
                   type="button"
                   data-variant="ghost"
                   class="accent-ui-engineering"
+                  data-sfx-on-hover-focus
+                  data-haptics-on-click="press"
                 >
                   Ghost engineering
                 </button>
@@ -161,12 +183,18 @@ const surfaces = ["light", "dark"] as const;
             <div class:list={{ "surface-dark": surface === "dark" }}>
               <fieldset data-sandbox-keys>
                 <legend>Solo</legend>
-                <button type="button" data-ui="key" aria-pressed="true">
+                <button
+                  type="button"
+                  data-ui="key"
+                  data-sfx-on-hover-focus
+                  aria-pressed="true"
+                >
                   Default
                 </button>
                 <button
                   type="button"
                   data-ui="key"
+                  data-sfx-on-hover-focus
                   class="accent-architecture"
                   aria-pressed="false"
                 >
@@ -175,6 +203,7 @@ const surfaces = ["light", "dark"] as const;
                 <button
                   type="button"
                   data-ui="key"
+                  data-sfx-on-hover-focus
                   class="accent-ui-engineering"
                   aria-pressed="true"
                 >
@@ -183,6 +212,7 @@ const surfaces = ["light", "dark"] as const;
                 <button
                   type="button"
                   data-ui="key"
+                  data-sfx-on-hover-focus
                   aria-pressed="false"
                   disabled
                 >
@@ -276,32 +306,20 @@ const surfaces = ["light", "dark"] as const;
 </style>
 
 <script>
+  import { haptics } from "@lib/haptics";
   import { onPageLoad } from "@lib/page";
-  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
 
   onPageLoad(() => {
     const keys = document.querySelectorAll<HTMLButtonElement>(
       "[data-sandbox-keys] [data-ui='key']",
     );
-    bindHoverFocusSFX(keys);
 
     keys.forEach((key) => {
       key.addEventListener("click", () => {
         const pressed = key.getAttribute("aria-pressed") !== "true";
         key.setAttribute("aria-pressed", String(pressed));
-        getSFX().play(pressed ? "toggle-on" : "toggle-off");
+        haptics(pressed ? "toggle-on" : "toggle-off");
       });
-    });
-
-    const buttons = document.querySelectorAll<HTMLButtonElement>(
-      "[data-sandbox-buttons] button",
-    );
-    bindHoverFocusSFX(buttons, {
-      skip: (button) => button.matches(":disabled"),
-    });
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => getSFX().play("press"));
     });
   });
 </script>

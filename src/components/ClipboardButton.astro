@@ -12,6 +12,7 @@ const { label, copy } = Astro.props;
   data-variant="ghost"
   class="clipboard-field"
   data-copy={copy}
+  data-sfx-on-hover-focus
   title="Copy to clipboard"
 >
   <span class="label">{label}</span>
@@ -42,12 +43,11 @@ const { label, copy } = Astro.props;
 </style>
 
 <script>
+  import { haptics } from "@lib/haptics";
   import { onPageLoad } from "@lib/page";
-  import { getSFX } from "@lib/sfx";
   import { gsap } from "gsap";
 
   onPageLoad(() => {
-    const sfx = getSFX();
     const cleanups: Array<() => void> = [];
 
     document
@@ -92,7 +92,7 @@ const { label, copy } = Astro.props;
 
         button.addEventListener("click", async () => {
           await navigator.clipboard.writeText(text);
-          sfx.play("copy");
+          haptics("copy");
           clearTimeout(timeout);
           play(false);
           timeout = setTimeout(() => play(true), 2000);

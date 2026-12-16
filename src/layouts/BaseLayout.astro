@@ -35,7 +35,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 const siteUrl = new URL("/", Astro.site).href;
 
-// TODO: replace demo profile URLs and handle
 const twitterHandle = "@thomasrutzer";
 const sameAs = [
   "https://github.com/thomasrutzer",
@@ -175,6 +174,11 @@ const jsonLd = {
 <script>
   import { onPageLoad } from "@lib/page";
   import { gsap } from "gsap";
+  import { installHaptics } from "@lib/haptics";
+  import { installHoverFocusSFX } from "@lib/sfx";
+
+  installHaptics();
+  installHoverFocusSFX();
 
   const frames = new Map<number, string>();
 
