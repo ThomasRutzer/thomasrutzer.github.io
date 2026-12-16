@@ -1,4 +1,5 @@
 import { Drawer } from "@base-ui/react/drawer";
+import { haptics } from "@lib/haptics";
 import { hoverFocusSFX } from "@lib/sfx";
 import { useRef } from "react";
 import type { Filter, FilterConfiguration, FilterField } from "./filters/model";
@@ -44,6 +45,11 @@ export default function FilterDrawer({
 
   // Like the prototype, a committed or cleared filter closes the drawer, so
   // the list's fade shows the change.
+  const pick = (next: DrawerStep) => {
+    haptics("select");
+    onStepChange(next);
+  };
+
   const done = (filter: Filter | undefined) => {
     if (!step) return;
     onFilter(step.field.field, filter);
@@ -96,7 +102,7 @@ export default function FilterDrawer({
                           type="button"
                           data-ui="key"
                           aria-keyshortcuts={shortcutText(field.hotkey)}
-                          onClick={() => onStepChange({ field, negate: false })}
+                          onClick={() => pick({ field, negate: false })}
                           {...hoverFocusSFX}
                         >
                           {withShortcut(field.label, field.hotkey)}
@@ -109,7 +115,7 @@ export default function FilterDrawer({
                               key={String(negate)}
                               type="button"
                               data-ui="key"
-                              onClick={() => onStepChange({ field, negate })}
+                              onClick={() => pick({ field, negate })}
                               {...hoverFocusSFX}
                             >
                               {negate ? "is not" : "is"}
@@ -138,7 +144,7 @@ export default function FilterDrawer({
                   <button
                     type="button"
                     data-ui="key"
-                    onClick={() => onStepChange(null)}
+                    onClick={() => pick(null)}
                     {...hoverFocusSFX}
                   >
                     ← All fields

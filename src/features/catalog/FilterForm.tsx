@@ -1,4 +1,5 @@
-import { getSFX, hoverFocusSFX } from "@lib/sfx";
+import { haptics } from "@lib/haptics";
+import { hoverFocusSFX } from "@lib/sfx";
 import {
   useEffect,
   useRef,
@@ -57,13 +58,13 @@ export default function FilterForm({
 
   const openDrawer = (next: DrawerStep) => {
     setStep(next);
-    if (!open) getSFX().play("open");
+    if (!open) haptics("open");
     setOpen(true);
   };
 
   const handleOpenChange = (next: boolean) => {
     if (next === open) return;
-    getSFX().play(next ? "open" : "close");
+    haptics(next ? "open" : "close");
     setOpen(next);
     if (!next) setStep(null);
   };
@@ -91,10 +92,10 @@ export default function FilterForm({
     const parsed = parseFilterInput(draft, configuration);
     if (parsed.errors.length) {
       setErrors(parsed.errors);
-      getSFX().play("error");
+      haptics("error");
       return;
     }
-    if (parsed.filters.length) getSFX().play("toggle-on");
+    if (parsed.filters.length) haptics("toggle-on");
     const next = parsed.filters.reduce(
       (all, filter) => withFilter(all, filter.field, filter),
       filters,
@@ -104,7 +105,7 @@ export default function FilterForm({
   }
 
   function handleReset() {
-    getSFX().play("undo");
+    haptics("undo");
     setDraft("");
     setErrors([]);
     onReset();

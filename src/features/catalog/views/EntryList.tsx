@@ -1,4 +1,5 @@
-import { getSFX, hoverFocusSFX } from "@lib/sfx";
+import { haptics } from "@lib/haptics";
+import { hoverFocusSFX } from "@lib/sfx";
 import type { ReactNode } from "react";
 import "./EntryList.css";
 
@@ -31,7 +32,7 @@ export default function EntryList({ items, playing }: Props) {
           <a
             href={item.href}
             aria-label={`More about ${item.title}`}
-            onClick={() => getSFX().play("open")}
+            onClick={() => haptics("open")}
             {...hoverFocusSFX}
           >
             More +

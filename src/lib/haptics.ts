@@ -36,6 +36,8 @@ const CUE_VIBRATION: Partial<Record<CueName, Vibration>> = {
   connect: "medium",
   drop: "soft",
   "invalid-drop": "warning",
+  undo: "soft",
+  error: "error",
 };
 
 // Two haptics closer than this feel like one buzz, so the second is dropped.

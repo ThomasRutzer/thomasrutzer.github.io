@@ -1,4 +1,5 @@
-import { getSFX, hoverFocusSFX } from "@lib/sfx";
+import { haptics } from "@lib/haptics";
+import { hoverFocusSFX } from "@lib/sfx";
 import type { Filter, FilterField } from "./filters/model";
 
 type Props = {
@@ -27,7 +28,7 @@ export default function FilterChip({
           checked={filter.negate}
           aria-label={`${definition.label}: is not ${value}`}
           onChange={() => {
-            getSFX().play(filter.negate ? "toggle-off" : "toggle-on");
+            haptics(filter.negate ? "toggle-off" : "toggle-on");
             onToggleNegate();
           }}
           {...hoverFocusSFX}
@@ -40,7 +41,7 @@ export default function FilterChip({
         data-variant="ghost"
         aria-label={`Remove filter: ${definition.label} is ${filter.negate ? "not " : ""}${value}`}
         onClick={() => {
-          getSFX().play("toggle-off");
+          haptics("toggle-off");
           onRemove();
         }}
         {...hoverFocusSFX}

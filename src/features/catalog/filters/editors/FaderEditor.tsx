@@ -1,5 +1,6 @@
 import { Slider } from "@base-ui/react/slider";
-import { getSFX, hoverFocusSFX as hoverSFX } from "@lib/sfx";
+import { haptics } from "@lib/haptics";
+import { hoverFocusSFX as hoverSFX } from "@lib/sfx";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import type { FilterEditorProps } from "../model";
 import "./FaderEditor.css";
@@ -51,7 +52,7 @@ export default function FaderEditor({
 
   function press(nextNegate: boolean) {
     const lit = selected === value && negate === nextNegate;
-    getSFX().play(lit ? "toggle-off" : "toggle-on");
+    haptics(lit ? "toggle-off" : "toggle-on");
     if (lit) onClear();
     else onCommit(selected, nextNegate);
   }
@@ -91,7 +92,7 @@ export default function FaderEditor({
             const nextIndex = max - (next as number);
             if (nextIndex === index) return;
             setIndex(nextIndex);
-            getSFX().play("snap");
+            haptics("snap");
           }}
           data-ui="slider"
         >

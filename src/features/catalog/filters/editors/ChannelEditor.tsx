@@ -1,4 +1,5 @@
-import { getSFX, hoverFocusSFX as hoverSFX } from "@lib/sfx";
+import { haptics } from "@lib/haptics";
+import { hoverFocusSFX as hoverSFX } from "@lib/sfx";
 import type { FilterEditorProps } from "../model";
 import "./ChannelEditor.css";
 
@@ -28,7 +29,7 @@ export default function ChannelEditor({
 
   function press(mode: "solo" | "mute") {
     const lit = state === mode;
-    getSFX().play(lit ? "toggle-off" : "toggle-on");
+    haptics(lit ? "toggle-off" : "toggle-on");
     if (lit) onClear();
     else onCommit(true, mode === "mute");
   }
