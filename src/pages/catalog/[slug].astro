@@ -1,12 +1,12 @@
 ---
 import Footer from "@components/Footer.astro";
+import SectionTitle from "@components/SectionTitle.astro";
 import {
   getCatalogCases,
   type CatalogCase,
 } from "@features/catalog/catalog-cases";
 import Entry from "@features/catalog/views/Entry.astro";
 import Layout from "@layouts/BaseLayout.astro";
-import { CATALOG_BASE } from "@lib/routes";
 
 export async function getStaticPaths() {
   const cases = await getCatalogCases();
@@ -33,7 +33,7 @@ const period = `${formatDate(data.startDate)} – ${
 
 <Layout
   page="Catalog"
-  back={{ href: CATALOG_BASE, label: "Back" }}
+  trail={[{ href: "/", label: "Index" }]}
   title={`${data.title} — thomas rutzer`}
   description={data.description}
 >
@@ -52,41 +52,47 @@ const period = `${formatDate(data.startDate)} – ${
       {
         data.description && (
           <section>
-            <h2>Description</h2>
-            <p>{data.description}</p>
+            <SectionTitle withSpacing={false}>Description</SectionTitle>
+            <p data-lead>{data.description}</p>
           </section>
         )
       }
 
       <section>
-        <h2>Facts</h2>
+        <SectionTitle withSpacing={false}>Facts</SectionTitle>
         <dl>
-          <dt>By</dt>
-          <dd>
-            {
-              typeof data.by === "string" ? (
-                data.by
-              ) : (
-                <a href={data.by.url} target="_blank" rel="noopener">
-                  {data.by.label}
-                </a>
-              )
-            }
-          </dd>
-          <dt>Period</dt>
-          <dd>{period}</dd>
-          <dt>Status</dt>
-          <dd>{data.status}</dd>
+          <div>
+            <dt>By</dt>
+            <dd>
+              {
+                typeof data.by === "string" ? (
+                  data.by
+                ) : (
+                  <a href={data.by.url} target="_blank" rel="noopener">
+                    {data.by.label}
+                  </a>
+                )
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>{period}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{data.status}</dd>
+          </div>
           {
             data.link && (
-              <>
+              <div>
                 <dt>Link</dt>
                 <dd>
                   <a href={data.link} target="_blank" rel="noopener">
                     {data.link}
                   </a>
                 </dd>
-              </>
+              </div>
             )
           }
         </dl>
@@ -95,8 +101,8 @@ const period = `${formatDate(data.startDate)} – ${
       {
         data.businessCase && data.businessCase.length > 0 && (
           <section>
-            <h2>Business case</h2>
-            <ul>
+            <h3>Business case</h3>
+            <ul data-variant="chevron">
               {data.businessCase.map((item) => (
                 <li>
                   {item.value} {item.label}
@@ -110,8 +116,8 @@ const period = `${formatDate(data.startDate)} – ${
       {
         data.tech.length > 0 && (
           <section>
-            <h2>Tech highlights</h2>
-            <ul>
+            <h3>Tech highlights</h3>
+            <ul data-variant="chevron">
               {data.tech.map((line) => (
                 <li>{line.trim()}</li>
               ))}
@@ -135,22 +141,23 @@ const period = `${formatDate(data.startDate)} – ${
   }
 
   article {
-    display: grid;
-    grid-template-columns: minmax(12ch, max-content) 1fr;
-    gap: var(--space-l) var(--space-s);
+    --caption-color: color-mix(
+      in srgb,
+      var(--color-foreground) 50%,
+      transparent
+    );
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
     max-width: 60ch;
     view-transition-name: catalog-entry;
   }
 
-  section,
-  dl {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-  }
-
-  section > :not(dl) {
-    grid-column: 1 / -1;
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -170,25 +177,40 @@ const period = `${formatDate(data.startDate)} – ${
     }
   }
 
-  p {
-    text-indent: var(--copy-text-indent);
-  }
-
-  h2 {
-    margin-block-end: var(--space-2xs);
+  h3,
+  dt {
+    margin: 0;
+    color: var(--caption-color);
+    font-family: var(--font-main);
     font-size: var(--font-step-0);
+    font-weight: normal;
     letter-spacing: var(--font-step-0-letter-spacing);
+    line-height: 1.4;
     text-transform: uppercase;
   }
 
-  dl {
-    row-gap: var(--space-3xs);
+  p {
     margin: 0;
+
+    &[data-lead] {
+      text-wrap: pretty;
+      max-width: 60ch;
+      text-indent: var(--copy-text-indent);
+      color: var(--color-foreground);
+    }
   }
 
-  dt {
-    color: var(--color-muted);
-    font-size: var(--font-step-0);
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    margin: 0;
+
+    & div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xs);
+    }
   }
 
   dd {
@@ -198,8 +220,25 @@ const period = `${formatDate(data.startDate)} – ${
   ul {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
+    gap: var(--space-xs);
     margin: 0;
-    padding-inline-start: 2ch;
+    padding: 0;
+    list-style: none;
+    text-wrap: pretty;
+
+    /* Same chevron list as the case tabs' tech highlights. p300, not p100:
+       this list sits on the light background, not in a dark panel. */
+    &[data-variant="chevron"] {
+      gap: var(--space-2xs);
+      padding-inline-start: var(--space-l);
+
+      & li {
+        list-style: ">  ";
+
+        &::marker {
+          color: var(--color-p300);
+        }
+      }
+    }
   }
 </style>

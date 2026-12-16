@@ -3,18 +3,17 @@ import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Grid from "@components/Grid.astro";
 import GridItem from "@components/GridItem.astro";
-import NavLink from "@components/NavLink.astro";
-import SectionTitle from "@components/SectionTitle.astro";
+import Signal from "@components/Signal.astro";
 import SoundToggle from "@components/SoundToggle.astro";
 import "@styles/site.css";
 
 interface Props {
-  /** Page hint shown top left in the header, e.g. "Index" or "Catalog". */
+  /** Current page, the last crumb of the breadcrumb, e.g. "Index" or "Catalog". */
   page: string;
-  /** Use "h1" when the page hint is the page's only heading. */
-  pageTag?: "p" | "h1";
-  /** Optional back link, shown underneath the page hint. */
-  back?: { href: string; label: string };
+  /** Use "h1" when the current page crumb is the page's only heading. */
+  pageTag?: "span" | "h1";
+  /** Ancestor pages, shown as links before the current page, root first. */
+  trail?: { href: string; label: string }[];
   title?: string;
   description?: string;
   image?: string;
@@ -23,8 +22,8 @@ interface Props {
 
 const {
   page,
-  pageTag = "p",
-  back,
+  pageTag: PageTag = "span",
+  trail = [],
   title = "thomas rutzer — expert in crafting unique interfaces & interactions for the browser platform",
   description = "Hej, I'm Thomas. I architect & engineer unique interfaces & interactions for the browser platform — 12+ years shipping software",
   image = "/seo-default.jpg",
@@ -126,17 +125,27 @@ const jsonLd = {
     <header class="container">
       <Grid class="top-line">
         <GridItem span={{ base: 2, sm: 2, md: 2 }} align="start">
-          <div class="page-hint">
-            <SectionTitle tag={pageTag} withSpacing={false}>{page}</SectionTitle
-            >
-            {
-              back && (
-                <NavLink href={back.href} direction="back">
-                  {back.label}
-                </NavLink>
-              )
-            }
-          </div>
+          <nav aria-label="Breadcrumb">
+            <Signal />
+            <ol>
+              {
+                trail.map((crumb) => (
+                  <li>
+                    <a
+                      href={crumb.href}
+                      data-sfx-on-hover-focus
+                      data-haptics-on-click="close"
+                    >
+                      {crumb.label}
+                    </a>
+                  </li>
+                ))
+              }
+              <li aria-current="page">
+                <PageTag>{page}</PageTag>
+              </li>
+            </ol>
+          </nav>
         </GridItem>
         <GridItem
           span={{ base: 2, sm: 2, md: 2 }}
@@ -164,10 +173,51 @@ const jsonLd = {
     padding-top: var(--space-m);
   }
 
-  .page-hint {
+  nav {
     display: flex;
-    flex-direction: column;
-    color: var(--color-foreground);
+    align-items: center;
+    gap: var(--space-s);
+    min-width: 0;
+  }
+
+  ol {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-step-0);
+    letter-spacing: var(--font-step-0-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* Ancestors recede; the link inherits, so the shared hover colour still wins. */
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
+
+    &:not(:last-child)::after {
+      content: "/";
+    }
+
+    &[aria-current="page"] {
+      min-width: 0;
+      color: var(--color-foreground);
+    }
+  }
+
+  h1,
+  span {
+    overflow: hidden;
+    margin: 0;
+    font: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>
 
