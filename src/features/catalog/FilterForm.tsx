@@ -97,7 +97,7 @@ export default function FilterForm({
       haptics("error");
       return;
     }
-    if (parsed.filters.length) haptics("toggle-on");
+    haptics(parsed.filters.length ? "toggle-on" : "press");
     const next = parsed.filters.reduce(
       (all, filter) => withFilter(all, filter.field, filter),
       filters,
