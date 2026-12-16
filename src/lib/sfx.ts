@@ -41,17 +41,11 @@ const canHover = () => window.matchMedia("(hover: hover)").matches;
 const isKeyboardFocus = (el: Element) => el.matches(":focus-visible");
 
 /**
- * React props that play the hover cue on hover (pointer devices only) and on
- * focus, the counterpart of `bindHoverFocusSFX` for islands.
+ * Props for islands: `<button {...hoverFocusSFX}>`. Only sets
+ * `data-sfx-on-hover-focus`, so the shared listener from
+ * `installHoverFocusSFX` applies the same rules as in Astro markup.
  */
-export const hoverFocusSFX = {
-  onPointerEnter: () => {
-    if (canHover()) getSFX().play("hover");
-  },
-  onFocus: () => {
-    getSFX().play("hover");
-  },
-};
+export const hoverFocusSFX = { "data-sfx-on-hover-focus": "" } as const;
 
 /**
  * Programmatic hover/focus SFX, for elements that need a `skip` rule (e.g.
