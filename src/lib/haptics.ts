@@ -6,15 +6,15 @@ import { getSFX } from "./sfx";
  * vibrate / pause. The iOS fallback cannot shape a pulse, it only ticks.
  */
 const VIBRATIONS = {
-  selection: 8,
-  light: 12,
-  rigid: 14,
-  soft: 18,
-  medium: 22,
-  heavy: 36,
-  success: [14, 70, 22],
-  warning: [24, 90, 24],
-  error: [28, 60, 28, 60, 28],
+  selection: 14,
+  light: 22,
+  rigid: 26,
+  soft: 30,
+  medium: 38,
+  heavy: 55,
+  success: [22, 60, 34],
+  warning: [38, 80, 38],
+  error: [42, 50, 42, 50, 42],
 } satisfies Record<string, number | number[]>;
 
 type Vibration = keyof typeof VIBRATIONS;
