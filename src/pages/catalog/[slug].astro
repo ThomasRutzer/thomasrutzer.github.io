@@ -6,8 +6,11 @@ import {
   type CatalogCase,
 } from "@features/catalog/catalog-cases";
 import Entry from "@features/catalog/Entry.astro";
+import { formatYearRange } from "@features/catalog/timeline";
 import Layout from "@layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
+import { CATALOG_BASE } from "@lib/routes";
+import { Picture } from "astro:assets";
+import { wrap } from "gsap";
 
 export async function getStaticPaths() {
   const cases = await getCatalogCases();
@@ -24,16 +27,17 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry.case;
 
-const formatDate = (date: Date) =>
-  date.toLocaleDateString("en", { month: "short", year: "numeric" });
+const period = formatYearRange(entry.span);
 
-const period = `${formatDate(data.startDate)} – ${
-  data.endDate ? formatDate(data.endDate) : "today"
-}`;
+// Mirrors the gallery grid: the first image, and a last one without a
+// partner, span the full width; the rest pair up.
+const isWide = (i: number, count: number) =>
+  i === 0 || (i === count - 1 && count % 2 === 0);
 ---
 
 <Layout
   page="Catalog"
+  pageHref={CATALOG_BASE}
   trail={[{ href: "/", label: "Index" }]}
   title={`${data.title} — thomas rutzer`}
   description={data.description}
@@ -46,8 +50,15 @@ const period = `${formatDate(data.startDate)} – ${
           index={entry.index}
           title={data.title}
           span={entry.span}
-          duration={false}
         />
+        <a
+          href={CATALOG_BASE}
+          aria-label="Back to the catalog"
+          data-sfx-on-hover-focus
+          data-haptics-on-click="close"
+        >
+          Less −
+        </a>
       </header>
 
       <div>
@@ -56,12 +67,17 @@ const period = `${formatDate(data.startDate)} – ${
             <ul data-variant="gallery" aria-label="Images">
               {data.images.map((image, i) => (
                 <li>
-                  <Image
+                  <Picture
                     src={image.src}
                     alt={image.alt}
-                    widths={[480, 960, 1440]}
-                    sizes="(min-width: 64rem) 45vw, 100vw"
-                    loading={i === 0 ? "eager" : "lazy"}
+                    formats={["avif", "webp"]}
+                    widths={[480, 720, 960, 1440, 1920]}
+                    sizes={
+                      isWide(i, data.images!.length)
+                        ? "(min-width: 64rem) 45vw, 100vw"
+                        : "(min-width: 64rem) 23vw, 50vw"
+                    }
+                    priority={i === 0}
                   />
                 </li>
               ))}
@@ -82,20 +98,22 @@ const period = `${formatDate(data.startDate)} – ${
           <section>
             <SectionTitle withSpacing={true}>Facts</SectionTitle>
             <dl>
-              <div>
-                <dt>By</dt>
-                <dd>
-                  {
-                    typeof data.by === "string" ? (
-                      data.by
-                    ) : (
-                      <a href={data.by.url} target="_blank" rel="noopener">
-                        {data.by.label}
-                      </a>
-                    )
-                  }
-                </dd>
-              </div>
+              {
+                data.by && (
+                  <div>
+                    <dt>By</dt>
+                    <dd>
+                      {typeof data.by === "string" ? (
+                        data.by
+                      ) : (
+                        <a href={data.by.url} target="_blank" rel="noopener">
+                          {data.by.label}
+                        </a>
+                      )}
+                    </dd>
+                  </div>
+                )
+              }
               <div>
                 <dt>Period</dt>
                 <dd>{period}</dd>
@@ -111,9 +129,8 @@ const period = `${formatDate(data.startDate)} – ${
                     {data.links.map((link) => (
                       <dd>
                         <a href={link.url} target="_blank" rel="noopener">
-                          {link.label ?? link.url}
-                        </a>{" "}
-                        <span data-link-tag>{link.tag}</span>
+                          {link.tag ?? link.url}
+                        </a>
                       </dd>
                     ))}
                   </div>
@@ -154,7 +171,7 @@ const period = `${formatDate(data.startDate)} – ${
             data.stack && data.stack.length > 0 && (
               <section>
                 <h2>Stack</h2>
-                <ul aria-label="Stack">
+                <ul data-variant="chevron" aria-label="Stack">
                   {data.stack.map((name) => (
                     <li>{name}</li>
                   ))}
@@ -228,6 +245,11 @@ const period = `${formatDate(data.startDate)} – ${
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
+
+    /* The first title starts flush, level with the top of the images. */
+    &:first-child > .section-title {
+      margin-block-start: 0;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -328,11 +350,11 @@ const period = `${formatDate(data.startDate)} – ${
         grid-column: 1 / -1;
       }
 
+      & picture,
       & img {
         display: block;
         inline-size: 100%;
         block-size: auto;
-        border-radius: var(--border-radius-s);
         background: var(--color-muted);
       }
     }

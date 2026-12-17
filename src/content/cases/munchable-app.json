@@ -1,0 +1,26 @@
+{
+  "title": "Munchable",
+  "description": "Munchable.co is a web service that helps you as a host, and your guests, to plan a menu for everyone's needs and wishes. I literally planned and built it at our kitchen table with my former roommate.",
+  "startDate": "2015-01-01",
+  "endDate": "2015-12-31",
+  "by": "Personal",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://app.munchable.co/",
+      "tag": "live",
+      "label": "app.munchable.co"
+    }
+  ],
+  "techHighlights": [
+    "A full-stack web application, from the hapi API and MongoDB to the AngularJS frontend"
+  ],
+  "stack": ["AngularJS", "hapi", "MongoDB"],
+  "images": [
+    {
+      "src": "../../assets/cases/munchable-app/munchable-app-teaser.jpg",
+      "alt": "Illustrated cards for guests' diets and wishes, such as kosher, halal and vegetarian, next to a green edit button"
+    }
+  ]
+}

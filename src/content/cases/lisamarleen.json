@@ -1,0 +1,26 @@
+{
+  "title": "LisaMarleen.de",
+  "description": "Portfolio of multidisciplinary designer Lisa Marleen. Built on Eleventy's static site generator, without any JavaScript framework. Motion One drives the animations.",
+  "startDate": "2022-01-01",
+  "endDate": "2022-12-31",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://lisamarleen.de",
+      "tag": "live",
+      "label": "lisamarleen.de"
+    }
+  ],
+  "techHighlights": [
+    "Static site generated with Eleventy, no JavaScript framework",
+    "Animations driven by Motion.dev"
+  ],
+  "stack": ["Vanilla JS", "Eleventy", "Motion.dev"],
+  "images": [
+    {
+      "src": "../../assets/cases/lisamarleen/lisamarleen-teaser.jpg",
+      "alt": "A glassy, translucent figure whose head merges with a fish, lit in blue against a dark background"
+    }
+  ]
+}

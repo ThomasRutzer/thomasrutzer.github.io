@@ -1,0 +1,45 @@
+{
+  "title": "The Globe",
+  "description": "In 2021 the visitor centre at Frankfurt Airport opened its doors, designed and built by art+com. Its highlight is “The Globe”: a media wall of around 25 square metres and a user control station that show air traffic across the world in almost real time. I was a key developer of the control station, a webapp to search for flights, now and back in time, and follow a selected flight's route on the media wall.",
+  "startDate": "2021-01-01",
+  "endDate": "2021-12-31",
+  "by": { "label": "ART+COM Studios", "url": "https://artcom.de/" },
+  "status": "deployed",
+  "featured": true,
+  "links": [
+    {
+      "url": "https://artcom.de/en/?project=fraport-visitor-center",
+      "tag": "case-study",
+      "label": "art+com case"
+    },
+    {
+      "url": "https://www.frankfurt-airport.com/en/news/explore-frankfurt-airport.html",
+      "tag": "live",
+      "label": "Visitor centre"
+    }
+  ],
+  "techHighlights": [
+    "Flight search across live and historic air traffic, with a time slider",
+    "High-traffic data exchange between backend, media wall and control station over MQTT",
+    "Selecting a flight on the control station shows its route on a 25 m² media wall"
+  ],
+  "stack": ["React", "MQTT"],
+  "images": [
+    {
+      "src": "../../assets/cases/fraport-the-globe/fraport-bz-teaser.jpg",
+      "alt": "A visitor in silhouette in front of The Globe media wall, with flight paths over North America"
+    },
+    {
+      "src": "../../assets/cases/fraport-the-globe/fraport-bz-startview.jpg",
+      "alt": "The start view of the control station"
+    },
+    {
+      "src": "../../assets/cases/fraport-the-globe/fraport-bz-timeslider.jpg",
+      "alt": "Viewing a flight route, now or back in time, with the time slider"
+    },
+    {
+      "src": "../../assets/cases/fraport-the-globe/fraport-bz-the-globe-media-wall.jpg",
+      "alt": "The Globe media wall: North America at night, covered in live flight paths, with a visitor in silhouette"
+    }
+  ]
+}

@@ -8,8 +8,8 @@ import type {
  * Shared-element morph between an Entry in the catalog and the same Entry as
  * the header of its Detail page.
  *
- * The Detail page header carries `case-entry`, `case-title`, `case-years` and
- * `case-duration` statically (see Entry.astro styles). View-transition names
+ * The Detail page header carries `case-entry` statically (see Entry.astro
+ * styles). View-transition names
  * must be unique, so catalog Entries only get them while transitioning, via
  * `data-transitioning` on the Entry's `[data-entry]`; the surrounding row
  * picks its name up through `:has()`. The Entry sits in an Astro slot, which

@@ -1,0 +1,41 @@
+{
+  "title": "Futurium Exhibition",
+  "description": "In the fall of 2019 Futurium, a museum that explores competing future scenarios, opened its doors in Berlin. art+com was the lead agency for the exhibition design, with its mix of analog and digital media. I was part of the team responsible for a solid infrastructure as well as for several exhibits themselves.",
+  "startDate": "2019-01-01",
+  "endDate": "2019-12-31",
+  "by": { "label": "ART+COM Studios", "url": "https://artcom.de/" },
+  "status": "deployed",
+  "featured": true,
+  "links": [
+    {
+      "url": "https://artcom.de/en/project/futurium-permanent-exhibition/",
+      "tag": "case-study",
+      "label": "art+com case"
+    },
+    {
+      "url": "https://futurium.de/",
+      "tag": "live",
+      "label": "Futurium"
+    }
+  ],
+  "techHighlights": [
+    "Automated deployment of the whole exhibition with Ansible",
+    "A backend of multiple services around an MQTT broker, for real-time communication across all exhibits",
+    "Sensors that enhance visitor interaction, connected to the exhibits over MQTT"
+  ],
+  "stack": ["React", "MQTT", "Ansible"],
+  "images": [
+    {
+      "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_4593.jpg",
+      "alt": "The entrance to the Futurium exhibition"
+    },
+    {
+      "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_4871.jpg",
+      "alt": "The Futurium building from outside"
+    },
+    {
+      "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_9824.jpg",
+      "alt": "The exhibition space “Denkraum Mensch”"
+    }
+  ]
+}

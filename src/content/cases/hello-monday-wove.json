@@ -1,0 +1,27 @@
+{
+  "title": "Wove",
+  "description": "While being part of the Hello Monday team, I helped to create the product launch site for Wove, the world's first wearable band with flexible display technology. I mainly prototyped its unique page transitions.",
+  "startDate": "2015-01-01",
+  "endDate": "2015-12-31",
+  "by": {
+    "label": "Hello Monday",
+    "url": "https://www.hellomonday.com/"
+  },
+  "status": "archived",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://www.hellomonday.com/work/wove",
+      "tag": "case-study",
+      "label": "Hello Monday case"
+    }
+  ],
+  "techHighlights": ["Prototyped the site's unique page transitions"],
+  "stack": ["JavaScript", "Pimcore"],
+  "images": [
+    {
+      "src": "../../assets/cases/hello-monday-wove/hello-monday-wove-teaser.jpg",
+      "alt": "The Wove band: a black bracelet whose flexible display wraps around the wrist"
+    }
+  ]
+}

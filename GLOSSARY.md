@@ -84,7 +84,7 @@ A rotary knob that shows a 0–1 value.
 A sampled audio wave used as a timeline, with labelled points along it.
 
 **Track**:
-One Catalog Entry as a row: catalog number, type, title, years and duration.
+One Catalog Entry as a row: catalog number, years, title and Thumbnail.
 The Catalog lists Tracks, each followed by a "More +" link; the same Track,
 without the link, is the header of its Detail page, so the two morph into each
 other.

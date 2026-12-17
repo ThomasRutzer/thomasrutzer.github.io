@@ -1,0 +1,40 @@
+{
+  "title": "Mntns",
+  "description": "A self-initiated web experience that visualizes open GitHub data for a username. It fetches a user's public GitHub data and turns it into a WebGL landscape of mountains. Several levels can be explored, each based on another data set.",
+  "startDate": "2018-01-01",
+  "endDate": "2018-12-31",
+  "by": "Personal",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://thomasrutzer.github.io/mntns/",
+      "tag": "live",
+      "label": "Explore Mntns"
+    }
+  ],
+  "techHighlights": [
+    "Public GitHub data of any user turned into a WebGL mountain landscape",
+    "Several explorable levels, each driven by another data set",
+    "Parameters that shape the mountains"
+  ],
+  "stack": ["Vue.js", "three.js"],
+  "images": [
+    {
+      "src": "../../assets/cases/mntns/mntns-teaser.jpg",
+      "alt": "Dark, low-poly mountains with a green marker labelled “repositories”"
+    },
+    {
+      "src": "../../assets/cases/mntns/mntns intro.jpg",
+      "alt": "The Mntns landscape, created with ThreeJS"
+    },
+    {
+      "src": "../../assets/cases/mntns/mntns parameters.jpg",
+      "alt": "Parameters that shape the mountains"
+    },
+    {
+      "src": "../../assets/cases/mntns/mntns add.jpg",
+      "alt": "Fetching the data of a GitHub user"
+    }
+  ]
+}

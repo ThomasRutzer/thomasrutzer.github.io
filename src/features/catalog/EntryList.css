@@ -1,5 +1,6 @@
 /* Row layout, border and morph names: `[data-entry-row]` in Entry.astro. */
 [data-entry-list] {
+  container: entries / inline-size;
   position: relative;
   margin: 0;
   padding: 0;
@@ -8,10 +9,6 @@
 
   > li {
     transition: color 200ms ease-out;
-
-    > a {
-      font-size: var(--font-step-0);
-    }
 
     [data-thumbnail] {
       transition: opacity 200ms ease-out;
@@ -28,13 +25,21 @@
       [data-thumbnail] {
         opacity: 0.4;
       }
+
+      /* The purple narrow link does not inherit the muted colour. */
+      > a {
+        @container entries (max-width: 40rem) {
+          opacity: 0.4;
+        }
+      }
     }
 
     /* Tabbing to a muted entry brings it back to full level. */
     &[data-muted]:has(a:focus-visible) {
       color: var(--color-foreground);
 
-      [data-thumbnail] {
+      [data-thumbnail],
+      > a {
         opacity: 1;
       }
     }

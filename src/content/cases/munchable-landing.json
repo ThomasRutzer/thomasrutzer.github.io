@@ -1,0 +1,26 @@
+{
+  "title": "Munchable landing page",
+  "description": "Munchable.co has been around for a while, but in 2020 it got a fresh and friendly landing page.",
+  "startDate": "2020-01-01",
+  "endDate": "2020-12-31",
+  "by": "Personal",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://munchable.co/",
+      "tag": "live",
+      "label": "munchable.co"
+    }
+  ],
+  "techHighlights": [
+    "A product landing page built with Next.js and Tailwind CSS"
+  ],
+  "stack": ["React", "Next.js", "Tailwind CSS"],
+  "images": [
+    {
+      "src": "../../assets/cases/munchable-landing/munchable-landing-teaser.jpg",
+      "alt": "The munchable.co logo, a pecking bird, on a dark purple header"
+    }
+  ]
+}

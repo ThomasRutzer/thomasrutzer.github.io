@@ -1,11 +1,13 @@
 ---
 import { CATALOG_BASE } from "@lib/routes";
 import { getCollection } from "astro:content";
-import CaseTabs from "./CaseTabs.astro";
+import CaseTabs, { type TabCase } from "./CaseTabs.astro";
 import NavLink from "@components/NavLink.astro";
 import SectionTitle from "@components/SectionTitle.astro";
 
-const cases = await getCollection("cases");
+const cases = (await getCollection("cases")).filter(
+  (c): c is TabCase => c.data.icon !== undefined,
+);
 ---
 
 <section>

@@ -1,0 +1,28 @@
+{
+  "title": "Resource Island",
+  "description": "An interactive exhibit by art+com at the Groote Museum in Amsterdam. It consists of two connected applications and uses machine learning and data from the Global Footprint Network to visualize your personal ecological footprint.",
+  "startDate": "2022-01-01",
+  "endDate": "2022-12-31",
+  "by": { "label": "ART+COM Studios", "url": "https://artcom.de/" },
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://www.instagram.com/reel/Ck_DtxMjSZe/",
+      "tag": "case study",
+      "label": "Instagram reel"
+    }
+  ],
+  "techHighlights": [
+    "Two connected applications forming one exhibit",
+    "Machine learning to estimate a visitor's ecological footprint",
+    "3D visualization with ThreeJS, based on Global Footprint Network data"
+  ],
+  "stack": ["React", "ThreeJS"],
+  "images": [
+    {
+      "src": "../../assets/cases/resource-island/resource-island-teaser.jpg",
+      "alt": "Several Earths stacked into a tower against a starry sky, showing how many planets a lifestyle would need"
+    }
+  ]
+}

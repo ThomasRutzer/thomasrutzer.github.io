@@ -13,27 +13,26 @@ interface Props {
 const { images } = Astro.props;
 
 // Painted back to front: back, middle, front. A missing image leaves a grey
-// plane in its place.
+// plane in its place, so a Case without images still shows the stack.
 const layers = [images[2], images[1], images[0]];
 ---
 
-<div aria-hidden="true">
+<div data-thumbnail aria-hidden="true">
   {
-    images.length > 0 &&
-      layers.map((image) =>
-        image ? (
-          <Image
-            src={image.src}
-            alt=""
-            width={96}
-            height={96}
-            fit="cover"
-            loading="lazy"
-          />
-        ) : (
-          <span />
-        ),
-      )
+    layers.map((image) =>
+      image ? (
+        <Image
+          src={image.src}
+          alt=""
+          width={96}
+          height={96}
+          fit="cover"
+          loading="lazy"
+        />
+      ) : (
+        <span />
+      ),
+    )
   }
 </div>
 

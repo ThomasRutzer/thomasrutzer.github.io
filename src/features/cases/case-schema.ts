@@ -4,7 +4,7 @@ import { z } from "astro/zod";
 export const tagTypeSchema = z.enum(["architecture", "engineering"]);
 
 /** What a case link points to. */
-export const linkTagSchema = z.enum(["live", "source"]);
+export const linkTagSchema = z.enum(["live", "source", "case study"]);
 
 /**
  * The case collection schema. It lives apart from `content.config.ts` so the
@@ -20,7 +20,9 @@ export const caseSchema = z.object({
     .string()
     .transform((str) => new Date(str))
     .optional(),
-  by: z.union([z.string(), z.object({ label: z.string(), url: z.url() })]),
+  by: z
+    .union([z.string(), z.object({ label: z.string(), url: z.url() })])
+    .optional(),
   tags: z
     .array(
       z.object({
@@ -29,7 +31,7 @@ export const caseSchema = z.object({
       }),
     )
     .optional(),
-  icon: z.enum(["twin", "orbit", "eclipse"]),
+  icon: z.enum(["twin", "orbit", "eclipse"]).optional(),
   links: z
     .array(
       z.object({
@@ -65,8 +67,6 @@ export const caseSchema = z.object({
       }),
     )
     .optional(),
-  /** Free-text lines on what stands out technically. */
   techHighlights: z.array(z.string()),
-  /** The technologies used, one name each (e.g. "Astro", "xState"). */
   stack: z.array(z.string()).optional(),
 });

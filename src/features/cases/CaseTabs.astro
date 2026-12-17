@@ -10,8 +10,13 @@ import CaseBy from "./CaseBy.astro";
 import CaseDuration from "./CaseDuration.astro";
 import TechHighlights from "./TechHighlights.astro";
 
+/** A case that has an icon, as Latest Work needs one for its tab. */
+export type TabCase = CollectionEntry<"cases"> & {
+  data: { icon: NonNullable<CollectionEntry<"cases">["data"]["icon"]> };
+};
+
 interface Props {
-  cases: CollectionEntry<"cases">[];
+  cases: TabCase[];
 }
 
 const { cases } = Astro.props;

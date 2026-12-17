@@ -1,0 +1,24 @@
+{
+  "title": "Future machine",
+  "description": "An on-demand postcard printer. Inside the Futurium permanent exhibition, visitors collect information with an RFID wristband. Before leaving, they can print a postcard with a generative graphic based on their collection. The postcard also features a token code, which leads them to further reading on futurium.de.",
+  "startDate": "2019-01-01",
+  "endDate": "2019-12-31",
+  "by": {
+    "label": "ART+COM Studios",
+    "url": "https://artcom.de/"
+  },
+  "status": "deployed",
+  "featured": false,
+  "techHighlights": [
+    "Generative postcard graphics based on what a visitor collected with an RFID wristband",
+    "A token code on each postcard that leads to further reading online",
+    "Connected to the exhibition over MQTT"
+  ],
+  "stack": ["Node.js", "MQTT"],
+  "images": [
+    {
+      "src": "../../assets/cases/futurium-future-machine/futurium-postcard-printer-teaser.jpg",
+      "alt": "A generative Futurium postcard: a cloud, an orange sun, mountains and trees, with a token code and futurium.de"
+    }
+  ]
+}

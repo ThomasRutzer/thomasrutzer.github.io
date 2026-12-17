@@ -12,6 +12,8 @@ interface Props {
   page: string;
   /** Use "h1" when the current page crumb is the page's only heading. */
   pageTag?: "span" | "h1";
+  /** Links the page crumb, for a page below it, e.g. a catalog entry back to the catalog. */
+  pageHref?: string;
   /** Ancestor pages, shown as links before the current page, root first. */
   trail?: { href: string; label: string }[];
   title?: string;
@@ -23,6 +25,7 @@ interface Props {
 const {
   page,
   pageTag: PageTag = "span",
+  pageHref,
   trail = [],
   title = "thomas rutzer — expert in crafting unique interfaces & interactions for the browser platform",
   description = "Hej, I'm Thomas. I architect & engineer unique interfaces & interactions for the browser platform — 12+ years shipping software",
@@ -141,9 +144,23 @@ const jsonLd = {
                   </li>
                 ))
               }
-              <li aria-current="page">
-                <PageTag>{page}</PageTag>
-              </li>
+              {
+                pageHref ? (
+                  <li>
+                    <a
+                      href={pageHref}
+                      data-sfx-on-hover-focus
+                      data-haptics-on-click="close"
+                    >
+                      {page}
+                    </a>
+                  </li>
+                ) : (
+                  <li aria-current="page">
+                    <PageTag>{page}</PageTag>
+                  </li>
+                )
+              }
             </ol>
           </nav>
         </GridItem>
@@ -175,9 +192,14 @@ const jsonLd = {
 
   nav {
     display: flex;
-    align-items: center;
+    align-items: start;
     gap: var(--space-s);
     min-width: 0;
+
+    /* Centred on the trail's first line, however many lines it wraps to. */
+    > :global(.signal) {
+      margin-block-start: calc((1lh - var(--signal-size)) / 2);
+    }
   }
 
   ol {
@@ -205,7 +227,7 @@ const jsonLd = {
       content: "/";
     }
 
-    &[aria-current="page"] {
+    &:last-child {
       min-width: 0;
       color: var(--color-foreground);
     }
