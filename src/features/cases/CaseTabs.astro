@@ -85,7 +85,7 @@ const { cases } = Astro.props;
                 </aside>
               )}
 
-              {c.data.techHighlights.length > 0 && (
+              {c.data.techHighlights && c.data.techHighlights.length > 0 && (
                 <div>
                   <TechHighlights tech={c.data.techHighlights} />
                 </div>
