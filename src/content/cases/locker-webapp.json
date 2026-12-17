@@ -39,7 +39,7 @@
       "progress": 100
     }
   ],
-  "tech": [
+  "techHighlights": [
     "Custom copilot harness to generate xState from Figma flows",
     "Safe transactions with background sync",
     "Planned updates of the UI without interrupting customers",

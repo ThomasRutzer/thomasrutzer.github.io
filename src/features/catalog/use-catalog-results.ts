@@ -7,7 +7,7 @@ export interface SearchableEntry {
   id: string;
   title: string;
   description?: string;
-  tech: string[];
+  techHighlights: string[];
   data: Record<string, unknown>;
 }
 

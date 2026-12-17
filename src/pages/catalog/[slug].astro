@@ -105,14 +105,17 @@ const period = `${formatDate(data.startDate)} – ${
                 <dd>{data.status}</dd>
               </div>
               {
-                data.link && (
+                data.links && data.links.length > 0 && (
                   <div>
-                    <dt>Link</dt>
-                    <dd>
-                      <a href={data.link} target="_blank" rel="noopener">
-                        {data.link}
-                      </a>
-                    </dd>
+                    <dt>Links</dt>
+                    {data.links.map((link) => (
+                      <dd>
+                        <a href={link.url} target="_blank" rel="noopener">
+                          {link.label ?? link.url}
+                        </a>{" "}
+                        <span data-link-tag>{link.tag}</span>
+                      </dd>
+                    ))}
                   </div>
                 )
               }
@@ -135,12 +138,25 @@ const period = `${formatDate(data.startDate)} – ${
           }
 
           {
-            data.tech.length > 0 && (
+            data.techHighlights.length > 0 && (
               <section>
                 <h2>Tech highlights</h2>
                 <ul data-variant="chevron">
-                  {data.tech.map((line) => (
+                  {data.techHighlights.map((line) => (
                     <li>{line.trim()}</li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          {
+            data.stack && data.stack.length > 0 && (
+              <section>
+                <h2>Stack</h2>
+                <ul aria-label="Stack">
+                  {data.stack.map((name) => (
+                    <li>{name}</li>
                   ))}
                 </ul>
               </section>
@@ -162,6 +178,8 @@ const period = `${formatDate(data.startDate)} – ${
 
   /* The whole case: its Track as header, then the body. */
   article {
+    /* Entry.astro's row layout queries it. */
+    container: entries / inline-size;
     display: flex;
     flex-direction: column;
     gap: var(--space-l);

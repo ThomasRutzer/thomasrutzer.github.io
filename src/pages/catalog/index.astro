@@ -30,18 +30,18 @@ const entries: CatalogEntry[] = cases.map((c) => ({
   slot: c.slot,
   title: c.case.data.title,
   description: c.case.data.description,
-  tech: c.case.data.tech,
+  techHighlights: c.case.data.techHighlights,
   data: c.data,
   span: c.span,
 }));
 
 // The filter form only searches and counts: no slots, links or spans.
 const searchable: SearchableEntry[] = entries.map(
-  ({ id, title, description, tech, data }) => ({
+  ({ id, title, description, techHighlights, data }) => ({
     id,
     title,
     description,
-    tech,
+    techHighlights,
     data,
   }),
 );
