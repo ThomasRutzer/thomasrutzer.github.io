@@ -156,44 +156,6 @@ const surfaces = ["light", "dark"] as const;
         <section>
           {surfaces.map((surface) => (
             <div class:list={{ "surface-dark": surface === "dark" }}>
-              <fieldset data-sandbox-keys>
-                <legend>Solo</legend>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  aria-pressed="true"
-                >
-                  Default
-                </button>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  class="accent-architecture"
-                  aria-pressed="false"
-                >
-                  Architecture
-                </button>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  class="accent-ui-engineering"
-                  aria-pressed="true"
-                >
-                  Engineering
-                </button>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  aria-pressed="false"
-                  disabled
-                >
-                  Disabled
-                </button>
-              </fieldset>
               <p>
                 Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter.
                 Showing <output>3</output> of 7 entries.
@@ -255,18 +217,3 @@ const surfaces = ["light", "dark"] as const;
     gap: var(--space-2xs);
   }
 </style>
-
-<script>
-  import { haptics } from "@lib/haptics";
-  const keys = document.querySelectorAll<HTMLButtonElement>(
-    "[data-sandbox-keys] [data-ui='key']",
-  );
-
-  keys.forEach((key) => {
-    key.addEventListener("click", () => {
-      const pressed = key.getAttribute("aria-pressed") !== "true";
-      key.setAttribute("aria-pressed", String(pressed));
-      haptics(pressed ? "toggle-on" : "toggle-off");
-    });
-  });
-</script>
