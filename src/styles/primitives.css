@@ -138,6 +138,32 @@
   }
 }
 
+/*
+ * Chevron list: `<ul data-variant="chevron">`. The "> " marker is purple, the
+ * darker shade on light surfaces and the bright one inside `.surface-dark`.
+ */
+:where(ul[data-variant="chevron"]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0 0 0 var(--space-xs);
+  text-wrap: pretty;
+  font-size: var(--font-step-0);
+
+  & > li {
+    list-style: "> ";
+
+    &::marker {
+      color: var(--color-p300);
+    }
+  }
+
+  :where(.surface-dark) & > li::marker {
+    color: var(--color-p100);
+  }
+}
+
 /* Hover gets its own cue: the border picks up the accent. */
 @media (hover: hover) {
   :where(

@@ -6,10 +6,10 @@ interface Props {
 const { tech } = Astro.props;
 ---
 
-<ul class="repo-data" aria-label="Tech stack">
+<ul data-variant="chevron" aria-label="Tech stack">
   {
     tech.map((t, i) => (
-      <li class="row">
+      <li>
         <span>{t}</span>
         {i === tech.length - 1 && <span class="cursor" aria-hidden="true" />}
       </li>
@@ -18,23 +18,14 @@ const { tech } = Astro.props;
 </ul>
 
 <style>
-  .repo-data {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
+  ul {
     padding-inline-start: var(--space-l);
     background: var(--color-panel);
-    margin: 0;
   }
 
-  .row {
-    list-style: ">  ";
+  li {
     max-inline-size: 60ch;
     font-size: var(--font-step-0);
-
-    &::marker {
-      color: var(--color-p100);
-    }
 
     span:first-child {
       text-transform: uppercase;

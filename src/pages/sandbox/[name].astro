@@ -42,213 +42,163 @@ const surfaces = ["light", "dark"] as const;
         <h1>Primitives</h1>
 
         <section>
-          {surfaces.map((surface) => (
-            <div class:list={{ "surface-dark": surface === "dark" }}>
-              <form role="search" onsubmit="return false">
-                <label>
-                  Search
-                  <input type="search" name="q" placeholder="status:deployed" />
-                </label>
-                <label>
-                  Text
-                  <input type="text" name="text" placeholder="Plain text" />
-                </label>
-                <label>
-                  Select
-                  <select name="status">
-                    <option>deployed</option>
-                    <option>in progress</option>
-                    <option>archived</option>
-                  </select>
-                </label>
-                <label>
-                  Disabled
-                  <input type="text" disabled value="Disabled" />
-                </label>
-              </form>
-            </div>
-          ))}
+          <h2>Inputs</h2>
+          <div data-surfaces>
+            {surfaces.map((surface) => (
+              <div class:list={{ "surface-dark": surface === "dark" }}>
+                <form role="search" onsubmit="return false">
+                  <label>
+                    Search
+                    <input
+                      type="search"
+                      name="q"
+                      placeholder="status:deployed"
+                    />
+                  </label>
+                  <label>
+                    Text
+                    <input type="text" name="text" placeholder="Plain text" />
+                  </label>
+                  <label>
+                    Disabled
+                    <input type="text" disabled value="Disabled" />
+                  </label>
+                </form>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section>
-          {surfaces.map((surface) => (
-            <div class:list={{ "surface-dark": surface === "dark" }}>
-              <fieldset>
-                <legend>Type</legend>
-                <label class="accent-architecture">
-                  <input type="checkbox" role="switch" checked />
-                  Architecture
-                </label>
-                <label class="accent-ui-engineering">
-                  <input type="checkbox" role="switch" checked />
-                  Engineering
-                </label>
-                <label>
-                  <input type="checkbox" role="switch" />
-                  Off
-                </label>
-              </fieldset>
-            </div>
-          ))}
-        </section>
-
-        <section>
-          {surfaces.map((surface) => (
-            <div class:list={{ "surface-dark": surface === "dark" }}>
-              <fieldset data-sandbox-buttons>
-                <legend>Press</legend>
-                <button
-                  type="button"
-                  data-variant="primary"
-                  data-sfx-on-hover-focus
-                  data-haptics-on-click="press"
-                >
-                  Get in touch
-                </button>
-                <button
-                  type="button"
-                  data-variant="primary"
-                  class="accent-architecture"
-                  data-sfx-on-hover-focus
-                  data-haptics-on-click="press"
-                >
-                  Architecture
-                </button>
-                <button
-                  type="button"
-                  data-variant="primary"
-                  class="accent-ui-engineering"
-                  data-sfx-on-hover-focus
-                  data-haptics-on-click="press"
-                >
-                  Engineering
-                </button>
-                <button
-                  type="button"
-                  data-variant="primary"
-                  data-sfx-on-hover-focus
-                  data-haptics-on-click="press"
-                  disabled
-                >
-                  Disabled
-                </button>
-                <button
-                  type="button"
-                  data-variant="ghost"
-                  data-sfx-on-hover-focus
-                  data-haptics-on-click="press"
-                >
-                  Ghost
-                </button>
-                <button
-                  type="button"
-                  data-variant="ghost"
-                  class="accent-ui-engineering"
-                  data-sfx-on-hover-focus
-                  data-haptics-on-click="press"
-                >
-                  Ghost engineering
-                </button>
-              </fieldset>
-            </div>
-          ))}
-        </section>
-
-        <section>
-          {surfaces.map((surface) => (
-            <div class:list={{ "surface-dark": surface === "dark" }}>
-              <fieldset>
-                <legend>Links</legend>
-                <a href="#">Plain link</a>
-                <a href="#" class="accent-architecture">
-                  Architecture
-                </a>
-                <a href="#" class="accent-ui-engineering">
-                  Engineering
-                </a>
-                <a href="#" data-variant="primary">
-                  Button link
-                </a>
-              </fieldset>
-              <p>
-                An inline <a href="#">link inside running text</a> that may wrap
-                onto a second line when the column gets narrow.
-              </p>
-            </div>
-          ))}
-        </section>
-
-        <section>
-          {surfaces.map((surface) => (
-            <div class:list={{ "surface-dark": surface === "dark" }}>
-              <fieldset data-sandbox-keys>
-                <legend>Solo</legend>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  aria-pressed="true"
-                >
-                  Default
-                </button>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  class="accent-architecture"
-                  aria-pressed="false"
-                >
-                  Architecture
-                </button>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  class="accent-ui-engineering"
-                  aria-pressed="true"
-                >
-                  Engineering
-                </button>
-                <button
-                  type="button"
-                  data-ui="key"
-                  data-sfx-on-hover-focus
-                  aria-pressed="false"
-                  disabled
-                >
-                  Disabled
-                </button>
-              </fieldset>
-              <p>
-                Press <kbd>/</kbd> to search, <kbd>F</kbd> to add a filter.
-                Showing <output>3</output> of 7 entries.
-              </p>
-            </div>
-          ))}
-        </section>
-
-        <section>
-          {surfaces.map((surface) => (
-            <div class:list={{ "surface-dark": surface === "dark" }}>
-              <fieldset>
-                <legend>Popover</legend>
-                <button
-                  type="button"
-                  data-ui="key"
-                  popovertarget={`sandbox-popover-${surface}`}
-                >
-                  Toggle popover
-                </button>
-                <div
-                  id={`sandbox-popover-${surface}`}
-                  popover
-                  data-ui="popover"
-                >
-                  A popover with <kbd>Esc</kbd> to close.
+          <h2>Switch</h2>
+          <div data-surfaces>
+            {surfaces.map((surface) => (
+              <div class:list={{ "surface-dark": surface === "dark" }}>
+                <div>
+                  <label class="accent-architecture">
+                    <input type="checkbox" role="switch" checked />
+                    Architecture
+                  </label>
+                  <label class="accent-ui-engineering">
+                    <input type="checkbox" role="switch" checked />
+                    Engineering
+                  </label>
+                  <label>
+                    <input type="checkbox" role="switch" />
+                    Off
+                  </label>
                 </div>
-              </fieldset>
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Button</h2>
+          <div data-surfaces>
+            {surfaces.map((surface) => (
+              <div class:list={{ "surface-dark": surface === "dark" }}>
+                <div>
+                  <button
+                    type="button"
+                    data-variant="primary"
+                    data-sfx-on-hover-focus
+                    data-haptics-on-click="press"
+                  >
+                    Get in touch
+                  </button>
+                  <button
+                    type="button"
+                    data-variant="primary"
+                    class="accent-architecture"
+                    data-sfx-on-hover-focus
+                    data-haptics-on-click="press"
+                  >
+                    Architecture
+                  </button>
+                  <button
+                    type="button"
+                    data-variant="primary"
+                    class="accent-ui-engineering"
+                    data-sfx-on-hover-focus
+                    data-haptics-on-click="press"
+                  >
+                    Engineering
+                  </button>
+                  <button
+                    type="button"
+                    data-variant="primary"
+                    data-sfx-on-hover-focus
+                    data-haptics-on-click="press"
+                    disabled
+                  >
+                    Disabled
+                  </button>
+                  <button
+                    type="button"
+                    data-variant="ghost"
+                    data-sfx-on-hover-focus
+                    data-haptics-on-click="press"
+                  >
+                    Ghost
+                  </button>
+                  <button
+                    type="button"
+                    data-variant="ghost"
+                    class="accent-ui-engineering"
+                    data-sfx-on-hover-focus
+                    data-haptics-on-click="press"
+                  >
+                    Ghost engineering
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Link</h2>
+          <div data-surfaces>
+            {surfaces.map((surface) => (
+              <div class:list={{ "surface-dark": surface === "dark" }}>
+                <div>
+                  <a href="#">Plain link</a>
+                  <a href="#" class="accent-architecture">
+                    Architecture
+                  </a>
+                  <a href="#" class="accent-ui-engineering">
+                    Engineering
+                  </a>
+                  <a href="#" data-variant="primary">
+                    Button link
+                  </a>
+                </div>
+                <p>
+                  An inline <a href="#">link inside running text</a> that may
+                  wrap onto a second line when the column gets narrow.
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Chevron list</h2>
+          <div data-surfaces>
+            {surfaces.map((surface) => (
+              <div class:list={{ "surface-dark": surface === "dark" }}>
+                <ul data-variant="chevron" aria-label="Chevron list">
+                  <li>Architecture first</li>
+                  <li>Interfaces with a pulse</li>
+                  <li>
+                    A longer item that may wrap onto a second line when the
+                    column gets narrow
+                  </li>
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
     )
@@ -264,8 +214,18 @@ const surfaces = ["light", "dark"] as const;
     color: var(--color-foreground);
   }
 
-  /* One set per row: the page surface left, the dark surface right. */
   section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  h2 {
+    font-size: var(--font-step-1);
+  }
+
+  /* One set per row: the page surface left, the dark surface right. */
+  [data-surfaces] {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: var(--space-s);
@@ -285,23 +245,13 @@ const surfaces = ["light", "dark"] as const;
   }
 
   form,
-  fieldset,
+  [data-surfaces] > div > div,
   p {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-xs);
     font-size: var(--font-step-0);
-  }
-
-  legend {
-    color: inherit;
-  }
-
-  label {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2xs);
   }
 </style>
 

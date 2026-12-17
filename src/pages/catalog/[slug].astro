@@ -312,7 +312,7 @@ const isWide = (i: number, count: number) =>
     margin: 0;
   }
 
-  ul {
+  ul:not([data-variant="chevron"]) {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -321,21 +321,6 @@ const isWide = (i: number, count: number) =>
     list-style: none;
     text-wrap: pretty;
     font-size: var(--font-step-0);
-
-    /* Same chevron list as the case tabs' tech highlights. p300, not p100:
-       this list sits on the light background, not in a dark panel. */
-    &[data-variant="chevron"] {
-      gap: var(--space-2xs);
-      padding-inline-start: var(--space-xs);
-
-      & li {
-        list-style: "> ";
-
-        &::marker {
-          color: var(--color-p300);
-        }
-      }
-    }
 
     /* The first image spans the full width, the rest pair up; a last image
        without a partner spans the full width too. */
