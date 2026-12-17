@@ -18,7 +18,7 @@
     "Machine learning to estimate a visitor's ecological footprint",
     "3D visualization with ThreeJS, based on Global Footprint Network data"
   ],
-  "stack": ["React", "ThreeJS"],
+  "stack": ["ReactJS", "ThreeJS"],
   "images": [
     {
       "src": "../../assets/cases/resource-island/resource-island-teaser.jpg",

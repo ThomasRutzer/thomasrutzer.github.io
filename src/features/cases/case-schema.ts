@@ -36,7 +36,7 @@ export const caseSchema = z.object({
     .array(
       z.object({
         url: z.url(),
-        tag: linkTagSchema,
+        tag: linkTagSchema.optional(),
         /** Shown instead of the URL. */
         label: z.string().optional(),
       }),
@@ -67,6 +67,6 @@ export const caseSchema = z.object({
       }),
     )
     .optional(),
-  techHighlights: z.array(z.string()),
+  techHighlights: z.array(z.string()).optional(),
   stack: z.array(z.string()).optional(),
 });

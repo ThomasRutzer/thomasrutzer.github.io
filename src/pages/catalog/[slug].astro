@@ -129,7 +129,7 @@ const isWide = (i: number, count: number) =>
                     {data.links.map((link) => (
                       <dd>
                         <a href={link.url} target="_blank" rel="noopener">
-                          {link.tag ?? link.url}
+                          {link.tag ?? link.label ?? link.url}
                         </a>
                       </dd>
                     ))}
@@ -155,7 +155,7 @@ const isWide = (i: number, count: number) =>
           }
 
           {
-            data.techHighlights.length > 0 && (
+            data.techHighlights && data.techHighlights.length > 0 && (
               <section>
                 <h2>Tech highlights</h2>
                 <ul data-variant="chevron">

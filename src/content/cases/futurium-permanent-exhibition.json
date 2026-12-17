@@ -9,7 +9,7 @@
   "links": [
     {
       "url": "https://artcom.de/en/project/futurium-permanent-exhibition/",
-      "tag": "case-study",
+      "tag": "case study",
       "label": "art+com case"
     },
     {
@@ -23,7 +23,7 @@
     "A backend of multiple services around an MQTT broker, for real-time communication across all exhibits",
     "Sensors that enhance visitor interaction, connected to the exhibits over MQTT"
   ],
-  "stack": ["React", "MQTT", "Ansible"],
+  "stack": ["ReactJS", "MQTT", "Ansible"],
   "images": [
     {
       "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_4593.jpg",

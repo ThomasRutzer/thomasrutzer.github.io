@@ -9,7 +9,7 @@
   "links": [
     {
       "url": "https://artcom.de/en/project/qurator/",
-      "tag": "case-study",
+      "tag": "case study",
       "label": "art+com case"
     },
     {
@@ -23,11 +23,11 @@
     "Select an entity and examine its occurrences in context",
     "A variety of filters make the input text more accessible"
   ],
-  "stack": ["React", "NLP"],
+  "stack": ["ReactJS", "NLP"],
   "images": [
     {
-      "src": "../../assets/cases/qurator-nlp/qurator-nlp-teaser.jpg",
-      "alt": "The importer dialog: assign a title and upload a text file or a Wikipedia article"
+      "src": "../../assets/cases/qurator-nlp/qurator-nlp-entities-browser.jpg",
+      "alt": "Entities, grouped into categories"
     },
     {
       "src": "../../assets/cases/qurator-nlp/qurator-nlp-upload.jpg",
@@ -36,10 +36,6 @@
     {
       "src": "../../assets/cases/qurator-nlp/qurator-nlp-context-viewer.jpg",
       "alt": "The occurrences of a selected entity in the text"
-    },
-    {
-      "src": "../../assets/cases/qurator-nlp/qurator-nlp-entities-browser.jpg",
-      "alt": "Entities, grouped into categories"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "links": [
     {
       "url": "https://artcom.de/en/?project=dinosauria-museum-prague-2",
-      "tag": "case-study",
+      "tag": "case study",
       "label": "art+com case"
     }
   ],
@@ -17,7 +17,7 @@
     "Web-based AR scenes with natural feature tracking via react-three-arnft",
     "Dinosaurs rendered in their own environment with React Three Fiber"
   ],
-  "stack": ["React", "React Three Fiber", "react-three-arnft"],
+  "stack": ["ReactJS", "React Three Fiber", "react-three-arnft"],
   "images": [
     {
       "src": "../../assets/cases/dinosauria-museum-prague/dmp-teaser.jpg",

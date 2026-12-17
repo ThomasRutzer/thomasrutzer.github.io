@@ -9,7 +9,7 @@
   "links": [
     {
       "url": "https://artcom.de/en/?project=fraport-visitor-center",
-      "tag": "case-study",
+      "tag": "case study",
       "label": "art+com case"
     },
     {
@@ -23,7 +23,7 @@
     "High-traffic data exchange between backend, media wall and control station over MQTT",
     "Selecting a flight on the control station shows its route on a 25 m² media wall"
   ],
-  "stack": ["React", "MQTT"],
+  "stack": ["ReactJS", "MQTT"],
   "images": [
     {
       "src": "../../assets/cases/fraport-the-globe/fraport-bz-teaser.jpg",

@@ -16,7 +16,7 @@
   "techHighlights": [
     "A 3D image gallery with depth, built with React Three Fiber"
   ],
-  "stack": ["React", "React Three Fiber", "ThreeJS"],
+  "stack": ["ReactJS", "React Three Fiber", "ThreeJS"],
   "images": [
     {
       "src": "../../assets/cases/entomon/entomon-teaser.jpg",

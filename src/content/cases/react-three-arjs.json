@@ -14,10 +14,10 @@
     }
   ],
   "techHighlights": [
-    "Published as the npm package @artcom/react-three-arjs",
+    "Published as npm package @artcom/react-three-arjs",
     "Wraps AR.js' ES6 rebuild in declarative React Three Fiber components"
   ],
-  "stack": ["React", "React Three Fiber", "AR.js"],
+  "stack": ["ReactJS", "React Three Fiber", "AR.js"],
   "images": [
     {
       "src": "../../assets/cases/react-three-arjs/react-three-arjs-teaser.jpg",

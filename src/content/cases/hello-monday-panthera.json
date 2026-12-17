@@ -8,14 +8,6 @@
     "url": "https://www.hellomonday.com/"
   },
   "status": "archived",
-  "featured": false,
-  "links": [
-    {
-      "url": "https://www.panthera.org/",
-      "tag": "live",
-      "label": "panthera.org"
-    }
-  ],
   "techHighlights": ["The frontend of an organization platform"],
   "stack": ["JavaScript"],
   "images": [

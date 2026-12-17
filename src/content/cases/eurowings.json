@@ -1,27 +1,24 @@
 {
   "title": "Eurowings",
-  "description": "At diepartments, we were part of the relaunch of the Eurowings e-commerce platform. Our focus was the overall frontend architecture and the flight search form on the start page. The platform is meant to be as accessible as possible.",
+  "description": "At dPartments, we were involved in the relaunch of Eurowings' e-commerce platform. Our focus was on the entire front-end architecture and the flight search form on the homepage. The platform is set to be externally certified as accessible.",
   "startDate": "2017-01-01",
   "endDate": "2017-12-31",
-  "by": "diepartments",
+  "by": {
+    "label": "dPartments",
+    "url": "https://www.diepartments.de/"
+  },
   "status": "archived",
   "featured": false,
-  "links": [
-    {
-      "url": "https://www.eurowings.com/de.html",
-      "tag": "live",
-      "label": "eurowings.com"
-    }
-  ],
+
   "techHighlights": [
     "Overall frontend architecture of an e-commerce platform relaunch",
     "An accessible flight search form on the start page"
   ],
-  "stack": ["Vue.js", "Accessibility"],
+  "stack": ["Vue.js", "Web Accessibility"],
   "images": [
     {
-      "src": "../../assets/cases/eurowings/ew-teaser.jpg",
-      "alt": "An airliner seen from below against a clear blue sky"
+      "src": "../../assets/cases/eurowings/eurowings-teaser.png",
+      "alt": "An Eurowings aircraft seen from window against a clear blue sky"
     }
   ]
 }

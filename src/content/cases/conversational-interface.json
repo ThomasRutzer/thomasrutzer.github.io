@@ -1,28 +1,26 @@
 {
-  "title": "TV guide",
-  "description": "A conversational interface: at diepartments, we created a TV guide for Google Home devices. Its foundation is Dialogflow for speech recognition and the Node.js based abstraction AssistantJS.",
+  "title": "Conversational Interface",
+  "description": "A conversational interface: at dPartments, we created a TV guide for Google Home devices. Its foundation is Dialogflow for speech recognition and the NodeJS based abstraction AssistantJS.",
   "startDate": "2018-01-01",
   "endDate": "2018-12-31",
-  "by": "diepartments",
+  "by": {
+    "label": "dPartments",
+    "url": "https://www.diepartments.de/"
+  },
   "status": "archived",
   "featured": false,
   "links": [
     {
       "url": "https://blog.diepartments.de/pains-and-gains-when-developing-a-node-js-dialogflow-application/",
-      "tag": "case-study",
+      "tag": "case study",
       "label": "Pains and gains (blog post)"
-    },
-    {
-      "url": "https://github.com/webcomputing/AssistantJS",
-      "tag": "source",
-      "label": "AssistantJS"
     }
   ],
   "techHighlights": [
     "A voice interface for Google Home devices",
-    "Speech recognition with Dialogflow, abstracted with AssistantJS on Node.js"
+    "Speech recognition with Dialogflow, abstracted with AssistantJS on NodeJS"
   ],
-  "stack": ["Node.js", "AssistantJS", "Dialogflow"],
+  "stack": ["NodeJS", "AssistantJS", "Dialogflow"],
   "images": [
     {
       "src": "../../assets/cases/conversational-interface/conversational-interface-teaser.jpg",

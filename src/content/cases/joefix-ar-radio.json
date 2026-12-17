@@ -3,7 +3,6 @@
   "description": "A WebAR image tracking experiment. My band JOE FIX released a vinyl this year, so I used its cover as the tracking image for a web-based AR radio.",
   "startDate": "2021-01-01",
   "endDate": "2021-12-31",
-  "by": "Personal",
   "status": "archived",
   "featured": false,
   "links": [
@@ -17,7 +16,7 @@
     "Natural feature tracking of a vinyl cover in the browser via react-three-arnft",
     "AR scene built with React Three Fiber"
   ],
-  "stack": ["React", "React Three Fiber", "react-three-arnft"],
+  "stack": ["ReactJS", "React Three Fiber", "react-three-arnft"],
   "images": [
     {
       "src": "../../assets/cases/joefix-ar-radio/joefix-ar-radio-teaser.jpg",

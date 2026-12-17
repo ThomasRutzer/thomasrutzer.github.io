@@ -12,12 +12,12 @@
   "links": [
     {
       "url": "https://www.hellomonday.com/work/wove",
-      "tag": "case-study",
+      "tag": "case study",
       "label": "Hello Monday case"
     }
   ],
   "techHighlights": ["Prototyped the site's unique page transitions"],
-  "stack": ["JavaScript", "Pimcore"],
+  "stack": ["JavaScript"],
   "images": [
     {
       "src": "../../assets/cases/hello-monday-wove/hello-monday-wove-teaser.jpg",

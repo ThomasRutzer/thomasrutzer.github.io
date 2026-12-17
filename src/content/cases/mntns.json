@@ -3,7 +3,6 @@
   "description": "A self-initiated web experience that visualizes open GitHub data for a username. It fetches a user's public GitHub data and turns it into a WebGL landscape of mountains. Several levels can be explored, each based on another data set.",
   "startDate": "2018-01-01",
   "endDate": "2018-12-31",
-  "by": "Personal",
   "status": "deployed",
   "featured": false,
   "links": [
@@ -18,7 +17,7 @@
     "Several explorable levels, each driven by another data set",
     "Parameters that shape the mountains"
   ],
-  "stack": ["Vue.js", "three.js"],
+  "stack": ["Vue.js", "ThreeJS"],
   "images": [
     {
       "src": "../../assets/cases/mntns/mntns-teaser.jpg",

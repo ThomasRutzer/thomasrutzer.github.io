@@ -1,26 +1,29 @@
 {
   "title": "Munchable landing page",
-  "description": "Munchable.co has been around for a while, but in 2020 it got a fresh and friendly landing page.",
+  "description": "Munchable.co has been around for a while, but in 2020 it got a fresh and friendly landing page to welcome users to the platform.",
   "startDate": "2020-01-01",
   "endDate": "2020-12-31",
-  "by": "Personal",
   "status": "deployed",
   "featured": false,
   "links": [
     {
       "url": "https://munchable.co/",
-      "tag": "live",
-      "label": "munchable.co"
+      "label": "live"
+    },
+    {
+      "url": "https://vimeo.com/191386914?turnstile=1.YzQ_TIZZszcBoRCZT55r84kiN70-z2v3kdH6_8aD8BJHNXBu8nEYU6zven8UxpLYcsWQb_KsTQTJkvdZXtMAtOQyPfZXf0XkyVdC6gqkSRvta2dte-hnrd1RHH50Jlbb5QkhhB87fpIeyDFpOqCt0IVjVci4s8XRNOQLnrX8J2-zo2tjLZtj__RWmtMfSKxMXXF4WHI3fY_scMsWrBVtlbPSPSsLzaIoKtTPHDYnL_tX8U2VJgFvOydVd5vBr3VmKhYR6fov-Wy7v9oSYCV4pIvuCdVoq_qs1ZWtF6a_3bRgAGL8G21OMoAN1CsYW5SWRvpiBuOTSMK-XDqaIHYNOlGFZjzhisLDpqqOeY3Jkfj98xP3rVTXWDh2UoXQ1RJuGlUu2wkPmtWlMx80zpTWaZPrlUNS5an4oICjaiuYlCLigjvQen_HHD0JeOCrWKUQ4L5afWJMWaMEcTL_9G8-LoSLrpagbcUS5fu575PTJotVhd3mR6rd0Cypcw1eNXoaLbGwKhaynxYJsuRno7wMPooD5OTr65so0Oy4xMuNdDs.-gSw_SIwuCAMEK5ENrpSyw.80c325031f736ae027863cdaf8590cbd0ff5af8dfd87b7de0ad448f9d9e893ee",
+      "label": "video"
     }
   ],
-  "techHighlights": [
-    "A product landing page built with Next.js and Tailwind CSS"
-  ],
-  "stack": ["React", "Next.js", "Tailwind CSS"],
+  "stack": ["ReactJS", "NextJS", "Tailwind CSS"],
   "images": [
     {
-      "src": "../../assets/cases/munchable-landing/munchable-landing-teaser.jpg",
-      "alt": "The munchable.co logo, a pecking bird, on a dark purple header"
+      "src": "../../assets/cases/munchable-landing/munchable-landing.png",
+      "alt": "Screenshot of munchable.co landing page"
+    },
+    {
+      "src": "../../assets/cases/munchable-landing/munchable-video-teaser.jpg",
+      "alt": "Snapshot of munchable video teaser"
     }
   ]
 }
