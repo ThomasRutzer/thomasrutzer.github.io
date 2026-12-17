@@ -8,6 +8,7 @@ import { getCatalogCases } from "@features/catalog/catalog-cases";
 import { catalogData } from "@features/catalog/filters/fields";
 import type { SearchableEntry } from "@features/catalog/use-catalog-results";
 import Entry from "@features/catalog/Entry.astro";
+import { yearsOf } from "@features/catalog/timeline";
 import EntryList, { type CatalogEntry } from "@features/catalog/EntryList";
 import Layout from "@layouts/BaseLayout.astro";
 
@@ -30,18 +31,20 @@ const entries: CatalogEntry[] = cases.map((c) => ({
   slot: c.slot,
   title: c.case.data.title,
   description: c.case.data.description,
-  techHighlights: c.case.data.techHighlights,
+  techHighlights: c.case.data.techHighlights ?? [],
+  years: yearsOf(c.span),
   data: c.data,
   span: c.span,
 }));
 
 // The filter form only searches and counts: no slots, links or spans.
 const searchable: SearchableEntry[] = entries.map(
-  ({ id, title, description, techHighlights, data }) => ({
+  ({ id, title, description, techHighlights, years, data }) => ({
     id,
     title,
     description,
     techHighlights,
+    years,
     data,
   }),
 );

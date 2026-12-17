@@ -10,7 +10,6 @@ import { formatYearRange } from "@features/catalog/timeline";
 import Layout from "@layouts/BaseLayout.astro";
 import { CATALOG_BASE } from "@lib/routes";
 import { Picture } from "astro:assets";
-import { wrap } from "gsap";
 
 export async function getStaticPaths() {
   const cases = await getCatalogCases();

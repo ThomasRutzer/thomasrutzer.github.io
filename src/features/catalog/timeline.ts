@@ -26,6 +26,13 @@ export function spanOf(
   };
 }
 
+/** Every calendar year the span touches: `2021 – 2023` → `[2021, 2022, 2023]`. */
+export function yearsOf(span: Span): number[] {
+  const first = Math.floor(span.start / 12);
+  const last = Math.floor((span.end - 1) / 12);
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+}
+
 /** `2021 – 2023`, `2024` within one year, `2025 – now` while running. */
 export function formatYearRange(span: Span) {
   const startYear = Math.floor(span.start / 12);

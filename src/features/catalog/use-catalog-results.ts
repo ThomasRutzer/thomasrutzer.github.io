@@ -8,6 +8,7 @@ export interface SearchableEntry {
   title: string;
   description?: string;
   techHighlights: string[];
+  years: number[];
   data: Record<string, unknown>;
 }
 
@@ -35,8 +36,13 @@ export function useCatalogResults<T extends SearchableEntry>(
     [filtered],
   );
 
-  return useMemo(
-    () => (text ? fuse.search(text).map((result) => result.item) : filtered),
-    [text, fuse, filtered],
-  );
+  return useMemo(() => {
+    if (!text) return filtered;
+    const byTitle = fuse.search(text).map((result) => result.item);
+    // A bare year is exact, never fuzzy: 2020 must not match 2021.
+    if (!/^\d{4}$/.test(text.trim())) return byTitle;
+    const year = Number(text);
+    const byYear = filtered.filter((entry) => entry.years.includes(year));
+    return [...byYear, ...byTitle.filter((entry) => !byYear.includes(entry))];
+  }, [text, fuse, filtered]);
 }

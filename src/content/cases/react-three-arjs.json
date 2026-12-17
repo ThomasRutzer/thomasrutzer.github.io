@@ -1,5 +1,5 @@
 {
-  "title": "r3f + ARjs",
+  "title": "R3F + ARjs",
   "description": "An open source npm package that combines AR.js' ES6 rebuild with react-three-fiber (r3f), so marker-based AR scenes can be written as React components.",
   "startDate": "2021-01-01",
   "endDate": "2021-12-31",
