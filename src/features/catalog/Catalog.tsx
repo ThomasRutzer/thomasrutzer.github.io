@@ -17,7 +17,7 @@ export default function Catalog({ entries }: Props) {
 
   const count = (
     <>
-      <Count value={results.length} /> of {entries.length}{" "}
+      <Count value={results.length} pad={2} /> of {entries.length}{" "}
       {entries.length === 1 ? "entry" : "entries"}
     </>
   );
