@@ -6,18 +6,28 @@ import { CATALOG_BASE } from "@lib/routes";
 <footer class="container">
   <span class="flow" aria-hidden="true">∿ ⟶ /\ ⟶ ⊙</span>
   <nav aria-label="Footer">
-    <a href={CATALOG_BASE} data-sfx-on-hover-focus>Catalog</a>
     <a
       href="https://prev.thomasrutzer.dev"
       target="_blank"
       rel="noopener noreferrer"
-      data-sfx-on-hover-focus
-      >Previous Portfolio
-    </a>
-    <ClipboardButton label="hi@thomasrutzer.dev" copy="hi@thomasrutzer.dev" />
+      data-sfx-on-hover-focus>Previous Portfolio</a
+    >
+    <hr />
+    <a href={CATALOG_BASE} data-sfx-on-hover-focus>Catalog</a>
+    <hr />
     <div>
-      <a href="/credits" data-sfx-on-hover-focus>Credits</a>
+      <ClipboardButton label="hi@thomasrutzer.dev" copy="hi@thomasrutzer.dev" />
+      <a
+        href="https://github.com/thomasrutzer"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-sfx-on-hover-focus>GitHub</a
+      >
+    </div>
+    <hr />
+    <div>
       <a href="/imprint" data-sfx-on-hover-focus>Imprint</a>
+      <a href="/credits" data-sfx-on-hover-focus>Credits</a>
     </div>
   </nav>
 </footer>
@@ -38,12 +48,21 @@ import { CATALOG_BASE } from "@lib/routes";
   }
 
   nav {
-    display: flex;
-    align-items: start;
-    gap: var(--space-s);
-    justify-self: center;
+    display: grid;
+    grid-template-columns: auto 0 auto 0 auto 0 auto;
+    align-items: stretch;
+    justify-content: center;
+    column-gap: var(--space-s);
     font-size: var(--font-step-0);
     color: var(--color-foreground);
+  }
+
+  hr {
+    width: 0;
+    margin: 0;
+    border: 0;
+    border-left: var(--border-stroke-width) dashed var(--control-border);
+    border-radius: 0;
   }
 
   nav > div {
