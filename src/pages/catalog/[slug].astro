@@ -11,6 +11,10 @@ import Layout from "@layouts/BaseLayout.astro";
 import { CATALOG_BASE } from "@lib/routes";
 import { Picture } from "astro:assets";
 
+interface Props {
+  entry: CatalogCase;
+}
+
 export async function getStaticPaths() {
   const cases = await getCatalogCases();
   return cases.map((entry) => ({
@@ -19,19 +23,9 @@ export async function getStaticPaths() {
   }));
 }
 
-interface Props {
-  entry: CatalogCase;
-}
-
 const { entry } = Astro.props;
 const { data } = entry.case;
-
 const period = formatYearRange(entry.span);
-
-// Mirrors the gallery grid: the first image, and a last one without a
-// partner, span the full width; the rest pair up.
-const isWide = (i: number, count: number) =>
-  i === 0 || (i === count - 1 && count % 2 === 0);
 ---
 
 <Layout
@@ -72,11 +66,7 @@ const isWide = (i: number, count: number) =>
                       alt={image.alt}
                       formats={["avif", "webp"]}
                       widths={[480, 720, 960, 1440, 1920]}
-                      sizes={
-                        isWide(i, data.images!.length)
-                          ? "(min-width: 64rem) 45vw, 100vw"
-                          : "(min-width: 64rem) 23vw, 50vw"
-                      }
+                      sizes="(min-width: 64rem) 45vw, 100vw"
                       priority={i === 0}
                     />
                     <figcaption>Fig.{i + 1}</figcaption>
