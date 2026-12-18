@@ -1,0 +1,47 @@
+/* Row layout, border and morph names: `[data-entry-row]` in Entry.astro. */
+[data-entry-list] {
+  container: entries / inline-size;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-foreground);
+
+  > li {
+    transition: color 200ms ease-out;
+
+    [data-thumbnail] {
+      transition: opacity 200ms ease-out;
+    }
+
+    &:first-child {
+      border-top-style: solid;
+    }
+
+    /* A muted channel: still on the desk, its signal pulled back. */
+    &[data-muted] {
+      color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+
+      [data-thumbnail] {
+        opacity: 0.4;
+      }
+
+      /* The purple narrow link does not inherit the muted colour. */
+      > a {
+        @container entries (max-width: 40rem) {
+          opacity: 0.4;
+        }
+      }
+    }
+
+    /* Tabbing to a muted entry brings it back to full level. */
+    &[data-muted]:has(a:focus-visible) {
+      color: var(--color-foreground);
+
+      [data-thumbnail],
+      > a {
+        opacity: 1;
+      }
+    }
+  }
+}

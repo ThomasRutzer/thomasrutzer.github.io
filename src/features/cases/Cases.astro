@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import CaseTabs, { type TabCase } from "./CaseTabs.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+
+const cases = (await getCollection("cases")).filter(
+  (c): c is TabCase => c.data.icon !== undefined,
+);
+---
+
+<section>
+  <div class="container">
+    <SectionTitle withSpacing={true}>Latest Work</SectionTitle>
+    <CaseTabs cases={cases} />
+  </div>
+</section>
+
+<style>
+  section {
+    margin-top: var(--space-2xl);
+  }
+
+  nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-m);
+  }
+</style>

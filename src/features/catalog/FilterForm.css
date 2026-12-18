@@ -1,0 +1,153 @@
+[data-filter-form] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  color: var(--control-fg);
+  container-type: inline-size;
+
+  /*
+   * Drawer trigger, search field, submit and reset. Wide: one line, the
+   * controls keep their size and the field takes what is left. Narrow: field
+   * and submit on top, drawer trigger and reset below.
+   */
+  > div {
+    display: grid;
+    /* Filter drawer disabled for the first release.
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: "filter field submit reset";
+    */
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "field submit reset";
+    align-items: center;
+    gap: var(--space-2xs);
+
+    > * {
+      white-space: nowrap;
+    }
+
+    /* Filter drawer disabled for the first release.
+    > :first-child {
+      grid-area: filter;
+    }
+    */
+
+    > label {
+      grid-area: field;
+    }
+
+    > [type="submit"] {
+      grid-area: submit;
+    }
+
+    > :last-child {
+      grid-area: reset;
+    }
+  }
+
+  @container (width < 36rem) {
+    > div {
+      grid-template-columns: 1fr auto;
+      /* Filter drawer disabled for the first release.
+      grid-template-areas:
+        "field submit"
+        "filter reset";
+
+      > :first-child {
+        justify-self: start;
+      }
+      */
+      grid-template-areas:
+        "field submit"
+        ". reset";
+
+      > :last-child {
+        justify-self: end;
+      }
+    }
+  }
+
+  label:has(input[type="search"]) {
+    position: relative;
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+
+    /* The label text is for screen readers; the placeholder shows the hint. */
+    > span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    input {
+      flex: 1;
+      min-inline-size: 0;
+      text-overflow: ellipsis;
+    }
+  }
+
+  > div > [data-variant="ghost"] {
+    padding: var(--space-3xs) var(--space-2xs);
+  }
+
+  /* Chips. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-3xs) var(--space-3xs) var(--space-3xs) var(--space-2xs);
+    border: var(--border-stroke-width) solid var(--control-border);
+    border-radius: var(--border-radius-s);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    > span {
+      color: var(--control-fg-dim);
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      color: var(--control-fg-dim);
+      cursor: pointer;
+    }
+
+    b {
+      font-weight: inherit;
+      color: var(--control-accent);
+    }
+
+    &[data-negate] {
+      --control-accent: var(--color-alert);
+
+      b {
+        text-decoration: line-through;
+      }
+    }
+  }
+
+  p[role="status"] {
+    margin: 0;
+    color: var(--control-fg-dim);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--font-step-0);
+  }
+
+  [role="alert"] {
+    color: var(--color-alert);
+    font-size: var(--font-step-0);
+  }
+}

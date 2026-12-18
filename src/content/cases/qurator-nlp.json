@@ -1,0 +1,53 @@
+{
+  "title": "Qurator",
+  "description": "Qurator is a research collaboration focusing on content curation with AI technologies. The team at art+com built a prototypical NLP service that helps users analyze large amounts of text, such as documents or Wikipedia articles. I led the frontend development.",
+  "startDate": "2019-01-01",
+  "endDate": "2019-12-31",
+  "by": { "label": "ART+COM Studios", "url": "https://artcom.de/" },
+  "status": "archived",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://artcom.de/en/project/qurator/",
+      "tag": "case study",
+      "label": "art+com case"
+    },
+    {
+      "url": "https://qurator.ai/",
+      "tag": "live",
+      "label": "About Qurator"
+    }
+  ],
+  "techHighlights": [
+    "The backend extracts entities such as places, historical events and people from a text",
+    "Select an entity and examine its occurrences in context",
+    "A variety of filters make the input text more accessible"
+  ],
+  "stack": ["ReactJS", "NLP"],
+  "images": [
+    {
+      "src": "../../assets/cases/qurator-nlp/qurator-nlp-entities-browser.jpg",
+      "alt": "Entities, grouped into categories",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
+    },
+    {
+      "src": "../../assets/cases/qurator-nlp/qurator-nlp-upload.jpg",
+      "alt": "Uploading sources",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
+    },
+    {
+      "src": "../../assets/cases/qurator-nlp/qurator-nlp-context-viewer.jpg",
+      "alt": "The occurrences of a selected entity in the text",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
+    }
+  ]
+}

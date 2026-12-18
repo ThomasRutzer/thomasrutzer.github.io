@@ -1,8 +1,21 @@
 ---
 import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import Grid from "@components/Grid.astro";
+import GridItem from "@components/GridItem.astro";
+import Signal from "@components/Signal.astro";
+import SoundToggle from "@components/SoundToggle.astro";
 import "@styles/site.css";
 
 interface Props {
+  /** Current page, the last crumb of the breadcrumb, e.g. "Index" or "Catalog". */
+  page: string;
+  /** Use "h1" when the current page crumb is the page's only heading. */
+  pageTag?: "span" | "h1";
+  /** Links the page crumb, for a page below it, e.g. a catalog entry back to the catalog. */
+  pageHref?: string;
+  /** Ancestor pages, shown as links before the current page, root first. */
+  trail?: { href: string; label: string }[];
   title?: string;
   description?: string;
   image?: string;
@@ -10,6 +23,10 @@ interface Props {
 }
 
 const {
+  page,
+  pageTag: PageTag = "span",
+  pageHref,
+  trail = [],
   title = "thomas rutzer — expert in crafting unique interfaces & interactions for the browser platform",
   description = "Hej, I'm Thomas. I architect & engineer unique interfaces & interactions for the browser platform — 12+ years shipping software",
   image = "/seo-default.jpg",
@@ -105,13 +122,129 @@ const jsonLd = {
 
     <Font cssVariable="--font-main" />
     <Font cssVariable="--font-title" preload />
+    <ClientRouter />
   </head>
   <body>
+    <header class="container">
+      <Grid class="top-line">
+        <GridItem span={{ base: 2, sm: 2, md: 2 }} align="start">
+          <nav aria-label="Breadcrumb">
+            <Signal />
+            <ol>
+              {
+                trail.map((crumb) => (
+                  <li>
+                    <a
+                      href={crumb.href}
+                      data-sfx-on-hover-focus
+                      data-haptics-on-click="close"
+                    >
+                      {crumb.label}
+                    </a>
+                  </li>
+                ))
+              }
+              {
+                pageHref ? (
+                  <li>
+                    <a
+                      href={pageHref}
+                      data-sfx-on-hover-focus
+                      data-haptics-on-click="close"
+                    >
+                      {page}
+                    </a>
+                  </li>
+                ) : (
+                  <li aria-current="page">
+                    <PageTag>{page}</PageTag>
+                  </li>
+                )
+              }
+            </ol>
+          </nav>
+        </GridItem>
+        <GridItem
+          span={{ base: 2, sm: 2, md: 2 }}
+          justify="center"
+          align="start"
+        >
+          <SoundToggle />
+        </GridItem>
+        <GridItem span={{ base: 2, sm: 2, md: 2 }} justify="end" align="start">
+          <p>50.93825° N 6.89799° E</p>
+        </GridItem>
+      </Grid>
+    </header>
     <slot />
   </body>
 </html>
 
+<style>
+  .top-line {
+    color: var(--color-foreground);
+    font-family: var(--font-main);
+    font-size: var(--font-step-0);
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-m);
+    padding-top: var(--space-m);
+  }
+
+  nav {
+    display: flex;
+    align-items: start;
+    gap: var(--space-s);
+    min-width: 0;
+
+    /* Centred on the trail's first line, however many lines it wraps to. */
+    > :global(.signal) {
+      margin-block-start: calc((1lh - var(--signal-size)) / 2);
+    }
+  }
+
+  ol {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-step-0);
+    letter-spacing: var(--font-step-0-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* Ancestors recede; the link inherits, so the shared hover colour still wins. */
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
+
+    &:not(:last-child)::after {
+      content: "/";
+    }
+
+    &:last-child {
+      min-width: 0;
+      color: var(--color-foreground);
+    }
+  }
+
+  h1,
+  span {
+    overflow: hidden;
+    margin: 0;
+    font: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+
 <script>
+  import { onPageLoad } from "@lib/page";
   import { gsap } from "gsap";
   import { installHaptics } from "@lib/haptics";
   import { installHoverFocusSFX } from "@lib/sfx";
@@ -133,13 +266,18 @@ const jsonLd = {
     return href;
   };
 
-  const link = document.querySelector<HTMLLinkElement>(
-    'link[rel="icon"][type="image/svg+xml"]',
-  );
-  if (link) {
-    const staticHref = link.href;
+  // The favicon <link> is replaced on navigation, so the pulse is rebuilt for
+  // each page and torn down (restoring the static icon) before the swap.
+  onPageLoad(() => {
+    const link = document.querySelector<HTMLLinkElement>(
+      'link[rel="icon"][type="image/svg+xml"]',
+    );
+    if (!link) return;
 
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const staticHref = link.href;
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const pulse = { opacity: 0.2 };
 
       gsap.to(pulse, {
@@ -168,5 +306,7 @@ const jsonLd = {
         link.href = staticHref;
       };
     });
-  }
+
+    return () => mm.revert();
+  });
 </script>

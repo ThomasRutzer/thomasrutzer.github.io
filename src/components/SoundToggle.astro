@@ -1,6 +1,6 @@
 <button
   type="button"
-  class="ghost-button"
+  data-variant="ghost"
   data-sound-toggle
   data-sfx-on-hover-focus
   aria-pressed="true"
@@ -84,34 +84,41 @@
 
 <script>
   import { haptics } from "@lib/haptics";
-  import { getSFX } from "@lib/sfx";
+  import { onPageLoad } from "@lib/page";
+  import { getSFX, onSFXEnabledChange, setSFXEnabled } from "@lib/sfx";
 
-  const sfx = getSFX();
+  onPageLoad(() => {
+    const sfx = getSFX();
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    "[data-sound-toggle]",
-  );
-
-  buttons.forEach((button) => {
-    const label = button.querySelector<HTMLElement>(
-      "[data-sound-toggle-label]",
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-sound-toggle]",
     );
 
-    function render(enabled: boolean) {
-      button.setAttribute("aria-pressed", String(enabled));
-      if (label) label.textContent = enabled ? "SFx on" : "SFx off";
-    }
+    const unsubscribers = Array.from(buttons, (button) => {
+      const label = button.querySelector<HTMLElement>(
+        "[data-sound-toggle-label]",
+      );
 
-    render(sfx.isEnabled());
+      function render(enabled: boolean) {
+        button.setAttribute("aria-pressed", String(enabled));
+        if (label) label.textContent = enabled ? "SFx on" : "SFx off";
+      }
 
-    button.addEventListener("click", () => {
-      const enabled = !sfx.isEnabled();
+      // The toggle is re-rendered on every page, so re-sync from stored state.
+      render(sfx.isEnabled());
 
-      if (!enabled) haptics("toggle-off");
-      sfx.setEnabled(enabled);
-      if (enabled) haptics("toggle-on");
+      button.addEventListener("click", () => {
+        const enabled = !sfx.isEnabled();
 
-      render(enabled);
+        if (!enabled) haptics("toggle-off");
+        setSFXEnabled(enabled);
+        if (enabled) haptics("toggle-on");
+      });
+
+      // Stay in sync when an Island or another toggle flips SFX.
+      return onSFXEnabledChange(render);
     });
+
+    return () => unsubscribers.forEach((unsubscribe) => unsubscribe());
   });
 </script>

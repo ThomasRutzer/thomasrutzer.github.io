@@ -1,0 +1,159 @@
+---
+import type { ComponentProps } from "astro/types";
+import Thumbnail from "./Thumbnail.astro";
+import { formatYearRange, type Span } from "./timeline";
+
+interface Props {
+  index: number;
+  title: string;
+  span: Span;
+  level?: 1 | 2;
+  images?: ComponentProps<typeof Thumbnail>["images"];
+}
+
+const { index, title, span, level = 2, images } = Astro.props;
+const Heading = `h${level}` as const;
+
+const position = String(index + 1).padStart(5, "0");
+const yearRange = formatYearRange(span);
+---
+
+<div data-entry>
+  <span data-position>{position}</span>
+  <span data-when>{yearRange}</span>
+  <Heading data-title>{title}</Heading>
+  {images && <Thumbnail images={images} />}
+</div>
+
+<style>
+  div {
+    display: contents;
+    font-size: var(--font-step-0);
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    white-space: nowrap;
+  }
+
+  /* Room for a full range ("2025 – 2026") in every row, so the title starts
+     at the same place in every Track. */
+  [data-when] {
+    min-inline-size: 11ch;
+  }
+
+  h1,
+  h2 {
+    margin: 0;
+    font: inherit;
+    width: fit-content;
+    /* A long word ("LisaMarleen.de") breaks instead of widening its row's
+       title track, which would push the Thumbnail out of line. */
+    overflow-wrap: anywhere;
+  }
+</style>
+
+<style is:global>
+  /* The row around an Entry. Global, because the catalog's <li> is rendered by
+     React, and the Detail page's <header> by the page.
+     The row is the grid: the Entry's parts (through its display: contents
+     wrapper and, in the catalog, the <astro-slot>) and the row's "More +"
+     link are all its items. So never select them with a child combinator
+     from the row, except the link. */
+  [data-entry-row] {
+    display: grid;
+    /* An Entry without a Thumbnail leaves its track empty; next to the 1fr
+       title track, the extra gap never shows. The title track may shrink
+       below its longest word (`minmax(0, …)`), so every row splits its width
+       the same way and the Thumbnails line up. */
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "position when title thumbnail more";
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-s);
+    padding: var(--space-xs) var(--space-2xs);
+    border-top: var(--border-stroke-width) dashed var(--control-border);
+
+    /* Narrow rows: one row that breaks into two lines. Catalog number over
+       years on the left, "More +" on the right; title and stack span both
+       lines. The title sits at the bottom, so its last line shares the
+       second line with the years: a short title sits on the second line, a
+       long one grows the flexible first line. Every item is one line tall,
+       so the lines stay even.
+       The query asks the row's parent, the `entries` container (catalog
+       list, Detail article): a container cannot restyle its own grid. */
+    @container entries (max-width: 40rem) {
+      & {
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        grid-template-rows: 1fr auto;
+        grid-template-areas:
+          "position title thumbnail more"
+          "when title thumbnail .";
+        align-items: start;
+        row-gap: 0;
+      }
+
+      > a {
+        justify-self: end;
+      }
+
+      [data-title] {
+        align-self: end;
+      }
+
+      /* Exactly the two lines tall, so it never stretches the row. */
+      [data-thumbnail] {
+        --size: 2lh;
+        align-self: center;
+        margin-block: 0;
+      }
+    }
+
+    [data-position] {
+      grid-area: position;
+    }
+
+    [data-title] {
+      grid-area: title;
+    }
+
+    [data-thumbnail] {
+      grid-area: thumbnail;
+    }
+
+    [data-when] {
+      grid-area: when;
+    }
+
+    /* "More +" in the catalog, "Less −" back to it on the Detail page. */
+    > a {
+      grid-area: more;
+      font-size: var(--font-step-0);
+
+      /* Narrow rows: the link sits alone on the right, so its colour marks
+         it as the way in (or out). */
+      @container entries (max-width: 40rem) {
+        color: var(--color-p300);
+      }
+    }
+  }
+
+  /* Catalog ↔ Detail morph: the row travels between its place in the list
+     and the top of the Detail page. The Detail header holds the names
+     statically; a catalog row only while transitioning (entry-transitions). */
+  header[data-entry-row],
+  [data-entry-row]:has([data-entry][data-transitioning]) {
+    view-transition-name: case-entry;
+  }
+
+  /* Pseudo-elements live on <html>. */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(case-entry) {
+      animation-duration: 520ms;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  }
+</style>
+
+<script>
+  import "./entry-transitions";
+</script>

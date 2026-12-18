@@ -1,3 +1,17 @@
+/*
+ * Primitives: base looks for form controls, buttons, links and base-ui parts.
+ *
+ * Everything sits in the `primitives` layer and inside `:where()`, so any
+ * Astro scoped style (or unlayered rule) wins without a specificity fight.
+ *
+ * - Bare element selectors only for elements the site didn't style before.
+ * - Everything else is opt-in through `data-ui="â€¦"` or a class, because a
+ *   bare selector would leak into existing components (SoundToggle uses
+ *   `aria-pressed`, Waveform uses `popover`).
+ * - Keyboard focus draws the shared two-tone ring; hover has its own cue.
+ *   Sound effects are wired per component, never here.
+ */
+
 :root {
   --control-bg: var(--color-surface-dark);
   --control-border: var(--color-muted);
@@ -40,7 +54,7 @@
 
 /*
  * Every button presses in a little. It comes first, so the primitives below
- * (e.g. primary buttons) replace its transition list with their own.
+ * (e.g. keys) replace its transition list with their own.
  */
 :where(button) {
   -webkit-tap-highlight-color: transparent;
@@ -59,9 +73,10 @@
   input[type="text"],
   input[type="checkbox"][role="switch"],
   select,
-  .primary-button,
-  .ghost-button,
-
+  [data-ui="key"],
+  [data-ui="slider-thumb"],
+  :is(button, a)[data-variant="primary"],
+  :is(button, a)[data-variant="ghost"]
 ) {
   --shadow-base: 0 0 transparent;
   --glow-duration: var(--glow-out);
@@ -106,7 +121,9 @@
   input[type="text"],
   input[type="checkbox"][role="switch"],
   select,
-  .primary-button
+  [data-ui="key"],
+  [data-ui="slider-thumb"],
+  :is(button, a)[data-variant="primary"]
 ) {
   --glow-color: var(--control-accent);
 }
@@ -117,7 +134,7 @@
  * dark ones.
  */
 @media (hover: hover) {
-  :where(a[href], .ghost-button) {
+  :where(a[href], :is(button, a)[data-variant="ghost"]) {
     &:hover:not(:disabled) {
       color: var(--color-p300);
     }
@@ -128,19 +145,66 @@
   }
 }
 
+/*
+ * Chevron list: `<ul data-variant="chevron">`. The "> " marker is purple, the
+ * darker shade on light surfaces and the bright one inside `.surface-dark`.
+ */
+:where(ul[data-variant="chevron"]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0 0 0 var(--space-xs);
+  text-wrap: pretty;
+  font-size: var(--font-step-0);
+
+  & > li {
+    list-style: "> ";
+
+    &::marker {
+      color: var(--color-p300);
+    }
+  }
+
+  :where(.surface-dark) & > li::marker {
+    color: var(--color-p100);
+  }
+}
+
+/* Hover gets its own cue: the border picks up the accent. */
+@media (hover: hover) {
+  :where(
+    input[type="search"],
+    input[type="text"],
+    select,
+    [data-ui="key"],
+    [data-ui="slider-thumb"]
+  ) {
+    &:hover:not(:disabled) {
+      border-color: color-mix(
+        in srgb,
+        var(--control-accent) 60%,
+        var(--control-border)
+      );
+    }
+  }
+}
+
+/* --------------------------------------------------------- Links, buttons */
+
 :where(a[href]) {
   color: inherit;
   border-radius: var(--border-radius-s);
 }
 
-:where(.ghost-button) {
+:where(:is(button, a)[data-variant="ghost"]) {
   margin: 0;
   padding: 0;
   border: none;
   border-radius: var(--border-radius-s);
   background: none;
   color: inherit;
-  font: inherit;
+  font-size: var(--font-step-0);
   letter-spacing: inherit;
   text-align: inherit;
   cursor: pointer;
@@ -156,18 +220,42 @@
   }
 }
 
-/* Hover gets its own cue: the border picks up the accent. */
-@media (hover: hover) {
-  :where(input[type="search"], input[type="text"], select) {
-    &:hover:not(:disabled) {
-      border-color: color-mix(
-        in srgb,
-        var(--control-accent) 60%,
-        var(--control-border)
-      );
-    }
+/*
+ * A backlit button cap in the accent colour. Glow and ring come from the
+ * shared hover and focus rule; the cap's top highlight is its base shadow.
+ */
+:where(:is(button, a)[data-variant="primary"]) {
+  --shadow-base: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-3xs) var(--space-xs);
+  border: none;
+  border-radius: var(--border-radius-s);
+  background: linear-gradient(
+    180deg,
+    var(--control-accent-fill) 0%,
+    color-mix(in srgb, var(--control-accent-fill) 78%, var(--color-foreground))
+      100%
+  );
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: var(--font-step-0);
+  letter-spacing: var(--font-step-0-letter-spacing);
+  cursor: pointer;
+  transition:
+    outline-color 140ms ease,
+    box-shadow var(--glow-duration) ease-out,
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 }
+
+/* ---------------------------------------------------------------- Fields */
 
 :where(input[type="search"], input[type="text"], select) {
   min-width: 0;
@@ -193,9 +281,10 @@
 }
 
 :where(input[type="search"]) {
+  /* No native clear button: forms that need one offer a Reset key. */
   &::-webkit-search-cancel-button {
-    filter: grayscale(1);
-    opacity: 0.6;
+    appearance: none;
+    display: none;
   }
 }
 
@@ -214,6 +303,14 @@
   background-repeat: no-repeat;
 }
 
+/* ---------------------------------------------------------------- Switch */
+
+/*
+ * Looks like a short linear Progress: a row of bars. Off, every bar is in
+ * --color-ui. On, an accent layer fills the bars one by one (25 ms per bar,
+ * as in Progress) and drains them in reverse. Both layers are gradients, so
+ * it works without pseudo-elements on inputs.
+ */
 :where(input[type="checkbox"][role="switch"]) {
   --switch-bars: 8;
   --switch-bar: 3px;
@@ -269,6 +366,8 @@
   }
 }
 
+/* ------------------------------------------------------- Groups and text */
+
 :where(fieldset) {
   min-width: 0;
   margin: 0;
@@ -306,38 +405,225 @@
   text-transform: uppercase;
 }
 
-/*
- * A backlit button cap in the accent colour. Glow and ring come from the
- * shared hover and focus rule; the cap's top highlight is its base shadow.
- */
-:where(.primary-button) {
-  --shadow-base: inset 0 1px 0 color-mix(in srgb, white 45%, transparent);
+/* ------------------------------------------------------------------- Key */
 
+/* A pressable key. Its LED lights when `aria-pressed="true"`. */
+:where([data-ui="key"]) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
-  padding: var(--space-3xs) var(--space-xs);
-  border: none;
+  padding: var(--space-3xs) var(--space-2xs);
+  border: var(--border-stroke-width) solid var(--control-border);
+  border-block-end-width: 2px;
   border-radius: var(--border-radius-s);
-  background: linear-gradient(
-    180deg,
-    var(--control-accent-fill) 0%,
-    color-mix(in srgb, var(--control-accent-fill) 78%, var(--color-foreground))
-      100%
-  );
-  color: var(--color-foreground);
-  font: inherit;
+  background-color: var(--control-bg);
+  color: var(--control-fg-dim);
   font-size: var(--font-step-0);
   letter-spacing: var(--font-step-0-letter-spacing);
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     outline-color 140ms ease,
     box-shadow var(--glow-duration) ease-out,
+    border-color 140ms ease,
+    color 140ms ease,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border-radius: 50%;
+    background-color: var(--control-border);
+    transition:
+      background-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  /* A mute key lights in the mute color. */
+  &[data-mode="mute"] {
+    --control-accent: var(--color-alert);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--control-fg);
+
+    &::before {
+      background-color: var(--control-accent);
+      box-shadow: 0 0 0.5em
+        color-mix(in srgb, var(--control-accent) 70%, transparent);
+    }
+  }
 
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+}
+
+/* --------------------------------------------------------------- Popover */
+
+:where([data-ui="popover"]) {
+  margin: 0;
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-stroke-width) solid var(--control-border);
+  border-radius: var(--border-radius-s);
+  background-color: var(--control-bg);
+  color: var(--control-fg);
+  font-size: var(--font-step-0);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
+  transition:
+    opacity 160ms ease,
+    filter 160ms ease;
+
+  /* base-ui popups */
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+/* ---------------------------------------------------------------- Drawer */
+
+:where([data-ui="drawer-backdrop"]) {
+  position: fixed;
+  z-index: var(--z-modal);
+  inset: 0;
+  min-block-size: 100dvh;
+  background-color: var(--color-foreground);
+  opacity: calc(0.6 * (1 - var(--drawer-swipe-progress, 0)));
+  transition: opacity 450ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+  }
+
+  &[data-swiping] {
+    transition-duration: 0ms;
+  }
+}
+
+:where([data-ui="drawer-viewport"]) {
+  position: fixed;
+  z-index: var(--z-modal);
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+:where([data-ui="drawer-popup"]) {
+  /* Extra height below the fold, so an upward overshoot shows no gap. */
+  --bleed: 3rem;
+
+  position: relative;
+  inline-size: min(100%, var(--container-max-narrow));
+  max-block-size: calc(80dvh + var(--bleed));
+  margin-block-end: calc(var(--bleed) * -1);
+  padding: var(--space-xs) var(--space-s)
+    calc(var(--space-s) + env(safe-area-inset-bottom, 0px) + var(--bleed));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--border-stroke-width) solid var(--control-border);
+  border-block-end: 0;
+  border-start-start-radius: calc(var(--border-radius-s) + var(--space-xs));
+  border-start-end-radius: calc(var(--border-radius-s) + var(--space-xs));
+  background-color: var(--control-bg);
+  color: var(--control-fg);
+  outline: 0;
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform 450ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    transform: translateY(calc(100% - var(--bleed) + 2px));
+  }
+
+  &[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+  }
+
+  &[data-swiping] {
+    transition-duration: 0ms;
+  }
+}
+
+:where([data-ui="drawer-handle"]) {
+  inline-size: 3rem;
+  block-size: 0.25rem;
+  margin: 0 auto var(--space-xs);
+  border-radius: 0.25rem;
+  background-color: var(--control-border);
+}
+
+/* ---------------------------------------------------------------- Slider */
+
+:where([data-ui="slider"]) {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  padding-block: var(--space-2xs);
+  touch-action: none;
+  user-select: none;
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}
+
+:where([data-ui="slider-track"]) {
+  position: relative;
+  flex-grow: 1;
+  block-size: 0.25rem;
+  border-radius: 0.25rem;
+  background-color: var(--control-border);
+}
+
+:where([data-ui="slider-indicator"]) {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--control-accent);
+}
+
+/* A fader cap: base-ui positions it, the hidden range input inside it takes focus. */
+:where([data-ui="slider-thumb"]) {
+  inline-size: 0.75rem;
+  block-size: 1.25rem;
+  border: var(--border-stroke-width) solid var(--control-border);
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--control-bg) 0 45%,
+    var(--control-accent) 45% 55%,
+    var(--control-bg) 55% 100%
+  );
+  cursor: grab;
+
+  /* The hidden range input takes focus, so the cap draws the shared ring. */
+  &:has(:focus-visible) {
+    outline-color: var(--focus-ring-outer);
+    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo);
+  }
+
+  :where(.surface-dark) &:has(:focus-visible) {
+    outline-color: var(--focus-ring-inner);
+    box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
+  }
+
+  &[data-dragging] {
+    cursor: grabbing;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
   }
 }
 
@@ -347,7 +633,11 @@
     input[type="search"],
     input[type="text"],
     input[type="checkbox"][role="switch"],
-    select
+    select,
+    [data-ui="key"],
+    [data-ui="popover"],
+    [data-ui="drawer-backdrop"],
+    [data-ui="drawer-popup"]
   ) {
     transition-duration: 0ms;
   }

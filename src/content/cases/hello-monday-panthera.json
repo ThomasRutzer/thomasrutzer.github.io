@@ -1,0 +1,23 @@
+{
+  "title": "Panthera",
+  "description": "Also while working at Hello Monday, we built the frontend of panthera.org, the platform of the global wild cat conservation organization.",
+  "startDate": "2015-01-01",
+  "endDate": "2015-12-31",
+  "by": {
+    "label": "Hello Monday",
+    "url": "https://www.hellomonday.com/"
+  },
+  "status": "archived",
+  "techHighlights": ["The frontend of an organization platform"],
+  "stack": ["JavaScript"],
+  "images": [
+    {
+      "src": "../../assets/cases/hello-monday-panthera/hello-monday-panthera-teaser.jpg",
+      "alt": "A tiger walking straight towards the camera",
+      "credit": {
+        "label": "Praniket Desai",
+        "url": "https://unsplash.com/de/fotos/brauner-und-schwarzer-tiger-auf-braunem-boden-SLyVj5uz6_I"
+      }
+    }
+  ]
+}

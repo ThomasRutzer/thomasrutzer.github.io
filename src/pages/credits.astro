@@ -1,0 +1,176 @@
+---
+import Footer from "@components/Footer.astro";
+import Panel from "@components/Panel.astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import { caseUrl } from "@features/cases/cases";
+import { getCatalogCases } from "@features/catalog/catalog-cases";
+import Layout from "@layouts/BaseLayout.astro";
+
+const techStack = [
+  [
+    { name: "Astro", url: "https://astro.build" },
+    { name: "Astro ReactJS Islands", url: "https://react.dev" },
+  ],
+  [
+    { name: "GSAP", url: "https://gsap.com" },
+    { name: "Base UI", url: "https://base-ui.com" },
+    { name: "TanStack Hotkeys", url: "https://tanstack.com/hotkeys" },
+    { name: "uisfx", url: "https://www.npmjs.com/package/uisfx" },
+  ],
+  [
+    { name: "Fuse.js", url: "https://www.fusejs.io" },
+    { name: "Nanostores", url: "https://github.com/nanostores/nanostores" },
+  ],
+  [
+    {
+      name: "PP Neue Machina",
+      url: "https://pangrampangram.com/products/neue-machina",
+    },
+    { name: "Geist Mono", url: "https://vercel.com/font" },
+    { name: "Utopia", url: "https://utopia.fyi" },
+  ],
+];
+
+// Every case with images that are not Thomas' own. `fig` is the image's
+// number in the figure caption on the case's page.
+const imageCredits = (await getCatalogCases())
+  .map(({ case: c }) => ({
+    id: c.id,
+    title: c.data.title,
+    credits: (c.data.images ?? []).flatMap(({ credit }, i) =>
+      credit ? [{ fig: i + 1, credit }] : [],
+    ),
+  }))
+  .filter((c) => c.credits.length > 0);
+---
+
+<Layout
+  page="Credits"
+  pageTag="h1"
+  trail={[{ href: "/", label: "Index" }]}
+  title="Credits — thomas rutzer"
+  description="The tech stack behind this portfolio and credits for images that are not Thomas Rutzer's own."
+>
+  <main class="container">
+    <section>
+      <Panel>
+        <SectionTitle withSpacing={false} signalVariant="yellow" variant="light"
+          >Tech stack</SectionTitle
+        >
+        <div>
+          {
+            techStack.map((group) => (
+              <ul data-variant="chevron">
+                {group.map((item) => (
+                  <li>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-sfx-on-hover-focus
+                    >
+                      {item.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))
+          }
+        </div>
+      </Panel>
+    </section>
+    <section>
+      <SectionTitle withSpacing={false}>Image credits</SectionTitle>
+
+      {
+        imageCredits.length === 0 ? (
+          <p>No third-party images.</p>
+        ) : (
+          <ul data-variant="chevron">
+            {imageCredits.map(({ id, title, credits }) => (
+              <li>
+                <a href={caseUrl(id)} data-sfx-on-hover-focus>
+                  {title}
+                </a>
+                {credits.map(({ fig, credit }) => (
+                  <span>
+                    Fig.{fig}: {credit.note && `${credit.note}, `}
+                    {credit.url ? (
+                      <a
+                        href={credit.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-sfx-on-hover-focus
+                      >
+                        {credit.label}
+                      </a>
+                    ) : (
+                      credit.label
+                    )}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding-block: 0 var(--space-l);
+    color: var(--color-foreground);
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  /* Credit lists run in as many columns as fit. */
+  div,
+  section > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--space-s) var(--space-l);
+    align-items: start;
+  }
+
+  /* Text colour on the Panel's dark well. */
+  div {
+    color: var(--color-ui);
+  }
+
+  /* The Panel well is a dark surface; its list keeps the light-surface
+     accents (darker purple chevron and hover). */
+  div ul[data-variant="chevron"] {
+    & > li::marker {
+      color: var(--color-p300);
+    }
+
+    @media (hover: hover) {
+      & a:hover {
+        color: var(--color-p300);
+      }
+    }
+  }
+
+  p {
+    max-width: 60ch;
+    margin: 0;
+    font-size: var(--font-step-0);
+  }
+
+  li > span {
+    display: block;
+    opacity: 0.7;
+  }
+</style>

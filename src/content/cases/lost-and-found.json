@@ -4,10 +4,10 @@
   "startDate": "2022-06-01",
   "endDate": "2025-12-31",
   "by": { "label": "SprintEins", "url": "https://sprinteins.com/" },
-  "tags": [{ "label": "Audio Engineering", "type": "engineering" }],
   "icon": "eclipse",
   "image": "https://example.com/image.jpg",
   "status": "deployed",
+  "featured": true,
   "businessCase": [
     {
       "label": "handled items per year",
@@ -28,7 +28,7 @@
       "progress": 100
     }
   ],
-  "tech": [
+  "techHighlights": [
     "Experimental multi window interface based on Window Management API",
     "Early adoption of user-facing AI capabilities within the corporation, designed to accelerate and streamline the search for lost items. ",
     "Implemented keyboard-driven interactions and customizable shortcuts to streamline workflows and improve user efficiency."

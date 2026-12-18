@@ -1,6 +1,22 @@
 import { createUISFX, type UISFXPlayer } from "uisfx";
 
+export type Cue = Parameters<UISFXPlayer["play"]>[0];
+
 let instance: UISFXPlayer | null = null;
+
+const listeners = new Set<(enabled: boolean) => void>();
+
+export function setSFXEnabled(enabled: boolean): void {
+  getSFX().setEnabled(enabled);
+  listeners.forEach((fn) => fn(enabled));
+}
+
+export function onSFXEnabledChange(fn: (enabled: boolean) => void): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
 
 export function getSFX(): UISFXPlayer {
   instance ??= createUISFX({
@@ -18,13 +34,18 @@ export function getSFX(): UISFXPlayer {
   };
 }
 
-type Cue = Parameters<UISFXPlayer["play"]>[0];
-
 const canHover = () => window.matchMedia("(hover: hover)").matches;
 
 // Only keyboard focus plays: a mouse click focuses the element right after
 // pointerenter already played, which would sound twice.
 const isKeyboardFocus = (el: Element) => el.matches(":focus-visible");
+
+/**
+ * Props for islands: `<button {...hoverFocusSFX}>`. Only sets
+ * `data-sfx-on-hover-focus`, so the shared listener from
+ * `installHoverFocusSFX` applies the same rules as in Astro markup.
+ */
+export const hoverFocusSFX = { "data-sfx-on-hover-focus": "" } as const;
 
 /**
  * Programmatic hover/focus SFX, for elements that need a `skip` rule (e.g.

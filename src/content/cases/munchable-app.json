@@ -1,0 +1,28 @@
+{
+  "title": "Munchable",
+  "description": "Munchable.co is a web service that helps you as a host, and your guests, to plan a menu for everyone's needs and wishes. Your invitees can anonymously share their dietary preferences and wishes, and you can use this information to create a menu that suits everyone. We, me and my former roommate, literally planned kitchen table and teamed up with a friend and UX expert of us to bring it to live.",
+  "startDate": "2015-01-01",
+  "endDate": "2020-12-31",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://app.munchable.co/",
+      "label": "live"
+    }
+  ],
+  "techHighlights": [
+    "A full-stack web application, from the HapiJS API and MongoDB to the AngularJS frontend"
+  ],
+  "stack": ["AngularJS", "HapiJS", "MongoDB"],
+  "images": [
+    {
+      "src": "../../assets/cases/munchable-app/munchable-app-teaser.png",
+      "alt": "Screenshot of the start page of the Munchable app, showing a list of guests and their dietary preferences"
+    },
+    {
+      "src": "../../assets/cases/munchable-app/munchable-app-usage.jpg",
+      "alt": "Snapshot of the Munchable app in use, showing a list of dishes and their ingredients"
+    }
+  ]
+}

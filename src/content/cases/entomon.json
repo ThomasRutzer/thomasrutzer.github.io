@@ -1,0 +1,30 @@
+{
+  "title": "Entomon",
+  "description": "An image gallery with depth. Laura Wagner and Lisa Marleen Mantel curated a collection of interspecies alternatives, using technologically mediated natures through machine vision. This experience displays them.",
+  "startDate": "2021-01-01",
+  "endDate": "2021-12-31",
+  "by": "Freelance",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://stateofthedeep.art",
+      "tag": "live",
+      "label": "stateofthedeep.art"
+    }
+  ],
+  "techHighlights": [
+    "A 3D image gallery with depth, built with React Three Fiber"
+  ],
+  "stack": ["ReactJS", "React Three Fiber", "ThreeJS"],
+  "images": [
+    {
+      "src": "../../assets/cases/entomon/entomon-teaser.jpg",
+      "alt": "Machine-generated insect portraits arranged in a grid that recedes into depth, on a blue gradient"
+    },
+    {
+      "src": "../../assets/cases/entomon/entomon-preview.jpg",
+      "alt": "The Flickr dataset view: a grid of machine-generated insect portraits, stacked deeper towards the centre"
+    }
+  ]
+}

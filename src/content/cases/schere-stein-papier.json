@@ -1,0 +1,29 @@
+{
+  "title": "✊✌️✋",
+  "description": "A rock, paper, scissors game as a react-three-fiber (r3f) evaluation. I had read a lot about r3f and wanted to give it a try, so this demo is primarily a technical evaluation, with a fun factor.",
+  "startDate": "2020-01-01",
+  "endDate": "2020-12-31",
+  "status": "deployed",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://thomasrutzer.dev/schere-stein-papier/",
+      "tag": "live",
+      "label": "Play it"
+    }
+  ],
+  "techHighlights": [
+    "Technical evaluation of React Three Fiber, wrapped in a playable game"
+  ],
+  "stack": ["ReactJS", "React Three Fiber"],
+  "images": [
+    {
+      "src": "../../assets/cases/schere-stein-papier/schere-stein-papier-preview.png",
+      "alt": "Schere, Stein, Papier - who wins?"
+    },
+    {
+      "src": "../../assets/cases/schere-stein-papier/schere-stein-papier-chose.png",
+      "alt": "Schere, Stein, Papier - choosing a hand gesture"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Pig dog",
+  "description": "A multi-channel audio installation for the Futurium permanent exhibition, powered by the Web Audio API.",
+  "startDate": "2019-01-01",
+  "endDate": "2019-12-31",
+  "by": {
+    "label": "ART+COM Studios",
+    "url": "https://artcom.de/"
+  },
+  "status": "deployed",
+  "featured": false,
+  "techHighlights": [
+    "A multi-channel audio player in the browser, built on the Web Audio API",
+    "Controlled over MQTT"
+  ],
+  "stack": ["Web Audio API", "MQTT"],
+  "images": [
+    {
+      "src": "../../assets/cases/futurium-pig-dog/futurium-pig-dog-teaser.jpg",
+      "alt": "Inside the Futurium permanent exhibition.",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/en/?project=futurium-permanent-exhibition"
+      }
+    }
+  ]
+}

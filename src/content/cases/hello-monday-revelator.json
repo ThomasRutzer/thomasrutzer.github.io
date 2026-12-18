@@ -1,0 +1,31 @@
+{
+  "title": "Revelator",
+  "description": "As part of the Hello Monday team, I helped to create the teaser site for Revelator.",
+  "startDate": "2015-01-01",
+  "endDate": "2015-12-31",
+  "by": {
+    "label": "Hello Monday",
+    "url": "https://www.hellomonday.com/"
+  },
+  "status": "archived",
+  "featured": false,
+  "links": [
+    {
+      "url": "https://www.awwwards.com/sites/revelator",
+      "tag": "case study",
+      "label": "Awwwards"
+    }
+  ],
+  "techHighlights": ["A teaser site, built in plain JavaScript"],
+  "stack": ["JavaScript"],
+  "images": [
+    {
+      "src": "../../assets/cases/hello-monday-revelator/hello-monday-revelator-teaser.jpg",
+      "alt": "A man in black and white holding his headphones, with a music note and glowing blue dots floating around him",
+      "credit": {
+        "label": "Hello Monday",
+        "url": "https://www.hellomonday.com/work/revelator"
+      }
+    }
+  ]
+}

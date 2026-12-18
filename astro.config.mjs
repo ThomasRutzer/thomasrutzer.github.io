@@ -1,9 +1,20 @@
 // @ts-check
+import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://thomasrutzer.dev",
+  integrations: [react()],
+  vite: {
+    optimizeDeps: {
+      // The React renderer is served unbundled in dev and imports
+      // `react-dom/client`. Without pre-bundling it, the browser gets the raw
+      // CommonJS file and hydration fails ("does not provide an export named
+      // 'createRoot'").
+      include: ["react-dom/client"],
+    },
+  },
   fonts: [
     {
       provider: fontProviders.local(),

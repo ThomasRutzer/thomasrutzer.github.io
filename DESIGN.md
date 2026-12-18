@@ -69,3 +69,29 @@ Exception: the context classes `.accent-*` and `.surface-dark` stay classes for 
   - **Gate every `:hover` rule with `@media (hover: hover)`.** On touch devices a tap applies `:hover` and it sticks until the next tap elsewhere. Keep `:focus-visible` and `:active` outside the query; when a selector combines `:hover` with `:focus-visible`, split it. Hover sounds follow the same rule (see [sfx.ts](src/lib/sfx.ts)).
   - Exceptions: the Waveform markers keep their own hover and focus for now. The SFX toggle and the clipboard button have no glow (`--glow-strength: 0%`); they only change colour on hover.
 - For content switches, a tuple of fade and blur should make the change obvious
+- When a keyboard shortcut for an action is available, append it to the matching label with (SHORTCUT)
+
+## Animations
+
+Use CSS by default. Reach for GSAP only when CSS cannot express the motion cleanly.
+
+**CSS** (`transition`, `@keyframes`) for:
+
+- State changes driven by a selector: `:hover`, `:focus-visible`, `[data-*]`, `aria-*` (glows, colour shifts, the fade + blur on content switches).
+- A single property or a short, self-contained loop on one element.
+- Anything that must work before or without JavaScript.
+
+**GSAP** for:
+
+- **Sequences**: several steps or elements that must stay in sync on one timeline (the Hero intro, CaseIcon, ClipboardButton feedback).
+- **Text splitting**: per-character or per-word motion with `SplitText`.
+- **Gestures and physics**: drag, snapping, following the pointer (`Draggable` in the patch cable).
+- **Values from JavaScript**: targets measured at runtime (positions, path points), or animation that reads its current value mid-flight (`gsap.getProperty`).
+- **Interruption and control**: timelines that are paused, reversed, scrubbed or killed in response to input.
+
+Rules:
+
+- Do not mix both on the same property of the same element; a CSS `transition` fights GSAP's inline styles.
+- Respect `prefers-reduced-motion` in both: a media query in CSS, `gsap.matchMedia()` in GSAP.
+- Animate `transform` and `opacity` where possible, in either tool.
+- Clean up GSAP work: kill tweens and timelines when the element leaves (`useGSAP` in React islands).

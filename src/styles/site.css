@@ -52,9 +52,12 @@
   --color-p400: #3a3460;
   --color-y100: #fcf098;
   --color-y200: #a8a040;
-  --color-y300: #504800;
+  --color-y300: #847d28;
+  --color-y400: #4d480e;
   --color-ui: #d8d6d0;
+  --color-alert: #ff744f;
   --color-muted: #2e2e3a;
+
   --color-surface-dark: color-mix(
     in srgb,
     var(--color-foreground) 80%,
@@ -111,4 +114,41 @@ a {
   );
   margin-inline: auto;
   width: 100%;
+}
+
+/*
+ * Page transitions (ClientRouter). Content switches fade and blur. The new
+ * page starts a little late, so named shared elements (e.g. the case morph)
+ * lead and the rest of the page follows.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 360ms cubic-bezier(0, 0, 0.2, 1) 200ms both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
 }

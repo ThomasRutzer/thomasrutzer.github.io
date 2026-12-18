@@ -1,0 +1,11 @@
+{
+  "title": "Nitribitt",
+  "description": "As a freelancer, I helped the Stuttgart-based design agency Nitribitt with its digital portfolio. The site is powered by a Pimcore CMS with a custom frontend. The current live page is a clone of the original, which was built in 2016.",
+  "startDate": "2016-01-01",
+  "endDate": "2016-12-31",
+  "by": "Freelance",
+  "status": "archived",
+  "featured": false,
+  "techHighlights": ["A custom frontend on top of a Pimcore CMS"],
+  "stack": ["jQuery", "Pimcore"]
+}

@@ -2,10 +2,12 @@
 import Layout from "@layouts/BaseLayout.astro";
 ---
 
-<Layout title="Imprint — thomas rutzer">
+<Layout
+  page="Imprint"
+  trail={[{ href: "/", label: "Index" }]}
+  title="Imprint — thomas rutzer"
+>
   <main class="container">
-    <a href="/" data-back data-sfx-on-hover-focus>⟵ Back to home</a>
-
     <h1>Imprint</h1>
 
     <section>
@@ -94,7 +96,7 @@ import Layout from "@layouts/BaseLayout.astro";
     display: flex;
     flex-direction: column;
     gap: var(--space-l);
-    padding-block: var(--space-2xl) var(--space-l);
+    padding-block: 0 var(--space-l);
     color: var(--color-foreground);
   }
 
@@ -125,11 +127,5 @@ import Layout from "@layouts/BaseLayout.astro";
         color: var(--color-p300);
       }
     }
-  }
-
-  a[data-back] {
-    font-size: var(--font-step-0);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 </style>

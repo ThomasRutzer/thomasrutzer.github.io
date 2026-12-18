@@ -1,6 +1,7 @@
 # Glossary
 
-The shared vocabulary of this portfolio. One meaning per word. When a term is
+The shared vocabulary of this portfolio. One meaning per word. Use these names
+in code, file names, routes, UI copy, docs and conversation. When a term is
 settled, add it here; when a word is used two ways, flag it below until it is
 resolved.
 
@@ -23,28 +24,25 @@ Accent.
 
 ## Content
 
+**Catalog**:
+The history of every Entry, at page `/catalog`. Named after a record label's _back
+catalogue_, where every release has a catalog number; the listing keeps that
+metaphor.
+_Avoid_: Archive, overview (_archived_ is reserved for the Status value)
+
+**Catalog Entry**:
+One item in the Catalog. Today every Entry is a Case; later, Posts join them.
+In code: `CatalogEntry`.
+
 **Case**:
-One project from work history, stored as one entry in the cases
-collection. Its file name is its **slug**.
+A piece of client or personal work, stored as one entry in the `cases` content
+collection. Its file name (the collection `id`) is its **slug**. Each Case has
+its own Detail page. See `src/features/cases/cases.ts`.
 _Avoid_: Project, case study, work item
 
-**Team**:
-Metrics about the people on a Case, in the same shape as the Business case.
-
-**Key figures**:
-Up to four headline numbers about a Case (value plus label). Stored as `stats`.
-_Avoid_: Stats (in prose), KPIs
-
-**Tech**:
-Short statements of notable engineering on a Case, shown as **Tech highlights**.
-Not a list of technologies.
-_Avoid_: Tech stack
-
-## Pages and places
-
-**Start page**:
-The home page: Intro, Latest Work, Focus areas, About, Footer.
-_Avoid_: Landing page, index
+**Post**:
+A blog entry. Planned, not built yet. It will appear in the Catalog next to
+Cases.
 
 ## The instrument metaphor
 
@@ -85,13 +83,25 @@ A rotary knob that shows a 0–1 value.
 **Waveform**:
 A sampled audio wave used as a timeline, with labelled points along it.
 
+**Track**:
+One Catalog Entry as a row: catalog number, years, title and Thumbnail.
+The Catalog lists Tracks, each followed by a "More +" link; the same Track,
+without the link, is the header of its Detail page, so the two morph into each
+other.
+_Avoid_: Card, Case hero
+
+**Muted**:
+A track in the catalog that does not match the current search and filters.
+It keeps its place in the list, with its text pulled back, like a muted
+channel on a desk. Matching tracks are **playing**.
+_Avoid_: Hidden, disabled, filtered out
+
 ## Interaction
 
 **Accent**:
 The colour of a Focus area, applied to a UI element. Set with
 `.accent-architecture` or `.accent-ui-engineering` on the element or an
-ancestor, or with an `accent` prop. Without one, an element uses its default
-colours.
+ancestor, or with an `accent` prop or a respective `data-acent`. Without one, an element uses its default colours.
 _Avoid_: Theme (that is the whole site's look, e.g. dark mode)
 
 **SFX**:
@@ -107,17 +117,10 @@ _Avoid_: Vibration (that is only the tactile half), feedback
 
 ## Flagged ambiguities
 
-- **"Archive" vs. Status Archived.** The Archive page lists every Case, not only
-  those with Status Archived. Keep "Archive" for the page; say "archived Cases"
-  for the status.
+- **"Card" vs. Track.** Older docs (`docs/catalog-plan.md`) call an Entry in
+  the Catalog a "card". The Catalog renders Tracks; say "Track".
 - **"Panel".** It means the hardware-faceplate container, but also the ARIA
   `tabpanel` in Latest Work and the content blocks on the Detail page (Brief,
   Team, …). In prose, "Panel" means the faceplate only.
-- **"Hero".** It is used for the Start page Intro (`Hero.astro`) and for the
-  Case hero. Say "Intro" for the first and "Case hero" for the second.
-- **"Cases" vs. "Latest Work".** The Start page component is `Cases.astro`, but
-  the visitor-facing section is titled Latest Work.
-- **"Progress".** It is both a Status value (work in progress) and the 0–100
-  reading on Business case and Team metrics.
-- **Key figures vs. `stats`.** Same thing. The data field is `stats`, the
-  visible name is Key figures.
+- **"Hero".** It names the Start page Intro (`Hero.astro`); say "Intro". The
+  former Case hero is gone: the Detail page header is the Track.

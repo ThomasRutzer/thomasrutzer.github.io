@@ -1,0 +1,39 @@
+---
+interface Props {
+  href: string;
+  direction?: "back" | "forward";
+}
+
+const { href, direction = "forward" } = Astro.props;
+---
+
+<a href={href} data-nav-link={direction}>
+  {direction === "back" && "↰   "}<slot />{direction === "forward" && " ↳"}
+</a>
+
+<style>
+  a {
+    align-self: flex-start;
+    font-size: var(--font-step-0);
+    letter-spacing: var(--font-step-0-letter-spacing);
+    margin-left: calc(var(--space-s) + 6px);
+  }
+</style>
+
+<script>
+  import { onPageLoad } from "@lib/page";
+  import { bindHoverFocusSFX, getSFX } from "@lib/sfx";
+
+  onPageLoad(() => {
+    const links =
+      document.querySelectorAll<HTMLAnchorElement>("a[data-nav-link]");
+    const sfx = getSFX();
+
+    bindHoverFocusSFX(links);
+    links.forEach((link) =>
+      link.addEventListener("click", () =>
+        sfx.play(link.dataset.navLink === "back" ? "close" : "open"),
+      ),
+    );
+  });
+</script>

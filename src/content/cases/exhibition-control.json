@@ -1,0 +1,24 @@
+{
+  "title": "Exhibition control",
+  "description": "An exhibition designed by art+com features a wide variety of hardware devices. For this reason, we have developed an application that allows users to view and manage the status of all hardware devices. Among other things, it enables users to adjust lighting and audio settings, restart computers, and even control the blinds.",
+  "startDate": "2019-01-01",
+  "endDate": "2019-12-31",
+  "by": {
+    "label": "ART+COM Studios",
+    "url": "https://artcom.de/"
+  },
+  "status": "archived",
+  "featured": false,
+  "techHighlights": [
+    "View and handle the state of every hardware device in an exhibition",
+    "Remote tasks: light and audio settings, reboots, even the blinds",
+    "Everything connected over MQTT"
+  ],
+  "stack": ["ReactJS", "MQTT"],
+  "images": [
+    {
+      "src": "../../assets/cases/exhibition-control/exhibition-control-teaser.jpg",
+      "alt": "The exhibition control app: toggles for light, audio and custom settings"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+---
+import Footer from "@components/Footer.astro";
+import Panel from "@components/Panel.astro";
+import SectionConnector from "@components/SectionConnector.astro";
+import { caseUrl } from "@features/cases/cases";
+import Catalog from "@features/catalog/Catalog";
+import { getCatalogCases } from "@features/catalog/catalog-cases";
+import { catalogData } from "@features/catalog/filters/fields";
+import type { SearchableEntry } from "@features/catalog/use-catalog-results";
+import Entry from "@features/catalog/Entry.astro";
+import { yearsOf } from "@features/catalog/timeline";
+import EntryList, { type CatalogEntry } from "@features/catalog/EntryList";
+import Layout from "@layouts/BaseLayout.astro";
+
+const cases = (await getCatalogCases()).map((c) => ({
+  ...c,
+  slot: `entry${c.index}`,
+  data: catalogData(c.case.data),
+}));
+
+// The Thumbnail column only exists once a case has images; then every row
+// keeps its space, so the titles stay aligned.
+const hasImages = cases.some((c) => (c.case.data.images?.length ?? 0) > 0);
+
+// Slot names are index-based, so they need no camelCase conversion when
+// Astro hands them to React as props. `data` carries only the filtered
+// fields, as plain JSON.
+const entries: CatalogEntry[] = cases.map((c) => ({
+  id: c.case.id,
+  href: caseUrl(c.case.id),
+  slot: c.slot,
+  title: c.case.data.title,
+  description: c.case.data.description,
+  techHighlights: c.case.data.techHighlights ?? [],
+  years: yearsOf(c.span),
+  data: c.data,
+  span: c.span,
+}));
+
+// The filter form only searches and counts: no slots, links or spans.
+const searchable: SearchableEntry[] = entries.map(
+  ({ id, title, description, techHighlights, years, data }) => ({
+    id,
+    title,
+    description,
+    techHighlights,
+    years,
+    data,
+  }),
+);
+---
+
+<Layout
+  page="Catalog"
+  pageTag="h1"
+  trail={[{ href: "/", label: "Index" }]}
+  title="Catalog — thomas rutzer"
+  description="Selected work by Thomas Rutzer: architecture & engineering of unique interfaces & interactions for the browser platform."
+>
+  <main class="container">
+    <div>
+      <Panel>
+        <Catalog client:load entries={searchable} />
+      </Panel>
+      <SectionConnector withSpacing={false} />
+      <EntryList client:load entries={entries}>
+        {
+          cases.map((c) => (
+            <Entry
+              slot={c.slot}
+              index={c.index}
+              title={c.case.data.title}
+              span={c.span}
+              images={hasImages ? (c.case.data.images ?? []) : undefined}
+            />
+          ))
+        }
+      </EntryList>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding-block: 0 var(--space-l);
+    color: var(--color-foreground);
+  }
+</style>

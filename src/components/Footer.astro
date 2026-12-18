@@ -1,34 +1,34 @@
 ---
 import ClipboardButton from "@components/ClipboardButton.astro";
-
-interface LinkItem {
-  label: string;
-  href?: string;
-  copy?: string;
-}
-
-interface FooterColumn {
-  title: string;
-  items: LinkItem[];
-}
-
-interface Props {
-  columns?: FooterColumn[];
-}
+import { CATALOG_BASE } from "@lib/routes";
 ---
 
 <footer class="container">
   <span class="flow" aria-hidden="true">∿ ⟶ /\ ⟶ ⊙</span>
-  <nav aria-label="Contact and legal">
+  <nav aria-label="Footer">
     <a
       href="https://prev.thomasrutzer.dev"
       target="_blank"
       rel="noopener noreferrer"
-      data-sfx-on-hover-focus
-      >Previous Portfolio
-    </a>
-    <ClipboardButton label="hi@thomasrutzer.dev" copy="hi@thomasrutzer.dev" />
-    <a href="/imprint" data-sfx-on-hover-focus>Imprint</a>
+      data-sfx-on-hover-focus>Previous Portfolio</a
+    >
+    <hr />
+    <a href={CATALOG_BASE} data-sfx-on-hover-focus>Catalog</a>
+    <hr />
+    <div>
+      <ClipboardButton label="Mail" copy="hi@thomasrutzer.dev" />
+      <a
+        href="https://github.com/thomasrutzer"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-sfx-on-hover-focus>GitHub</a
+      >
+    </div>
+    <hr />
+    <div>
+      <a href="/imprint" data-sfx-on-hover-focus>Imprint</a>
+      <a href="/credits" data-sfx-on-hover-focus>Credits</a>
+    </div>
   </nav>
 </footer>
 
@@ -43,22 +43,30 @@ interface Props {
     color: var(--color-foreground);
   }
 
-  .columns {
-    display: grid;
-    justify-content: space-between;
-    gap: var(--space-s);
-  }
-
   .flow {
     color: var(--color-p200);
   }
 
   nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-s);
-    justify-self: end;
+    display: grid;
+    grid-template-columns: 1fr 0 1fr 0 1fr 0 1fr;
+    align-items: stretch;
+    justify-content: center;
+    column-gap: var(--space-s);
     font-size: var(--font-step-0);
     color: var(--color-foreground);
+  }
+
+  hr {
+    width: 0;
+    margin: 0;
+    border: 0;
+    border-left: var(--border-stroke-width) dashed var(--control-border);
+    border-radius: 0;
+  }
+
+  nav > div {
+    display: flex;
+    flex-direction: column;
   }
 </style>

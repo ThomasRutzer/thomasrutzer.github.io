@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type By = CollectionEntry<"cases">["data"]["by"];
+
+interface Props {
+  by?: By;
+}
+
+const { by } = Astro.props;
+const byLabel = typeof by === "string" ? by : by?.label;
+const byUrl = typeof by === "string" ? undefined : by?.url;
+---
+
+{
+  byLabel && (
+    <p class="case-by">
+      {byUrl ? (
+        <a
+          href={byUrl}
+          target="_blank"
+          rel="noreferrer"
+          data-sfx-on-hover-focus
+          data-haptics-on-click="open"
+        >
+          {byLabel}
+        </a>
+      ) : (
+        byLabel
+      )}
+    </p>
+  )
+}
+
+<style>
+  p {
+    font-size: var(--font-step-0);
+    letter-spacing: 0.1em;
+    color: var(--color-ui);
+    text-transform: uppercase;
+
+    &::before {
+      content: "+ ";
+      white-space: pre;
+    }
+  }
+</style>
