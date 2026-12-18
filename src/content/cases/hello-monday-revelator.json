@@ -21,7 +21,11 @@
   "images": [
     {
       "src": "../../assets/cases/hello-monday-revelator/hello-monday-revelator-teaser.jpg",
-      "alt": "A man in black and white holding his headphones, with a music note and glowing blue dots floating around him"
+      "alt": "A man in black and white holding his headphones, with a music note and glowing blue dots floating around him",
+      "credit": {
+        "label": "Hello Monday",
+        "url": "https://www.hellomonday.com/work/revelator"
+      }
     }
   ]
 }

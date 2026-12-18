@@ -9,7 +9,23 @@ const caseCollection = defineCollection({
   // collection's schema context, and the catalog island must not depend on it.
   schema: ({ image }) =>
     caseSchema.extend({
-      images: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+      images: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            /** Set when the image is not Thomas' own; listed on the Credits page. */
+            credit: z
+              .object({
+                label: z.string(),
+                url: z.url().optional(),
+                /** What the image shows or where it was used, e.g. "Photo". */
+                note: z.string().optional(),
+              })
+              .optional(),
+          }),
+        )
+        .optional(),
     }),
 });
 

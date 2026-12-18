@@ -22,7 +22,11 @@
   "images": [
     {
       "src": "../../assets/cases/resource-island/resource-island-teaser.jpg",
-      "alt": "Several Earths stacked into a tower against a starry sky, showing how many planets a lifestyle would need"
+      "alt": "Several Earths stacked into a tower against a starry sky, showing how many planets a lifestyle would need",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     }
   ]
 }

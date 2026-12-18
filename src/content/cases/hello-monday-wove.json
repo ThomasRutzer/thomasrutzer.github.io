@@ -21,7 +21,11 @@
   "images": [
     {
       "src": "../../assets/cases/hello-monday-wove/hello-monday-wove-teaser.jpg",
-      "alt": "The Wove band: a black bracelet whose flexible display wraps around the wrist"
+      "alt": "The Wove band: a black bracelet whose flexible display wraps around the wrist",
+      "credit": {
+        "label": "Hello Monday",
+        "url": "https://www.hellomonday.com/work/wove"
+      }
     }
   ]
 }

@@ -18,7 +18,11 @@
   "images": [
     {
       "src": "../../assets/cases/eurowings/eurowings-teaser.png",
-      "alt": "An Eurowings aircraft seen from window against a clear blue sky"
+      "alt": "An Eurowings aircraft seen from window against a clear blue sky",
+      "credit": {
+        "label": "eliaskbl",
+        "url": "https://unsplash.com/de/fotos/ein-blick-auf-den-flugel-eines-flugzeugs-am-himmel-ZXfgU-gcWCA"
+      }
     }
   ]
 }

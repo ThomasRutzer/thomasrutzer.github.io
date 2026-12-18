@@ -7,11 +7,5 @@
   "status": "archived",
   "featured": false,
   "techHighlights": ["A custom frontend on top of a Pimcore CMS"],
-  "stack": ["jQuery", "Pimcore"],
-  "images": [
-    {
-      "src": "../../assets/cases/nitribitt/nitribitt-teaser.jpg",
-      "alt": "The Nitribitt site: the headline “Go unique” above a bright, white studio space"
-    }
-  ]
+  "stack": ["jQuery", "Pimcore"]
 }

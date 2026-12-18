@@ -13,7 +13,11 @@
   "images": [
     {
       "src": "../../assets/cases/hello-monday-panthera/hello-monday-panthera-teaser.jpg",
-      "alt": "A tiger walking straight towards the camera"
+      "alt": "A tiger walking straight towards the camera",
+      "credit": {
+        "label": "Praniket Desai",
+        "url": "https://unsplash.com/de/fotos/brauner-und-schwarzer-tiger-auf-braunem-boden-SLyVj5uz6_I"
+      }
     }
   ]
 }

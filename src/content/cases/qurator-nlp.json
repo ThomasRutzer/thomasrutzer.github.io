@@ -27,15 +27,27 @@
   "images": [
     {
       "src": "../../assets/cases/qurator-nlp/qurator-nlp-entities-browser.jpg",
-      "alt": "Entities, grouped into categories"
+      "alt": "Entities, grouped into categories",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     },
     {
       "src": "../../assets/cases/qurator-nlp/qurator-nlp-upload.jpg",
-      "alt": "Uploading sources"
+      "alt": "Uploading sources",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     },
     {
       "src": "../../assets/cases/qurator-nlp/qurator-nlp-context-viewer.jpg",
-      "alt": "The occurrences of a selected entity in the text"
+      "alt": "The occurrences of a selected entity in the text",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     }
   ]
 }

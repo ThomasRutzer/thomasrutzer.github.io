@@ -17,7 +17,11 @@
   "images": [
     {
       "src": "../../assets/cases/futurium-pig-dog/futurium-pig-dog-teaser.jpg",
-      "alt": "The glass facade of the Futurium building with its name above the entrance"
+      "alt": "Inside the Futurium permanent exhibition.",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/en/?project=futurium-permanent-exhibition"
+      }
     }
   ]
 }

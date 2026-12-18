@@ -27,15 +27,27 @@
   "images": [
     {
       "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_4593.jpg",
-      "alt": "The entrance to the Futurium exhibition"
+      "alt": "The entrance to the Futurium exhibition",
+      "credit": {
+        "label": "David von Becker",
+        "url": "https://futurium.de/de/pressemappen/pressebilder"
+      }
     },
     {
       "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_4871.jpg",
-      "alt": "The Futurium building from outside"
+      "alt": "The Futurium building from outside",
+      "credit": {
+        "label": "David von Becker",
+        "url": "https://futurium.de/de/pressemappen/pressebilder"
+      }
     },
     {
       "src": "../../assets/cases/futurium-permanent-exhibition/Futurium_David_von_Becker_VB_9824.jpg",
-      "alt": "The exhibition space “Denkraum Mensch”"
+      "alt": "The exhibition space “Denkraum Mensch”",
+      "credit": {
+        "label": "David von Becker",
+        "url": "https://futurium.de/de/pressemappen/pressebilder"
+      }
     }
   ]
 }

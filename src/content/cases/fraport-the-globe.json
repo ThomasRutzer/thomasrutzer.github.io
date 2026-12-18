@@ -26,20 +26,28 @@
   "stack": ["ReactJS", "MQTT"],
   "images": [
     {
-      "src": "../../assets/cases/fraport-the-globe/fraport-bz-teaser.jpg",
-      "alt": "A visitor in silhouette in front of The Globe media wall, with flight paths over North America"
+      "src": "../../assets/cases/fraport-the-globe/fraport-bz-the-globe-media-wall.jpg",
+      "alt": "The Globe media wall: North America at night, covered in live flight paths, with a visitor in silhouette",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     },
     {
       "src": "../../assets/cases/fraport-the-globe/fraport-bz-startview.jpg",
-      "alt": "The start view of the control station"
+      "alt": "The start view of the control station",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     },
     {
       "src": "../../assets/cases/fraport-the-globe/fraport-bz-timeslider.jpg",
-      "alt": "Viewing a flight route, now or back in time, with the time slider"
-    },
-    {
-      "src": "../../assets/cases/fraport-the-globe/fraport-bz-the-globe-media-wall.jpg",
-      "alt": "The Globe media wall: North America at night, covered in live flight paths, with a visitor in silhouette"
+      "alt": "Viewing a flight route, now or back in time, with the time slider",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     }
   ]
 }

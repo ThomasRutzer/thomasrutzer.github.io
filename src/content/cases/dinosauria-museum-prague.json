@@ -21,7 +21,11 @@
   "images": [
     {
       "src": "../../assets/cases/dinosauria-museum-prague/dmp-pos-view.png",
-      "alt": "A person using the POS app to scan a QR code and bring a dinosaur to life in AR"
+      "alt": "A person using the POS app to scan a QR code and bring a dinosaur to life in AR",
+      "credit": {
+        "label": "ART+COM Studios",
+        "url": "https://artcom.de/"
+      }
     },
     {
       "src": "../../assets/cases/dinosauria-museum-prague/dmp-teaser.jpg",

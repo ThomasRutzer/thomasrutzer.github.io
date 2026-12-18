@@ -66,18 +66,21 @@ const isWide = (i: number, count: number) =>
             <ul data-variant="gallery" aria-label="Images">
               {data.images.map((image, i) => (
                 <li>
-                  <Picture
-                    src={image.src}
-                    alt={image.alt}
-                    formats={["avif", "webp"]}
-                    widths={[480, 720, 960, 1440, 1920]}
-                    sizes={
-                      isWide(i, data.images!.length)
-                        ? "(min-width: 64rem) 45vw, 100vw"
-                        : "(min-width: 64rem) 23vw, 50vw"
-                    }
-                    priority={i === 0}
-                  />
+                  <figure>
+                    <Picture
+                      src={image.src}
+                      alt={image.alt}
+                      formats={["avif", "webp"]}
+                      widths={[480, 720, 960, 1440, 1920]}
+                      sizes={
+                        isWide(i, data.images!.length)
+                          ? "(min-width: 64rem) 45vw, 100vw"
+                          : "(min-width: 64rem) 23vw, 50vw"
+                      }
+                      priority={i === 0}
+                    />
+                    <figcaption>Fig.{i + 1}</figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>
@@ -321,17 +324,24 @@ const isWide = (i: number, count: number) =>
     text-wrap: pretty;
     font-size: var(--font-step-0);
 
-    /* The first image spans the full width, the rest pair up; a last image
-       without a partner spans the full width too. */
     &[data-variant="gallery"] {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-xs);
       align-items: start;
 
-      & li:first-child,
-      & li:last-child:nth-child(even) {
+      & li {
         grid-column: 1 / -1;
+      }
+
+      & figure {
+        margin: 0;
+      }
+
+      & figcaption {
+        margin-block-start: var(--space-3xs);
+        color: var(--color-muted);
+        font-size: var(--font-step-0);
       }
 
       & picture,

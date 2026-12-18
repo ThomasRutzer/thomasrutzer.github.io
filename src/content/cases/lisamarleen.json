@@ -19,6 +19,10 @@
   "stack": ["Vanilla JS", "Eleventy", "Motion.dev"],
   "images": [
     {
+      "src": "../../assets/cases/lisamarleen/lisamarleen-index-page.png",
+      "alt": "Screenshot of the hero section of lisamarleen.de"
+    },
+    {
       "src": "../../assets/cases/lisamarleen/lisamarleen-teaser.jpg",
       "alt": "A glassy, translucent figure whose head merges with a fish, lit in blue against a dark background"
     }

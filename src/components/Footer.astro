@@ -15,7 +15,10 @@ import { CATALOG_BASE } from "@lib/routes";
       >Previous Portfolio
     </a>
     <ClipboardButton label="hi@thomasrutzer.dev" copy="hi@thomasrutzer.dev" />
-    <a href="/imprint" data-sfx-on-hover-focus>Imprint</a>
+    <div>
+      <a href="/credits" data-sfx-on-hover-focus>Credits</a>
+      <a href="/imprint" data-sfx-on-hover-focus>Imprint</a>
+    </div>
   </nav>
 </footer>
 
@@ -41,6 +44,10 @@ import { CATALOG_BASE } from "@lib/routes";
     justify-self: center;
     font-size: var(--font-step-0);
     color: var(--color-foreground);
-    text-align: center;
+  }
+
+  nav > div {
+    display: flex;
+    flex-direction: column;
   }
 </style>
