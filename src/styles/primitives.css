@@ -27,6 +27,8 @@
   /* Hover glow, see the shared hover and focus rule. */
   --glow-blur: 1em;
   --glow-strength: 45%;
+  --glow-in: 60ms;
+  --glow-out: 200ms;
 }
 
 /*
@@ -77,6 +79,7 @@
   :is(button, a)[data-variant="ghost"]
 ) {
   --shadow-base: 0 0 transparent;
+  --glow-duration: var(--glow-out);
   --glow-color: currentColor;
   --glow: 0 0 var(--glow-blur)
     color-mix(in srgb, var(--glow-color) var(--glow-strength), transparent);
@@ -89,15 +92,19 @@
   outline: var(--focus-ring-width) solid transparent;
   outline-offset: var(--focus-ring-width);
   box-shadow: var(--shadow-base), var(--glow-off), var(--focus-halo-off);
-  transition: all 140ms ease;
+  transition:
+    all 140ms ease,
+    box-shadow var(--glow-duration) ease-out;
 
   @media (hover: hover) {
     &:hover:where(:not(:disabled)) {
+      --glow-duration: var(--glow-in);
       box-shadow: var(--shadow-base), var(--glow), var(--focus-halo-off);
     }
   }
 
   &:focus-visible {
+    --glow-duration: var(--glow-in);
     outline-color: var(--focus-ring-outer);
     box-shadow: var(--shadow-base), var(--glow), var(--focus-halo);
   }
@@ -203,7 +210,7 @@
   cursor: pointer;
   transition:
     outline-color 140ms ease,
-    box-shadow 200ms ease-out,
+    box-shadow var(--glow-duration) ease-out,
     color 140ms ease,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -239,7 +246,7 @@
   cursor: pointer;
   transition:
     outline-color 140ms ease,
-    box-shadow 200ms ease-out,
+    box-shadow var(--glow-duration) ease-out,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 
   &:disabled {
@@ -339,7 +346,7 @@
   vertical-align: middle;
   transition:
     outline-color 140ms ease,
-    box-shadow 200ms ease-out,
+    box-shadow var(--glow-duration) ease-out,
     background-size calc(var(--switch-bars) * 25ms)
       steps(var(--switch-bars), end),
     filter 200ms ease;
@@ -417,7 +424,7 @@
   cursor: pointer;
   transition:
     outline-color 140ms ease,
-    box-shadow 200ms ease-out,
+    box-shadow var(--glow-duration) ease-out,
     border-color 140ms ease,
     color 140ms ease,
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1);

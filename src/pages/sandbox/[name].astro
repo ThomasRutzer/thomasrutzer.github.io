@@ -254,22 +254,3 @@ const surfaces = ["light", "dark"] as const;
     font-size: var(--font-step-0);
   }
 </style>
-
-<script>
-  import { haptics } from "@lib/haptics";
-  import { onPageLoad } from "@lib/page";
-
-  onPageLoad(() => {
-    const keys = document.querySelectorAll<HTMLButtonElement>(
-      "[data-sandbox-keys] [data-ui='key']",
-    );
-
-    keys.forEach((key) => {
-      key.addEventListener("click", () => {
-        const pressed = key.getAttribute("aria-pressed") !== "true";
-        key.setAttribute("aria-pressed", String(pressed));
-        haptics(pressed ? "toggle-on" : "toggle-off");
-      });
-    });
-  });
-</script>
