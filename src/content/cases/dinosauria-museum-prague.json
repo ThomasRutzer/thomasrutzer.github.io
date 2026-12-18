@@ -1,6 +1,6 @@
 {
   "title": "Dinosauria Museum Prague",
-  "description": "An exhibition around real dinosaur skeletons, designed and built by art+com. Among numerous other exhibits, we used our in-house library react-three-arnft for several AR scenes that show dinosaurs in their very own environment.",
+  "description": "An exhibition around real dinosaur skeletons, designed and built by art+com. Among numerous other exhibits, we used our in-house library react-three-arnft for several AR scenes that show dinosaurs in their very own environment. Visitors can use their own smaprtphone or interact with one of the POS tablets to bring the dinosaurs to life in AR.",
   "startDate": "2021-01-01",
   "endDate": "2021-12-31",
   "by": { "label": "ART+COM Studios", "url": "https://artcom.de/" },
@@ -19,6 +19,10 @@
   ],
   "stack": ["ReactJS", "React Three Fiber", "react-three-arnft"],
   "images": [
+    {
+      "src": "../../assets/cases/dinosauria-museum-prague/dmp-pos-view.png",
+      "alt": "A person using the POS app to scan a QR code and bring a dinosaur to life in AR"
+    },
     {
       "src": "../../assets/cases/dinosauria-museum-prague/dmp-teaser.jpg",
       "alt": "Diana the Diplodocus in a misty prehistoric forest, with an invitation to bring her to life at home"
